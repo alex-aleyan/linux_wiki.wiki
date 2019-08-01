@@ -1,4 +1,4 @@
-### Useful VIM Commands:
+### Useful VIM Commands (^ means while holding CTRL key):
 
 1. Move the cursor:
 
@@ -17,7 +17,7 @@
     0, $                  moves the cursor to the beginning of the line, to the end of the line
     ```
 
-1. Screen Manipulations (^ means while holding CTRL key):
+1. Screen Manipulations:
 
     ```
     ^f	move forward one screen
