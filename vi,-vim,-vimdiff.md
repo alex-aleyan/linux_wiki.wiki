@@ -14,7 +14,7 @@
     ~                  Toggle the case of the character under the cursor
     5G 3G $G           Go to line 5, 3, last line
     2| 11|             Go to column 2, 11 in the current line
-    0, $                  moves the cursor to the beginning of the line, to the end of the line
+    0, $               moves the cursor to the beginning/end of the line
     ```
 
 1. Screen Manipulations:
