@@ -1,4 +1,4 @@
-====To partition a drive:====
+### To partition a drive: 
 1. Quick Cheat Sheet:
 
     ```
