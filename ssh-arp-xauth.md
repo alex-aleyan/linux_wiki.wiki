@@ -38,7 +38,7 @@
       * ```/etc/ssh/sshd_config```
 
         ```
-        PermitRootLogin yes
+        PermitRootLogin yes <-- set to NO if machine is connected to World Wide Web
         RSAAuthentication yes
         ```
 
