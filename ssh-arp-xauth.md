@@ -11,7 +11,7 @@
       X11DisplayOffset 10 
       X11UseLocalhost yes
 
-## Passwordless SSH still demands a password when SSHing from a client to server:====
+## Passwordless SSH still demands a password when SSHing from a client to server:
   * For successful login:
     * Client needs 
       * ```~/.ssh/id_rsa``` (generated using ```ssh-gen -t <rsa|dsa>```).
@@ -232,10 +232,10 @@ To create passwordless key-based authentication, perform these steps: \
     arp -s --hw=ether 192.168.10.05 YOUR:HW:ADDR:COMES:RIGHT:HERE
     ping 192.168.10.05
 
-### SSH from Linux to Windows: 
+### SSH from Linux to Windows (Never used it): 
 
 [[Linux2Windows|https://www.howtogeek.com/howto/41560/how-to-get-ssh-command-line-access-to-windows-7-using-cygwin/]]
 
-### ssh chaine: 
+### ssh chain: 
 
     alias sshChainToServer02='ssh -A -t -XY user01@server01 ssh -A -XY server02'
