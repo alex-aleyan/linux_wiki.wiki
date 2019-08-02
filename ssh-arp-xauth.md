@@ -11,6 +11,13 @@
       X11DisplayOffset 10 
       X11UseLocalhost yes
 
+
+### PROVISION IP via arp: 
+    
+    arp -s 192.168.10.05 your.mac.address.here # type the following from local linux host
+    arp -s --hw=ether 192.168.10.05 Y0:UR:MA:CA:DD:RS
+    ping 192.168.10.05
+              
 ## Passwordless SSH still demands a password when SSHing from a client to server:
   * For successful login:
     * Client needs 
@@ -51,12 +58,6 @@
     RSAAuthentication yes
     ```
 
-### PROVISION IP via arp: 
-    
-    arp -s 192.168.10.05 your.mac.address.here # type the following from local linux host
-    arp -s --hw=ether 192.168.10.05 Y0:UR:MA:CA:DD:RS
-    ping 192.168.10.05
-    
 ### REMOTE LOGIN: 
 1. Secure shell into a remote host node:
 
@@ -225,12 +226,6 @@ To create passwordless key-based authentication, perform these steps: \
     ```
     “Ctrl-A” and “K“</code>
     ```
-    
-### provision IP via arp:
-  
-    arp -s 192.168.10.05 your.mac.address.here # type the following from local linux host
-    arp -s --hw=ether 192.168.10.05 YOUR:HW:ADDR:COMES:RIGHT:HERE
-    ping 192.168.10.05
 
 ### SSH from Linux to Windows (Never used it): 
 
