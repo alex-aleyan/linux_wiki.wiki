@@ -32,7 +32,7 @@ Transpose/Convers:
     Alt-?  Display list of possible completions. On most systems you can also do this by pressing the tab key a second time, which is much easier.
     Alt-*  Insert all possible completions.
     
-Search (Add "stty -ixon" to your bashrc to enable forward search):
+Search (Add "stty -ixon" to your bashrc to enable forward search: [[source|https://unix.stackexchange.com/questions/541/best-way-to-search-my-shells-history]]):
 
     ctr-r  Start history reverse search
     ctr-s  Start history forward search
