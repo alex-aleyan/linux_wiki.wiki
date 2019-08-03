@@ -5,97 +5,95 @@
 ### KEY STROKES:
 Move:
 
-    ''Ctrl-a'' Move cursor to the beginning of the line.
-    ''Ctrl-e'' Move cursor to the end of the line.
-    ''Ctrl-f'' Move cursor forward one character; same as the right arrow key.
-    ''Ctrl-b'' Move cursor backward one character; same as the left arrow key.
-    ''Alt-f'' Move cursor forward one word.
-    ''Alt-b'' Move cursor backward one word.
-    ''Ctrl-l'' Clear the screen and move the cursor to the top left corner.
+    Ctrl-a  Move cursor to the beginning of the line.
+    Ctrl-e  Move cursor to the end of the line.
+    Ctrl-f  Move cursor forward one character; same as the right arrow key.
+    Ctrl-b  Move cursor backward one character; same as the left arrow key.
+    Alt-f   Move cursor forward one word.
+    Alt-b   Move cursor backward one word.
+    Ctrl-l  Clear the screen and move the cursor to the top left corner.
 
 Delece/Yank:
 
-    ''Ctrl-d'' Delete the character at the cursor location.
-    ''Alt-Backspace'' Kill text from the cursor location to the beginning of the current word.
-    ''Alt-d'' Kill text from the cursor location to the end of the current word.
-    ''Ctrl-u'' Kill text from the cursor location to the beginning of the line.
-    ''Ctrl-k'' Kill text from the cursor location to the end of line.
-    ''Ctrl-y'' Yank text from the kill-ring and insert it at the cursor location.
+    Ctr-d          Delete the character at the cursor location.
+    Alt-Backspace  Kill text from the cursor location to the beginning of the current word.
+    Alt-d          Kill text from the cursor location to the end of the current word.
+    Ctr-u          Kill text from the cursor location to the beginning of the line.
+    Ctr-k          Kill text from the cursor location to the end of line.
+    Ctr-y          Yank text from the kill-ring and insert it at the cursor location.
 
 Transpose/Convers:
 
-    ''Ctrl-t'' Transpose (exchange) the character at the cursor location with the one preceding it.
-    ''Alt-t'' Transpose the word at the cursor location with the one preceding it.
-    ''Alt-l'' Convert the characters from the cursor location to the end of the word to lowercase.
-    ''Alt-u'' Convert the characters from the cursor location to the end of the word to uppercase.
+    Ctr-t  Transpose (exchange) the character at the cursor location with the one preceding it.
+    Alt-t  Transpose the word at the cursor location with the one preceding it.
+    Alt-l  Convert the characters from the cursor location to the end of the word to lowercase.
+    Alt-u  Convert the characters from the cursor location to the end of the word to uppercase.
     
-    ''Alt-?'' Display list of possible completions. On most systems you can also do this by pressing the tab key a second time, which is much easier.
-    ''Alt-*'' Insert all possible completions.
+    Alt-?  Display list of possible completions. On most systems you can also do this by pressing the tab key a second time, which is much easier.
+    Alt-*  Insert all possible completions.
     
-Search:
+Search (Add "stty -ixon" to your bashrc to enable forward search):
 
-    ''ctrl-r''
-    ''ctrl-j''
-    ''ctrl-c''
-    ''Ctrl-p'' Move to the previous history entry. Same action as the up arrow.
-    ''Ctrl-n'' Move to the next history entry. Same action as the down arrow.
-    ''Alt-<'' Move to the beginning (top) of the history list.
-    ''Alt->'' Move to the end (bottom) of the history list, i.e., the current command line.
-    ''Ctrl-r'' Reverse incremental search. Searches incrementally from the current command line up the history list.
-    ''Alt-p'' Reverse search, non-incremental. With this key, type in the search string and press enter before the search is performed.
-    ''Alt-n'' Forward search, non-incremental.
-    ''Ctrl-o'' Execute the current item in the history list and advance to the next one. This is handy if you are trying to re-execute a sequence of commands in the history list.
+    ctr-r  Start history reverse search
+    ctr-s  Start history forward search
+    ctr-j  Cancel history search (same as ctr-c)
+    Ctr-p  Move to the previous history entry. Same action as the up arrow.
+    Ctr-n  Move to the next history entry. Same action as the down arrow.
+    Alt-<  Move to the beginning (top) of the history list.
+    Alt->  Move to the end (bottom) of the history list, i.e., the current command line.
+    Alt-p  Reverse search, non-incremental. With this key, type in the search string and press enter before the search is performed.
+    Alt-n  Forward search, non-incremental.
+    Ctr-o  Execute the current item in the history list and advance to the next one. This is handy if you are trying to re-execute a sequence of commands in the history list.
 
 History:
 
-    ''!!'' Repeat the last command. It is probably easier to press up arrow and enter.
-    ''!<number>'' Repeat history list item number.
-    ''!<string>'' Repeat last history list item starting with string.
-    ''!?<string>'' Repeat last history list item containing string.
+    !!          Repeat the last command. It is probably easier to press up arrow and enter.
+    !<number>   Repeat history list item number.
+    !<string>   Repeat last history list item starting with string.
+    !?<string>  Repeat last history list item containing string.
 
 ### PATHNAME EXPANSION a.k.a. WILDCARDS:
 
-    ''*'' any number of any characters character\\
-    ''D*''
-    ''*.txt''
-    ''/usr/*/share*''
+    *                       any number of any characters character\\
+    D*  
+    *.txt 
+    /usr/*/share* 
     
-    ''%%[[:%%upper%%:]]*%%''
-    ''%%[!.]%%''
-    ''%%?%%'' exactly one character\\
+    [[:%%upper%%:]]*  
+    [!.]        
+    ?                   exactly one character\\
     
-    ''%%[^a-c]*%%'' any word not starting with a,b, or c!
+    [^a-c]*             any word not starting with a,b, or c!
 
 
 ### ARITHMETIC EXPANSION:
 
-    ''%%echo $((2 + 2))%%''
-    ''%%echo $(($((5**2)) * 3))%%''
-    ''%%+%%'' Addition
-    ''%%-%%'' Subtraction
-    ''%%*%%''' Multiplication
-    ''%%/%%'' Division (but remember, since expansion only supports integer arithmetic, results are integers.)
-    ''%%%%%'' Modulo, which simply means, “ remainder.”
-    ''%%**%%'' Exponentiation
+    echo $((2 + 2))
+    echo $(($((5**2)) * 3))
+    + Addition
+    - Subtraction
+    * Multiplication
+    / Division (but remember, since expansion only supports integer arithmetic, results are integers.)
+    % Modulo, which simply means, “ remainder.”
+    ** Exponentiation
 
 ### BRACE EXPANSION:
 
-    ''%%echo {Z..A}%%''
-    ''%%echo data{1..6}%%''
-    ''%%echo a{A{1,2},B{3,4}}b%%''
+    echo {Z..A}
+    echo data{1..6}
+    echo a{A{1,2},B{3,4}}b
 
 ### Special Characters:
 
-    ''%%$,!,&, <space>%%''
-    ''%%\a,\b,\n,\r,\t%%''
-
+    $,!,&, <space>
+    \a,\b,\n,\r,\t
 
 ### DOUBLE QUOTING:
-  * Only these special characters are recognized: ''$'' ''\'' ''`''
-    * parameter expansion; Ex: ''$1'', ''$MYVAR'', ''%%$((1+5))%%''
+  * Only these special characters are recognized: ```$``` ```\``` ```'```
+    * parameter expansion; Ex: ```$1```, ```$MYVAR```, ```$((1+5))```
     * Character escaping and escape sequences; Ex: 
-      * ''%%echo "The price is \$5.00"%%'' 
-      * ''%%sleep 10; echo -e "Time's up\a"%%''
+      * ```echo "The price is \$5.00"``` 
+      * ```sleep 10; echo -e "Time's up\a"```
     * command substitutions; Ex: ''%%echo "the system: `uname -a`%%'' same as ''%%echo "the system: $(uname -a)%%''
   * These are suppressesed: 
     * word splitting; Ex: ls -l "two words.txt" where it's a single parameter, not 2!
