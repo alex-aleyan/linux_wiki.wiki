@@ -106,24 +106,24 @@
     createrepo /home99/RHEL6.9_Server
     ```
  
-1. Let the yum know about the repo changes:<code>
+1. Let the yum know about the repo changes:
 
     ```createrepo --update /home99/RHEL6.9_Server
     rm -rf /var/cache/yum/*
-    yum clean all</code>
+    yum clean all
     ```
-1. This step is optional and will update the whole system's utilities with the lates stuff found in repos:<code>
+1. This step is optional and will update the whole system's utilities with the lates stuff found in repos:
 
     ```
-    yum update</code>
+    yum update
     ```
 
-1. To turn on/off a repo:<code>
+1. To turn on/off a repo:
 
     ```
     yum repolist all
     yum --disablerepo=”*” --enablerepo=”reponame” list available
     yum-config-manager --add-repo repository_url
     yum-config-manager --enable <REPO NAME>
-    yum-config-manager --disable <REPO NAME></code>
+    yum-config-manager --disable <REPO NAME>
     ```
