@@ -78,7 +78,7 @@ Destination (rx): ```netcat -p 2222 -l |bzip2 -d | dd of=/dev/sdb```
         - Expand the logical volume: 
           - ```lvextend -L +100<b|B|s|S|k|K|m|M|g|G|t|T|p|P|e|E> /dev/mapper/vg_1-my_lv```
           - ```lvextend -l +100%<FREE|ORIGIN|VG> /dev/mapper/vg_1-my_lv```
-        - Resize the filesystem on the Logic Volume to fit the new logical volume size: ```resize2fs -p /dev/mapper/vg_1-my_lv```
+        - Resize the filesystem on the Logic Volume to fit the new logical volume size: ```resize2fs -p /dev/mapper/vg_1-my_lv``` (or ```xfs_growfs /dev/mapper/vg_1-my_lv``` on Centos7)
     
     - Long and Detailed:
     
@@ -167,7 +167,7 @@ Destination (rx): ```netcat -p 2222 -l |bzip2 -d | dd of=/dev/sdb```
         - Resize your filesystem:
                   
           ```
-          [root@test1 ~]# resize2fs /dev/mapper/vg1-root
+          [root@test1 ~]# resize2fs /dev/mapper/vg1-root  (or xfs_growfs /dev/mapper/vg_1-my_lv on Centos7)
           ```
           
         - Display your logic volumes’ information:
@@ -199,7 +199,7 @@ Destination (rx): ```netcat -p 2222 -l |bzip2 -d | dd of=/dev/sdb```
       ```
       
     - Reduce the size of the Logical Volume from 1.8T to 1.65T: ```lvreduce -L 1650G /dev/vg1/root```
-    - Grow filesystem so that it occupies all of the Logical Volume: ```resize2fs /dev/vg1/root```
+    - Grow filesystem so that it occupies all of the Logical Volume: ```resize2fs /dev/vg1/root```  (or ```xfs_growfs /dev/mapper/vg_1-my_lv``` on Centos7)
 
 
 ### Notes:
