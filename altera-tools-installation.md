@@ -14,7 +14,7 @@ http://www.armadeus.org/wiki/index.php?title=Quartus_installation_on_Linux \
 https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/quartus_unix.pdf \
 https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/quartus_unix.pdf
 
-1. Set up YUM repos (see [yum & repos](https://github.com/alex-aleyan/OS-VirtualBox-RHEL6/wiki/yum-&-repos))
+1. Set up YUM repos (see [yum & repos](https://github.com/alex-aleyan/linux_wiki/wiki/yum-&-repos))
 1. Configure Shared Directory in VM:
     1. On Guest OS (centos running within VirtualBox): 
         1. mount __VBoxGuestAdditions_5.2.8.iso__ as a CD Drive and run the __VBoxLinuxAdditions.run__
