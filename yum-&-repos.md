@@ -73,7 +73,7 @@
 
     ```
     cp -r /media/dvd1/* /repo/centos/
-    cp -r /media/dvd2/Packages* /repo/centos/
+    cp -r /media/dvd2/Packages/* /repo/centos/
     ```
 1. Create the repo file:
 
