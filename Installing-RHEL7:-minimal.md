@@ -1,11 +1,15 @@
 1. Allocate __8 GB__ of disk space and install CenOS7 Minimal with all default settings.
-1. Mount the __CentOS7-x86_74-Everything-1908.iso__ but remember to disable CD-DRIVE boot option in the VirtualBox.
-1. Before booting, add more storage to copy the rpms to.
-1. add and mount the __lvm__ at ```/opt``` (see Creating LVM Logical Volumes [here](https://github.com/alex-aleyan/linux_wiki/wiki/disk-partitioning-(pv,-vg,-lv))) and mount it at ```/opt```
-1. Mount the DVD containing the repos: ```mount /dev/cdrom /media```
-1. As a __root__ user, copy the repos to a local directory: ```mkdir /opt/repos; cp -rpv /media/* /opt/repos```
-1. install __createrepo__, __yum-config-manager__ (see __Add Repo__ [here](https://github.com/alex-aleyan/linux_wiki/wiki/yum-&-repos))
-1. make sure to disable all repos except the local one
+1. Setup repos:
+    1. Mount the __CentOS7-x86_74-Everything-1908.iso__ but remember to disable CD-DRIVE boot option in the VirtualBox.
+    1. Before booting, add more storage to copy the rpms to.
+    1. add and mount the __lvm__ at ```/opt``` (see Creating LVM Logical Volumes [here](https://github.com/alex-aleyan/linux_wiki/wiki/disk-partitioning-(pv,-vg,-lv))) and mount it at ```/opt```
+    1. Mount the DVD containing the repos: ```mount /dev/cdrom /media```
+    1. As a __root__ user, copy the repos to a local directory: ```mkdir /opt/repos; cp -rpv /media/* /opt/repos```
+    1. install __createrepo__, __yum-config-manager__ (see __Add Repo__ [here](https://github.com/alex-aleyan/linux_wiki/wiki/yum-&-repos))
+    1. make sure to disable all repos except the just added local one.
+1. Install __VirtualBox Guest Additions__ in __Guest OS__ (CentOS7).
+    1. Mount the __VBoxGuestAdditions\_<Version here must match the VM's Version>.iso__ as __Controller: SATA CDROM__
+    1. 
 
 
 
