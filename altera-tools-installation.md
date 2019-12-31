@@ -46,6 +46,23 @@ https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/
 
     yum install ${install_these_libs[@]}
     ```
+
+    ```
+    unixODBC-libs*i686
+    unixODBC*i686
+    ncurses*i686
+    ncurses-libs*i686
+    libzmq3*i686
+    libXext*i686
+    alsalib*i686
+    libXtst*i686
+    libXft*i686
+    libxml2*i686
+    libedit*i686
+    libX11*i686
+    libXi*i686
+    ```
+
 1. Install __Quartus__ and rest of altera tools prior installing the Monitor Program!
     1. Untar the ```Quartus-lite-16.1.2.203-linux.tar``` and run ```setup.sh``` (install to ```/opt/tools/intelFPGA_lite```)
     1. To fix the ```/bin/bash``` error, run this command ```sed -i -e 's/\r$//' /opt/tools/intelFPGA_lite/16.1/quartus/bin/up_hps```
