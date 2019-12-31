@@ -5,7 +5,7 @@
 1. Mount the DVD containing the repos: ```mount /dev/cdrom /media```
 1. As a root user, copy the repos to a local directory: ```mkdir /opt/repos; cp -rpv /media/* /opt/repos```
 1. install createrepo, yum-config-manager (see Add Repo [here](https://github.com/alex-aleyan/linux_wiki/wiki/yum-&-repos))
-1. disable all repos except the local one
+1. make sure to disable all repos except the local one
 
 
 
