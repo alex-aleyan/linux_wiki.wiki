@@ -14,7 +14,7 @@
         1. ```yum install kernel-devel bzip2 gcc make perl```
     1. In ```Oracle VM VirtualBox Manager```, add the shared folders (set the checkmark for auto-mount).
 1. Install Altera tools using [this](https://github.com/alex-aleyan/linux_wiki/wiki/altera-tools-installation) instructions.
-    1. Install minimal desktop my running ```install_minimal_desktop.sh``` which preforms:
+    1. Install minimal desktop by running ```install_minimal_desktop.sh``` which preforms:
         1. Installation of this packages:
             1. ```gnome-classic-session```
             1. ```gnome-terminal```
@@ -23,7 +23,8 @@
         1. Installation of this groups (you might have to configure groups; see __Work with the Groups__ [here](https://github.com/alex-aleyan/linux_wiki/wiki/yum-&-repos)): 
             1. ```X Window System```
             1. ```fonts``` 
-        1. Re-configuring OS to boot gnome visual desktop: 
+        1. Re-configuring OS to boot gnome visual desktop.
+    1. Follow [this](https://github.com/alex-aleyan/linux_wiki/wiki/altera-tools-installation) tutorial.
 
 
 
