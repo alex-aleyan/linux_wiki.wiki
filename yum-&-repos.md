@@ -127,7 +127,7 @@
     yum update
     ```
 
-1. To turn on/off a repo:
+1. To turn on/off a repo (disabling all repos except the local ones seems to resolve issues!):
 
     ```
     yum repolist all
