@@ -47,6 +47,7 @@ https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/
     yum install ${install_these_libs[@]}
     ```
 
+    1.  Also install these if RHEL7:
     ```
     unixODBC-libs*i686
     unixODBC*i686
