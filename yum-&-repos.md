@@ -105,6 +105,14 @@
     ```
     createrepo /home99/RHEL6.9_Server
     ```
+    1. if createrepo is not installed:
+
+        ```
+        rpm -ivh libxml2-python-2.9.1-5.el7.x86_64.rpm 
+        rpm -ivh deltarpm-3.6-3.el7.x86_64.rpm 
+        rpm -ivh python-deltarpm-3.6-3.el7.x86_64.rpm
+        rpm -ivh createrepo-0.9.9-23.el7.noarch.rpm
+        ```
  
 1. Let the yum know about the repo changes:
 
@@ -127,3 +135,10 @@
     yum-config-manager --enable <REPO NAME>
     yum-config-manager --disable <REPO NAME>
     ```
+    1. if yum-config-manageris not installed:
+
+        ```
+        rpm -ivh python-chardet-2.2.1*
+        rpm -ivh python-kitchen-1.1.1-*
+        rpm -ivh yum-utils-1.1.*
+        ```
