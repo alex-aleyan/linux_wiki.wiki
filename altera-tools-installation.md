@@ -41,6 +41,7 @@ https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/
     ncurses-libs.i686
     libstdc++*
     libstdc++*686
+    libpng12*
     )
 
     yum install ${install_these_libs[@]}
