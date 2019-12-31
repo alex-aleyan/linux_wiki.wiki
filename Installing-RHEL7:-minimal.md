@@ -12,7 +12,7 @@
     1. Mount the __VBoxGuestAdditions\_<Version here must match the VM's Version>.iso__ as __Controller: SATA CDROM__ ```mkdir /media/guestadditions; mount /dev/sr1 /media/guestadditions```
     1. Run the ```VBoxLinuxAdditions.run``` to install the GuestAdditions; it may require these utilities to be installed first:
         1. ```yum install kernel-devel bzip2 gcc make perl```
-    1. Add share folders in VirtualBox Manager and set the checkmark for auto-mount.
+    1. In ```Oracle VM VirtualBox Manager```, add the shared folders (set the checkmark for auto-mount).
 1. Install Altera tools using [this](https://github.com/alex-aleyan/linux_wiki/wiki/altera-tools-installation) instructions.
 
 
