@@ -116,7 +116,8 @@
  
 1. Let the yum know about the repo changes:
 
-    ```createrepo --update /home99/RHEL6.9_Server
+    ```
+    createrepo --update /home99/RHEL6.9_Server
     rm -rf /var/cache/yum/*
     yum clean all
     ```
@@ -135,7 +136,7 @@
     yum-config-manager --enable <REPO NAME>
     yum-config-manager --disable <REPO NAME>
     ```
-    1. if yum-config-manageris not installed:
+    1. if yum-config-manager is not installed:
 
         ```
         rpm -ivh python-chardet-2.2.1*
