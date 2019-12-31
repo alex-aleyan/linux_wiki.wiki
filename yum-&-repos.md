@@ -46,6 +46,8 @@
 
 ### Work with the Groups:
 
+    # Adding groups to the repo:
+    createrepo -g repodata/*comps.xml --update
     # List all available Group Packages:
     yum grouplist
     # Install a Group Packages
