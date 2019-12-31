@@ -10,7 +10,8 @@
     1. make sure to disable all repos except the just added local one.
 1. Install __VirtualBox Guest Additions__ in __Guest OS__ (CentOS7).
     1. Mount the __VBoxGuestAdditions\_<Version here must match the VM's Version>.iso__ as __Controller: SATA CDROM__ ```mkdir /media/guestadditions; mount /dev/sr1 /media/guestadditions```
-    1. 
+    1. Run the ```VBoxLinuxAdditions.run``` to install the GuestAdditions; it may require these utilities to be installed first:
+        1. ```yum install kernel-devel bzip2 gcc make perl```
 
 
 
