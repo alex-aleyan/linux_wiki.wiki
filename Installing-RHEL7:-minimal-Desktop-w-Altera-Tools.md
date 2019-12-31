@@ -24,7 +24,7 @@
             1. ```X Window System```
             1. ```fonts``` 
         1. Re-configuring OS to boot gnome visual desktop.
-    1. Follow [this](https://github.com/alex-aleyan/linux_wiki/wiki/altera-tools-installation) tutorial.
+    1. Follow [this](https://github.com/alex-aleyan/linux_wiki/wiki/altera-tools-installation) tutorial to install the Altera tools.
 
 
 
