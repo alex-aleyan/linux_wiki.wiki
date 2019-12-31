@@ -46,8 +46,8 @@
 
 ### Work with the Groups:
 
-    # Adding groups to the repo:
-    createrepo -g <path to repo>/repodata/*comps.xml --update
+    # Adding groups to the repo ([link](https://unix.stackexchange.com/questions/246953/how-do-i-get-yum-groupinstall-to-work-without-a-groups-install-file)):
+    createrepo -g <path to repo>/repodata/*comps.xml --update <path to repo>
     yum clean all
     # List all available Group Packages:
     yum grouplist
