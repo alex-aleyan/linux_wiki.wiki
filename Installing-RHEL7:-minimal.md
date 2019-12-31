@@ -20,7 +20,6 @@
             1. ```gnome-terminal```
             1. ```nautilus-open-terminal```
             1. ```control-center```
-            1. ```liberation-mono-fonts```
         1. Installation of this groups (you might have to configure groups; see __Work with the Groups__ [here](https://github.com/alex-aleyan/linux_wiki/wiki/yum-&-repos)): 
             1. ```X Window System```
             1. ```fonts``` 
