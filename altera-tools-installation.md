@@ -1,4 +1,4 @@
-VirtualBix Links: \
+VirtualBox Links: \
 https://download.virtualbox.org/virtualbox/5.2.8/ \
 https://gist.github.com/larsar/1687725 \
 https://www.tutorialspoint.com/virtualization2.0/virtualization2.0_virtualbox.htm \
