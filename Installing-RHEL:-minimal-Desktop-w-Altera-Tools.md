@@ -18,7 +18,7 @@
     1. ```export https_proxy="https://<your_proxy_here>:80```
 1. Configure GIT
 1. Install Altera tools using [this](https://github.com/alex-aleyan/linux_wiki/wiki/altera-tools-installation) instructions.
-    1. Install minimal desktop by running ```install_minimal_desktop.sh``` which preforms:
+    1. Centos7: Install minimal desktop by running ```install_minimal_desktop.sh``` which preforms:
         1. Installation of this packages:
             1. ```gnome-classic-session```
             1. ```gnome-terminal```
