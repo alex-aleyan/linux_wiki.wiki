@@ -5,6 +5,7 @@ alias lspdf="evince"
 #git
 alias gitcd='cd $(git rev-parse --show-cdup)'
 
+#Altera Path & Enviroment:
 export ALTERA_DIR="/opt/tools/intelFPGA_lite/16.1"
 export MODELSIM="${ALTERA_DIR}/modelsim_ase/modelsim.ini"
 export QSYS_ROOTDIR="${ALTERA_DIR}/quartus/sopc_builder/bin"
