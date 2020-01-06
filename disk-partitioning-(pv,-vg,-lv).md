@@ -52,9 +52,12 @@
       - ```lvcreate -n my_lv -l 100%FREE vg_1```
     - Check that the device for the just created Logic Volume: ```ls /dev/mapper/vg_1```
     - Make a filesystem on the just created Logic Volume: ```mkfs -t ext4 /dev/mapper/vg_1-my_lv```
-    - Mount the Logic Volume: ```mkdir -m 775 /mnt/my_lv; mount /dev/mapper/vg_1-my_lv /mnt/my_lv```
-    - See the space occupied by the Mounted Logic Volume: ```df -TH /mnt/my_lv```
-    - (Optional) Add the Logic Volume to fstab: ```/dev/mapper/vg_1-my_lv /mnt/my_lv ext4 defaults 1 2```
+    - Mount the Logic Volume: ```mkdir -m 775 /mnt/my_lv; mount /dev/mapper/vg_1-my_lv /opt/my_lv```
+    - See the space occupied by the Mounted Logic Volume: ```df -TH /opt/my_lv```
+    - (Optional) Add the Logic Volume to fstab: 
+        ```
+        /dev/mapper/vg_1-my_lv /opt/my_lv ext4 defaults 1 2
+        ```
 1. Growing LVM Logical Volumes:
     - Short and Fast: 
         - Check the current size of a Volume Group: 
