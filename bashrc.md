@@ -39,8 +39,7 @@ alias lsHD='lshal | grep -A 5 block\.device\ | grep -A 4 sd | egrep "sd|storage_
 alias lsHDD='lshal -t | grep storage_serial '
 alias lsDISK='palimpsest'
 alias wire='sudo TMP=/opt/tmp XAUTHORITY=$HOME/.Xauthority wireshark'
-alias backupOEscripts='rsync -a --progress /opt/OE_scripts/* aaleyan@backup_server:~/OE_scripts_$(date +%Y%m%d%H%M%S)'
-alias dvrPanel='cd /opt/alpsInstall/dsp/nonTactical/dvr_panel; ./dvrPanel &'
+#alias backupscripts='rsync -a --progress /opt/scripts/* admin@backup_server:~/scripts_$(date +%Y%m%d%H%M%S)'
 alias diffDirs='diff --brief --new-file --recursive '
 
 
