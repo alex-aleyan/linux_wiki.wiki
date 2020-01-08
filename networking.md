@@ -42,9 +42,9 @@
 
 ## Long
 
-###### Clean XES:###### 
+###### Clean XES 
 
-#### Current BIOS Settings:#### 
+#### Current BIOS Settings 
   - **BIOS→Setup Utilities→Advanced→**
     - **Advanced→Peripheral Configuration→PCIe Max Read Request Size** **Auto???** \\
     - **Processor Configuration->Hyper-Threading[ALL] <Enabled>** \\
@@ -64,7 +64,7 @@
       - **Memory Thermal -> Memory Power Savings Mode <Disable>** \\
       - **Memory Timing & Voltage Override/Memory Frequency <auto???>** \\ 
 
-#### Optional: Install OFED (MLNX_OFED_LINUX-3.4-1.0.0.0 (OFED-3.4-1.0.0)):#### 
+#### Optional: Install OFED (MLNX_OFED_LINUX-3.4-1.0.0.0 (OFED-3.4-1.0.0)) 
   [root@hn_server ~]# yum install --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new python-devel lsof redhat-rpm-config rpm-build libxml2-python gcc kernel-devel-2.6.32-642.el6.x86_64
   [root@hn_server ~]# yum install --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new gtk2 atk cairo gcc-gfortran numactl tcsh tk dmidecode
   [root@hn_server ~]# cp /lib/modules/2.6.32-642.el6.x86_64 rhel-xes_hpc_new/lib/modules/
@@ -74,11 +74,11 @@
   [root@hn_server /]# ./mlnxofedinstall --add-kernel-support --skip-repo
   [root@blade01 ~]# mlnx_tune -p THROUGHPUT
 
-#### Install cpupower command:#### 
+#### Install cpupower command 
   [root@hn_server ~]# yum remove --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new/ cpufrequtils
   [root@hn_server ~]# yum install --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new cpupowerutils
 
-#### (USE METHOD SHOWN NEXT INSTEAD OF THIS METHOD) Configure NICs as ETH:#### 
+#### (USE METHOD SHOWN NEXT INSTEAD OF THIS METHOD) Configure NICs as ETH 
   [root@hn_server ~]# ssh blade01  
   [root@blade01 ~]# /sbin/connectx_port_config
   [root@hn_server ~]# vi /opt/chroots/hpc_os_images//rhel-xes_hpc_new/etc/infiniband/connectx.conf
@@ -141,7 +141,7 @@ modprobe ipmi-si
 
 </code>
 
-####  vim /etc/sysctl.conf:#### 
+####  vim /etc/sysctl.conf 
 <code>
 [root@test1 ~]# vi /etc/sysctl.conf
 net.core.rmem_max = 536870912 #536870912 Bytes is 512 * 2^20 where 1 * 2^20 is 1 MB not Mb
@@ -174,9 +174,9 @@ net.ipv4.udp_mem = 12364032 16485376 24728064 ???
 net.ipv4.udp_rmem_min = 4096 ???
 net.ipv4.udp_wmem_min = 4096 ???
 </code>
-###### ALL:###### 
+###### ALL 
 
-#### NIC:#### 
+#### NIC 
 ''watch -n 0.1 "ethtool --statistics eth3 | grep -E \ "offload|desc|jabber||tx_packets|tx_bytes|rx_packets|rx_bytes|error|drop| \
 collisions|aggregated|flushed|stop|timeout|fail|filter|clean\" '' \\
 ''ethtool -l eth3'' \\
@@ -185,21 +185,21 @@ collisions|aggregated|flushed|stop|timeout|fail|filter|clean\" '' \\
 ''ethtool -L eth3 tx <NUM> rx <NUM>'' \\
 
 
-#### KERNEL:#### 
+#### KERNEL 
 ''watch -d -n 1 'netstat -su' '' \\
 ''watch -d -n 1 'netstat -i' '' \\
 ''watch -d -n 1 'netstat -nau' '' \\
 
-#### NUMA CPU:#### 
+#### NUMA CPU 
 ''trubostat -interval 1 --debug'' \\
 ''watch -d numastat -cn'' \\
 
-#### MEMORY:#### 
+#### MEMORY 
 ''watch -d numactl -H'' \\
 ''watch -d numastat -mc'' \\
 ''watch -d numastat -cn''
 
-#### IRQ:#### 
+#### IRQ 
 ''watch -d cat /proc/interrupts''
 
 ''cat /proc/irq/<IRQ_NUM>/smp_affinity # IRQ_NUM found from /proc/interrupts file'' \\
@@ -208,7 +208,7 @@ collisions|aggregated|flushed|stop|timeout|fail|filter|clean\" '' \\
 ''cat /proc/irq/<IRQ_NUM>/smp_affinity_list # IRQ_NUM found from /proc/interrupts file'' \\
 ''echo 10 > /proc/irq/<IRQNUM>/smp_affinity_list''
 
-#### Sources:#### 
+#### Sources 
 https://community.mellanox.com/docs/DOC-2490 \\
 https://www.coverfire.com/articles/queueing-in-the-linux-network-stack/ \\
 https://access.redhat.com/sites/default/.../20150325_network_performance_tuning.pdf \\
@@ -321,7 +321,7 @@ Problem Notes:
   
 </code>
 
-#### Current XES Settings:#### 
+#### Current XES Settings 
 **BIOS→Setup Utilities→Advanced→Advanced→Peripheral Configuration→PCIe Max Read Request Size** **Auto???** \\
 
 **BIOS→Setup Utilities→Advanced→Processor Configuration->Hyper-Threading[ALL] <Enabled>** \\
@@ -572,7 +572,7 @@ modprobe ipmi-si
 touch /var/lock/subsys/local
 </code>
 
-#### Mellanox Proceedure:####   
+#### Mellanox Proceedure   
 Note:
   * The **PCIe generation** has to suit the adapter (In most cases, **PCIe Gen3** which operates at **8Gt/s**).
   * Using **x16 slot** is beneficial even when **8x adapter** is used since additional **buffers** allocated by **CPU**.
@@ -650,7 +650,7 @@ Options:
 29. The command above generates some content into the /etc/ifiniband/connectx.conf file, copy the generated content to connectx.conf file on your Master Node:
   [root@hn_server ~]# vi /opt/chroots/hpc_os_images//rhel-hpc/etc/ifiniband/connectx.conf
   /sbin/connectx_port_config -d 0000:83:00.0 -c eth
-#### Setup QPERF:#### 
+#### Setup QPERF 
 Resources: \\
 https://fasterdata.es.net/network-tuning/udp-tuning \\
 
@@ -764,7 +764,7 @@ Tx:
   cat /sys/class/net/eth4/device/numa_node
   numactl -H
 
-#### Network Performance Debugging:#### 
+#### Network Performance Debugging 
 ^  Ring Buffer (NIC HW)<=DA  ^  TA=>QDISK (KERNEL)<=DA  ^  TA=>Application Buffer (User Space)  ^
 |  Section 1  |  Section 2  |  Section 3  |
 
@@ -816,7 +816,7 @@ watch -d -n 0.5 numastat -m </code>
 
 
 
-###### Red Hat Enterprise Linux Network Performance Tuning Guide:###### 
+###### Red Hat Enterprise Linux Network Performance Tuning Guide 
 Source: **"Red Hat Enterprise Linux Network Performance Tuning Guide.pdf"**
 ===ethtool (Networking Tools):===
 1. Displays NIC settings:
@@ -885,7 +885,7 @@ Alteratively, you can use:
   echo "0" > /proc/sys/net/ipv4/tcp_sack
 2. Place you sysctl scripts into the **/etc/sysctl.conf** file to make the setting persistent.
   echo "sysctl -w net.ipv4.tcp_sack=0" >> /etc/sysctl.conf
-#### Identifying the Bottleneck (aka Overflow; Gathering Statistics Information):#### 
+#### Identifying the Bottleneck (aka Overflow; Gathering Statistics Information) 
 1. Packet drops and overruns typically occur when the RX buffer on the NIC card cannot be drained
 fast enough by the kernel. \\
 2. If Kernel drains the packets at slower rate than the network provides them, the NIC discards incoming packets and increment a Discard Counter. \\
@@ -936,7 +936,7 @@ that passes after receiving traffic, before issuing a hard interrupt: \\
 5. Increase the number of TCP Streams. Using more streams is more efficient at transferring data:
   netstat -neopa #shows the number of connections an application is using. \\
 
-#### Adapter Queue:#### 
+#### Adapter Queue 
 1. Check the statistics on each CPU core's SoftIRQ:
   cat /proc/net/softnet_stat
   #The output for the command above
@@ -971,7 +971,7 @@ OR
    TX: 512
   ethtool -G eth4 rx 2048tx 1024
 
-#### Adapter RX/TX Buffer Tuning:#### 
+#### Adapter RX/TX Buffer Tuning 
 Often increasing the Receive Buffer size helps to prevent packet drops
   ethtool -g eth4
    Ring parameters for eth3:
@@ -988,14 +988,14 @@ Often increasing the Receive Buffer size helps to prevent packet drops
   ethtool -G eth4 rx 8192 tx 4096
   #Use /sbin/ifup-local to make commands persistent.
 
-#### Adaptive Transmit Queue Length:#### 
+#### Adaptive Transmit Queue Length 
   ip link #to see the qlen value
   ip -s link #to if there are any drops on the TX Queue for an adapter
   ip link set dev eth4 txqueuelen VALUE #to set the qlen value
   #a udev rule can be written to apply the qlen to the interface as it's created.
   #or the network scripts can be extended with a script in /sbin/ifup-local
 
-#### Module Parameters:#### 
+#### Module Parameters 
   dmesg | grep 'Ethernet driver'
   modinfo mlx4_en
   ls -la /sys/module/mlx4_en/parameters/ # to see avaialable parameters
@@ -1007,7 +1007,7 @@ Often increasing the Receive Buffer size helps to prevent packet drops
   #Note Driver parameters can be set via **ethtool** when module option is not available:
   ethtool -C eth4 rx-usecs 1000 #already discussed above
   
-#### Adapter Offloading:#### 
+#### Adapter Offloading 
 1.  To reduce CPU load from the system, modern network adapters have offloading features which move some network processing load onto the network interface card. \\
 2. The kernel can submit large (up to 64k) TCP segments to the NIC, which the NIC will then break down into MTU-sized segments. \\
 3. Offloading features are often enabled by default.
@@ -1020,7 +1020,7 @@ The offloading parameter tuning is performed by turning a feature off and observ
 **RX check-summing:** Processing of receive data integrity \\
 **TX check-summing:**Processing of transmit data integrity (required for TSO) \\
 
-#### UDP Buffer Tuning:#### 
+#### UDP Buffer Tuning 
 1. Less complex protocol than TCP. \\
 2. contains no session reliability. \\
 3. Application is responsible to identify and re-transmi dropped packets. \\
@@ -1039,14 +1039,14 @@ The offloading parameter tuning is performed by turning a feature off and observ
   sysctl -w net.core.rmem_max=16777216
 8.4 Restart the application for the new settings to take effect:
 
-#### NUMA Architecture:#### 
+#### NUMA Architecture 
 1. Splits a subset of CPU, memory and devices into different **nodes**. \\
 2. Each **node** is similar to a small computer with a fast interconnect, but all nodes share a common **operating system**. \\
 3. Tuning a **NUMA** system differs from tuning a **non-NUMA** system. \\
 4. On a NUMA system, for all devices belonging to a single NUMA node, the devices' interrupts must be grouped to belong to the CPU cores of that NUMA node (In other words, you don't want the hardware on node1 to set interrupts to CPUs on node0, or node2; the must be set the the CPUs that belong to the same node as the hardware that's setting the interrupts!). \\
 5. **irqbalance** is NUMA-aware allowing interrupts to balance only the CPUs within a given NUMA node.
 
-#### Determine NUMA nodes:#### 
+#### Determine NUMA nodes 
 1. Determine the number of NUMA nodes a system has:
   ls -ld /sys/devices/system/node/node*
   drwxr-xr-x. 3 root root 0 Aug 15 19:44 /sys/devices/system/node/node0
@@ -1090,7 +1090,7 @@ The offloading parameter tuning is performed by turning a feature off and observ
    ntuple-filters: off
    receive-hashing: on
   ethtool -K eth4
-#### How to Clear/Reset ethtool Statistics:#### 
+#### How to Clear/Reset ethtool Statistics 
   [root@hpc_node02 ~]# ethtool -i eth3
   driver: mlx4_en
   version: 3.4-1.0.0 (25 Sep 2016)
@@ -1107,7 +1107,7 @@ The offloading parameter tuning is performed by turning a feature off and observ
   [root@hpc_node02 ~]# modprobe mlx4_en
   [root@hpc_node02 ~]# /etc/init.d/network start
 
-###### Queueing in the Linux Network Stack:###### 
+###### Queueing in the Linux Network Stack 
 Source: https://www.coverfire.com/articles/queueing-in-the-linux-network-stack/
 
 **Packet Queues**: \\
@@ -1221,7 +1221,7 @@ Closely related to the **QDisc**. \\
 3. Another way to solve the problem described is to use **QDisc** with many queues (ideally 1 per network flow). \\
 The **Stochastic Fairness Queueing (SFQ) QDisc**, and **Fair Queueing with Controlled Delay (fq_codel) QDisc** have a queue per network flow! \\
    
-#### MANIPULATING QUEUE SIZES IN LINUX:#### 
+#### MANIPULATING QUEUE SIZES IN LINUX 
 
 **Driver Queue**: \\
 1. **ethtool** command: \\
@@ -1307,12 +1307,12 @@ The **minor number** identifies the **class** within that **QDisc**. \\
 This accounts for the overhead which comes from breaking IP packets into a bunch of 53-byte ATM cells. \\
 5) If you are using **PPPoE**  then you probably want to account for the **PPPoE** overhead with the **overhead** parameter. \\
    
-#### TCP SMALL QUEUES:#### 
+#### TCP SMALL QUEUES 
 1. The per-socket TCP queue limit can be viewed and controlled with the following /proc file: \\
    [user@host ~]$ cat /proc/sys/net/ipv4/tcp_limit_output_bytes
 you should not need to modify this value in any normal situation. \\
 
-###### Useful Commands and Files:###### 
+###### Useful Commands and Files 
 Some useful commands:
 <code>
 netstat --route #same as route -en
@@ -1462,7 +1462,7 @@ ypcat hosts | grep serling // when setting up NIS using SYSTEM->ADMINISTRATION->
 
 </code>
 
-#### NETWORK THEORY (To be completed):#### 
+#### NETWORK THEORY (To be completed) 
 
 computer.howstuffworks.com:
 
@@ -1529,7 +1529,7 @@ Class A, Class B, and Class C are most frequently used in creating **subnet**s.
 
 Note: for a given **subnet** address, the **first address** is reserve as the address of the **subnet** itself; the **last address** identifies the broadcast address for systems (all nodes/hosts?) on that **subnet**. Also, for a given host using **127.0.0.1** is talking to itself (loop back).
 
-#### DNS:#### 
+#### DNS 
 **D**omain **N**ame **S**ystem is an data exchange protocol on the internet (see TCP/IP). It's basically yellow pages data base which converts user friendly names like "www.someWebsiteName.com" to an actual IP address "129.2.16.3" In other words, it's a catalog of aliases. When your machine places a request to access a website or to send an email, the server performs **DNS name resolution** (the process of converting an alias to an actual IP address). This data base is distributed over million machines throughout the world and yet behaves like a single integrated data base. There is 1 of 2 tasks usually performed by a DNS server:
   * Maintain a small Database of Domain Names and IP Addresses most often used on its own network (store frequently used data locally to reduce the internet traffic from other DNS domains). This service is usually managed by your local ISP and consists of next requrests:
     * If it has the domain name and IP address in its database, it resolves the name itself.
@@ -1663,7 +1663,7 @@ Name	        Address range	              Number of addresses	Classful descriptio
 
 VPN Virtual Private Networks, and IP Tunnel used when private networks need to communicate with each other: \\
 
-#### Process C-States:#### 
+#### Process C-States 
 Source http://www.hardwaresecrets.com/everything-you-need-to-know-about-the-cpu-c-states-power-saving-modes \\
 **C1**-State: 
   * a.k.a. **Halt State** or **Auto Halt State**. 
