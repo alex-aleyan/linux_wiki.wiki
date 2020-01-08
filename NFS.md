@@ -40,14 +40,14 @@ security is implemented by mapping users from the client systems to users on the
 ### Sharing NFS Filesystems:
 1. The **/etc/export** format:
 Format: **Directory Host(access options) Host(access options)**
-## Hostnames: can be:==
+## Hostnames: can be:
   * **(*)**: any client
   * **(192.168.100.100)**: a specific client by ip address.
   * **(host2):** a specific client by clientname (see /etc/hosts); (Ex: 192.168.40.0/255.255.255.0): a domain/mask combination.
   * ***.mylinux.net**: any client on a domain name
   * **????.mylinux.net**: any clientname starting with 4-letter clientname in the .mylinux.net domain.
   * **@nisgroup**: client contained in NIS group
-## Access Options:==
+## Access Options:
   * **ro**: read only.
   * **rw**: read/write.
   * **insecure**: enables any computer, even one that doesn’t use a secure NFS port, to access the directory.
@@ -69,7 +69,7 @@ Format: **Directory Host(access options) Host(access options)**
 
 4. The **/etc/fstab** format:
   host:mountfromdirectory  mountpoint  FileSystemType  options  0  0
-## File System Type==
+## File System Type
   * **auto**: the file system type detected automagically.
   * **nfs**: Network File System.
   * **vfat, ntfs**: Windows types of file systems where 95,98 and ME use **vfat (aka FAT32)**, and NT, 2000, and XP use **ntfs** but are backwards compatible with **vfat**.
@@ -77,7 +77,7 @@ Format: **Directory Host(access options) Host(access options)**
   * **ext2, ext3, ext4, swap, jfs, reiserfs...**: are all Linux types of file systems.
   * **udf,iso9660**: used for CDs/DVDs
 
-## options:==
+## options:
   * **_netdev**: indicates it's a network device; thus, mount it after bringing up the network (only walid with fstype nfs)!
   * **hard/soft**: **hard** (default) means that if the NFS server disconnects or goes down while a process is waiting to access it, the process will hang until the server comes back up. Helpful if it is critical that the data you are working with stay in sync with the programs that are accessing it. **soft** means the process will time out.
   * **resize**: The block of data in bytes used when requesting data; resizing up from default 1024 byte block will improve performance on fast, error free networks.
