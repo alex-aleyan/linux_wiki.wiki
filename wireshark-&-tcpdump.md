@@ -1,4 +1,4 @@
-### Wireshark:### 
+### Wireshark:
   - To set the default path for the unnamed capture files:
     
     ```
@@ -18,7 +18,7 @@
     ```yum install gtk2-engines --installroot=/somepath/chroots/rhel-node```
     
 
-### TCP DUMP:### 
+### TCP DUMP:
   - Options:
     
     ```
