@@ -1,3 +1,10 @@
+https://techjourney.net/create-migrate-existing-working-redhat-centos-system-to-raid-1-raid-10/ \
+https://www.howtoforge.com/set-up-raid1-on-a-running-lvm-system-debian-etch \
+http://www.ducea.com/2009/03/08/mdadm-cheat-sheet/ \
+https://raid.wiki.kernel.org/index.php/RAID_setup \
+https://lists.debian.org/debian-user/2015/04/msg00761.html \
+https://gist.github.com/plepe/52ecc9f18efb32c68d18
+
 ### Cheat Sheet:
   - Show current situation:
     - ```mdadm --detail /dev/md? | grep dev```
@@ -178,6 +185,7 @@
     ```
 ### The Rest:
 
+```
   mdadm --examine --scan
   mdadm --examine --scan >> /etc/mdadm.conf
   mdadm --assemble --scan
@@ -188,7 +196,6 @@
   
   watch "mdadm --detail /dev/md? | grep dev"
   watch "cat /proc/mdstat"
-
 
 
 UUIDs:
@@ -210,21 +217,33 @@ UUIDs:
   mdadm --manage /dev/md1 -a /dev/sdb1 
   OR 
   mdadm --add /dev/md1 /dev/sdb1
-
+```
 
 ### WARNING: Device mismatch detected for vg/lv which is accessing /dev/sdX# instead of (null):
 1. Remove physical volume:
-  pvremove /dev/sdX#
-  vgchange --refresh vg1
-2.
-  mdadm --examine --scan
-  mdadm --examine --scan >> /etc/mdadm.conf
-3.
-  mdadm --assemble --scan 
-  cat /proc/mdstat
+
+    ```
+    pvremove /dev/sdX#
+    vgchange --refresh vg1
+    ```
+2. FIXME: say something here
+
+    ```
+    mdadm --examine --scan
+    mdadm --examine --scan >> /etc/mdadm.conf
+    ```
+3. FIXME: say something here
+
+    ```
+    mdadm --assemble --scan 
+    cat /proc/mdstat
+    ```
 4. Reboot
 
+    ```
 ### Procedure:
+
+```
 Boot from sda \\
 sdb is clone of sda \\
 create raid device on sdc \\
@@ -288,7 +307,6 @@ Load the required modules into the KERNEL:
   
     unused devices: <none>
 
-```
 mdadm --examine --scan >> /etc/mdadm.conf
 
 mkfs.ext3 /dev/md1
