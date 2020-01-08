@@ -54,10 +54,11 @@ udevadm control --log-priority=info
         * whether it is 32-bit or 64-bit. 
         * which devices are in each slot.
         * many details about the types of devices attached to the system.
-1. BIOS allows you to enable/disable hardware.
-1. BIOS allows you to change device settings.
-1. BIOS allows you to configure NIC PXE Boot Settings to boot from server found on the network.
-1. BIOS allows you to configure Virtualization Settings to run the system as a Virtual Host (CPU must include Intel Virtual Technology or AMD Secure Virtual Machine (SVM) support. It).
+1. BIOS allows you to 
+    * enable/disable hardware.
+    * change device settings.
+    * configure NIC PXE Boot Settings to boot from server found on the network.
+    * configure Virtualization Settings to run the system as a Virtual Host (CPU must include Intel Virtual Technology or AMD Secure Virtual Machine (SVM) support. It).
 
 ### 2. GRUB Boot Loader:
 1. BIOS finds the master boot record on the first hard disk and begins loading that boot loader in stages.
