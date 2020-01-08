@@ -1,78 +1,91 @@
 ### Cheat Sheet:
   - Show current situation:
-    - ''mdadm %%--%%detail /dev/md? | grep dev''
-    - ''cat /proc/mdstat''
-    - ''mdadm %%--%%detail %%--%%scan''
-    - ''mdadm %%--%%examine %%--%%scan''
-    - ''mdadm %%--%%examine /dev/sd??''
+    - ```mdadm --detail /dev/md? | grep dev```
+    - ```cat /proc/mdstat```
+    - ```mdadm --detail --scan```
+    - ```mdadm --examine --scan```
+    - ```mdadm --examine /dev/sd??```
   - Create
-    - ''%%mdadm --create --verbose /dev/md0 --level=1 /dev/sda1 /dev/sdb2%%''
+    - ```mdadm --create --verbose /dev/md0 --level=1 /dev/sda1 /dev/sdb2```
   - Create Config
-    - ''%%mdadm --detail --scan >> /etc/mdadm.conf%%''
+    - ```mdadm --detail --scan >> /etc/mdadm.conf```
   - Remove drive:
-    - ''%%mdadm /dev/md0 --fail /dev/sda1 --remove /dev/sda1%%''
+    - ```mdadm /dev/md0 --fail /dev/sda1 --remove /dev/sda1```
   - Add drive:
-    - ''%%mdadm --add /dev/md0 /dev/sdb1%%''
-    - ''%%mdadm --grow --raid-devices=3 /dev/md1 --add /dev/md1 /dev/sdb1 /dev/sdc1%%''
+    - ```mdadm --add /dev/md0 /dev/sdb1```
+    - ```mdadm --grow --raid-devices=4 /dev/md1 --add /dev/md1 /dev/sdb1 /dev/sdc1```
 ###  Adding drive:
   * Reduce the number of raided devices to 1 to prevent the raid synchronization (in case if the drives to be added contained corrupted raid devices).
 
-  mdadm --grow --raid-devices=1 /dev/md1 --force
-
+    ```
+    mdadm --grow --raid-devices=1 /dev/md1 --force
+    ```
   * Check the current situation:
 
-  mdadm --examine --scan 
-  cat /proc/mdstat
-
+    ```
+    mdadm --examine --scan 
+    cat /proc/mdstat
+    ```
   * Remove RAID for the new disks, just in case the RAID was set up on the “new” disks before:
 
-  mdadm --stop --scan
-  mdadm --zero-superblock /dev/sdb{1..9}
-
+    ```
+    mdadm --stop --scan
+    mdadm --zero-superblock /dev/sdb{1..9}
+    ```
   * Change the partition table of disks to MBR with the following commands. Skip this step if your disks do not have GTP partition table.
 
-  parted /dev/sdb
-  (parted) mktable msdos
-  (parted) quit
-  Answer Y(es) when prompted with “warning: The existing disk label on /dev/sdb will be destroyed and all data on this disk will be lost. Do you want to continue?”
-  
-  Linux Convert GTP to MBR
-
+    ```
+    parted /dev/sdb
+    (parted) mktable msdos
+    (parted) quit
+    Answer Y(es) when prompted with “warning: The existing disk label on /dev/sdb will be destroyed and all data on this disk will be lost. Do you want to continue?”
+    
+    Linux Convert GTP to MBR
+    ```
   * Send update to kernel:
 
-  partprobe /dev/sdb
+    ```
+    partprobe /dev/sdb
+    ```
 
   * Partition new drive like raid drive:
 
-  sfdisk -d /dev/sda | sfdisk --force /dev/sdb
+    ```
+    sfdisk -d /dev/sda | sfdisk --force /dev/sdb
+    ```
 
   * Set the partition type to Linux Raid Autodetect:
 
-```
-fdisk /dev/sdb
-
-Command (m for help): t
-Partition number (1-5): 1
-Hex code (type L to list codes): fd
-Changed system type of partition 1 to fd (Linux raid autodetect)
-Repeat the process for the rest of the partitions on the disk. Then, make the change permanent:
-
-Command (m for help): w
-Linux RAID AutoDetect Partition Type
-```
-
+    ```
+    fdisk /dev/sdb
+    
+    Command (m for help): t
+    Partition number (1-5): 1
+    Hex code (type L to list codes): fd
+    Changed system type of partition 1 to fd (Linux raid autodetect)
+    Repeat the process for the rest of the partitions on the disk. Then, make the change permanent:
+    
+    Command (m for help): w
+    Linux RAID AutoDetect Partition Type
+    ```
   * And then send update to kernel:
 
-  partprobe /dev/sdb
+    ```
+    partprobe /dev/sdb
+    ```
 
   * Install GRUB onto the drives:
 
-  GRUB> root (hd0,0)
-  GRUB> setup (hd0)
+    ```
+    GRUB> root (hd0,0)
+    GRUB> setup (hd0)
+    ```
 
   * Add the drives to begin synchronization
 
-  mdadm --grow --raid-devices=3 /dev/md1 --add /dev/sdb1 /dev/sdc1
+    ```
+    mdadm --grow --raid-devices=3 /dev/md1 --add /dev/sdb1 /dev/sdc1
+    ```
 
 ### Migrate from RAID /dev/md to NON-RAIDed /dev/sd device:
   * Launch Rescue DVD.
@@ -81,7 +94,7 @@ Linux RAID AutoDetect Partition Type
     ```
     mdadm --zero-superblock /dev/sdb{1..9}
     ```
-  * Change the Partition Type from the **fd (Active RAID)** to the **83 (Linux)** for the ''/dev/sda1'' partition and to the **8e (Linux LVM)** for the ''/dev/sda{2..4}'' partitions.
+  * Change the Partition Type from the **fd (Active RAID)** to the **83 (Linux)** for the ```/dev/sda1``` partition and to the **8e (Linux LVM)** for the ```/dev/sda{2..4}``` partitions.
 
     ```
     Command (m for help): t
@@ -100,8 +113,8 @@ Linux RAID AutoDetect Partition Type
     fsck -fy /dev/sda1
     fsck -fy /dev/mapper/vg1-*
     ```
-  * Mount the ''/dev/mapper/vg1-root'' at ''/mnt/root''
-  * Change the ''/boot'' mount entry in the **fstab** file from the ''/dev/md1'' device to the ''/dev/sda1'' partition.
+  * Mount the ```/dev/mapper/vg1-root``` at ```/mnt/root```
+  * Change the ```/boot``` mount entry in the **fstab** file from the ```/dev/md1``` device to the ```/dev/sda1``` partition.
 
     ```
     sed -i -e 's!/dev/md1!/dev/sda1!g' /mnt/root/etc/fstab
@@ -112,7 +125,7 @@ Linux RAID AutoDetect Partition Type
     ```
     vgchange -a y vg1
     ```
-  - Mount the ''/dev/mapper/vg1-root'' at ''/mnt/root''
+  - Mount the ```/dev/mapper/vg1-root``` at ```/mnt/root```
   - Check the current situation with the physical volumes, volume groups, logic volumes, and the file system's sizes/occupation:
 
     ```
