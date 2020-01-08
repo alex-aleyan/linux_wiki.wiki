@@ -34,63 +34,64 @@ udevadm control --log-priority=info
 ```
 
 ### Boot process:
-1. Starting HARDWARE from BIOS.gg
-1. Finding the location of the BOOT LOADER (GRUB) in the BOOT RECORD and starting the BOOT LOADER.gg
-1. Starting KERNEL and INITIAL RAM DISK for the selected OS.gg
-1. Starting the INIT Process (upstart init daemon).gg
-1. Starting INITIALIZATION SCRIPTS and SERVICES for the current runlevel.gg
+1. Starting HARDWARE from BIOS.
+1. Finding the location of the BOOT LOADER (GRUB) in the BOOT RECORD and starting the BOOT LOADER.
+1. Starting KERNEL and INITIAL RAM DISK for the selected OS.
+1. Starting the INIT Process (upstart init daemon).
+1. Starting INITIALIZATION SCRIPTS and SERVICES for the current runlevel.
 
 ### 1. BIOS (Basic Input Output System):
-1. Initializes hardware and hands off control of the boot process to the BOOT LOADER.gg
-1. BIOS used to:gg
-  1. Setup Utility.gg
-  1. Change Boot Order (useful for Rescue Mode or Fresh Install to boot from CD).gg
-  1. BIOS provides info about: type of system, its BIOS version, its processors, its memory slots and types, whether it is 32-bit or 64-bit, which devices are in each slot, and many details about the types of devices attached to the system.gg
-1. BIOS allows you to enable/disable hardware.gg
-1. BIOS allows you to change device settings.gg
-1. BIOS allows you to configure NIC PXE Boot Settings to boot from server found on the network.gg
-1. BIOS allows you to configure Virtualization Settings to run the system as a Virtual Host (CPU must include Intel Virtual Technology or AMD Secure Virtual Machine (SVM) support. It).gg
+1. Is a small program stored on the motherboard.
+1. Initializes hardware and hands off control of the boot process to the BOOT LOADER.
+1. BIOS used to:
+    1. Setup Utility.
+    1. Change Boot Order (useful for Rescue Mode or Fresh Install to boot from CD).
+    1. BIOS provides info about: type of system, its BIOS version, its processors, its memory slots and types, whether it is 32-bit or 64-bit, which devices are in each slot, and many details about the types of devices attached to the system.
+1. BIOS allows you to enable/disable hardware.
+1. BIOS allows you to change device settings.
+1. BIOS allows you to configure NIC PXE Boot Settings to boot from server found on the network.
+1. BIOS allows you to configure Virtualization Settings to run the system as a Virtual Host (CPU must include Intel Virtual Technology or AMD Secure Virtual Machine (SVM) support. It).
 
 ### 2. GRUB Boot Loader:
-1. BIOS finds the master boot record on the first hard disk and begins loading that boot loader in stages.gg
-  1. BOOT LOADER tries to run the KERNEL and the content of the initial RAM DISK (which contains DRIVES and SOFTWARE needed to boot your hardware).gg
-  1. Boot Loader may fail when:gg
-    1. Unable to locate Active Partition: gg
+1. BIOS finds the master boot record on the first hard disk and begins loading that boot loader in stages.
+  1. BOOT LOADER tries to run the KERNEL and the content of the initial RAM DISK (which contains DRIVES and SOFTWARE needed to boot your hardware).
+  1. Boot Loader may fail when:
+    1. Unable to locate Active Partition: 
       1. if the boot loader is on the storage medium, the partition is usually marked as bootable. 
-      1. If sure the boot loader is on a disk, use fdisk to make the partition bootable.gg
-    1. Selected boot device not available:gg
-      1. Master Boot Record is either deleted from the hard drive, or the content of the Hard Drive is expected to be loaded from another boot loader (boot CD).gg
-      1. Try booting the system from other media.gg
-      1. If the master Boot Record indeed was erased, try booting rescue media to attempt to recover the contents of the disk.gg
-      1. Try using Disk Forensics to find the data on the disk.gg
-      1. If the Master Boot Record was overwritten due to another operating system being installed on another disk partition, try reinstalling the Master Boot Record from the Rescue Mode.gg
-    1. Text-Based GRUB prompt appears:gg
-      1. means that the master boot record portion of GRUB was found, but GRUB failed to find the next stage of the boot process and a menu of operating systems to load.gg
-      1. This happens when the BIOS detects the disks in the wrong order and looks for the grub.conf file on the wrong partition. This can be corrected by listing the contents of the grub.conf and entering root, kernel and initrd lines manually. To list the content of the file, type cat (hd0,0)/grub/grub.conf ; if it doesn’t work, try (hd0,1)/grub/grub.conf ; if it doesn’t work, try (hd1,0)/grub/grub.conf and so on. Once the lines representing the grub.conf file are found, manually type root, kernel and initrd lines for the entry you want replacing the location of the hard drive you found on the root line and type boot. Once the system boots, manually fix the Boot Loader files (see Ch9).gg
-  1. BOOT LOADER can be interrupted:gg
-    1. when the BIOS finds the BOOT LOADER in the MASTER BOOT RECORD of the disk (fist 1k bytes?), and the BOOT LOADER finds the GRUB Configuration Files on that disk, the BOOT LOADER starts to count down for 3-5 s.gg
-  1. Interrupt the boot loader to:gg
-    1. start in a different runlevel: gg
-      1. Highlight the OS you want and hit e.gg
-      1. Highlight the KERNEL and hit e.gg
-      1. Add the new runlevel to the end of the line (0: Halt; 1:single user; 2: not used; 3: full multi-user command line; 4:not used; 5:full multi-user graphical mode; 6:Reboot; also the default run level is listedn in /etc/inittab).gg
-    1. select a different KERNEL: gg
-      1. when a new KERNEL is installed using yum, old one is not removed. After selecting OS and hitting e; just use an arrow key to select a different KERNEL to boot.gg
-    1. select a different OS.gg
-    1. change boot options to add KERNEL arguments to:gg
-      1. disable hardware temporarily (adding nousb to disable USB ports).gg
-      1. bypass the init process and go straight to a shell (init 1; single user).gg
+      1. If sure the boot loader is on a disk, use fdisk to make the partition bootable.
+    1. Selected boot device not available:
+      1. Master Boot Record is either deleted from the hard drive, or the content of the Hard Drive is expected to be loaded from another boot loader (boot CD).
+      1. Try booting the system from other media.
+      1. If the master Boot Record indeed was erased, try booting rescue media to attempt to recover the contents of the disk.
+      1. Try using Disk Forensics to find the data on the disk.
+      1. If the Master Boot Record was overwritten due to another operating system being installed on another disk partition, try reinstalling the Master Boot Record from the Rescue Mode.
+    1. Text-Based GRUB prompt appears:
+      1. means that the master boot record portion of GRUB was found, but GRUB failed to find the next stage of the boot process and a menu of operating systems to load.
+      1. This happens when the BIOS detects the disks in the wrong order and looks for the grub.conf file on the wrong partition. This can be corrected by listing the contents of the grub.conf and entering root, kernel and initrd lines manually. To list the content of the file, type cat (hd0,0)/grub/grub.conf ; if it doesn’t work, try (hd0,1)/grub/grub.conf ; if it doesn’t work, try (hd1,0)/grub/grub.conf and so on. Once the lines representing the grub.conf file are found, manually type root, kernel and initrd lines for the entry you want replacing the location of the hard drive you found on the root line and type boot. Once the system boots, manually fix the Boot Loader files (see Ch9).
+  1. BOOT LOADER can be interrupted:
+    1. when the BIOS finds the BOOT LOADER in the MASTER BOOT RECORD of the disk (fist 1k bytes?), and the BOOT LOADER finds the GRUB Configuration Files on that disk, the BOOT LOADER starts to count down for 3-5 s.
+  1. Interrupt the boot loader to:
+    1. start in a different runlevel: 
+      1. Highlight the OS you want and hit e.
+      1. Highlight the KERNEL and hit e.
+      1. Add the new runlevel to the end of the line (0: Halt; 1:single user; 2: not used; 3: full multi-user command line; 4:not used; 5:full multi-user graphical mode; 6:Reboot; also the default run level is listedn in /etc/inittab).
+    1. select a different KERNEL: 
+      1. when a new KERNEL is installed using yum, old one is not removed. After selecting OS and hitting e; just use an arrow key to select a different KERNEL to boot.
+    1. select a different OS.
+    1. change boot options to add KERNEL arguments to:
+      1. disable hardware temporarily (adding nousb to disable USB ports).
+      1. bypass the init process and go straight to a shell (init 1; single user).
 
 ### 3. Starting the KERNEL:
-1. Once the Red Hat Enterprise Linux screen with slow-spinning icon appears, hot ESC key to see the messages regarding the boor process.gg
-2. Here the KERNEL tries to load the DRIVERS and MODULES needed to use the HARDWARE. Look for HARDWARE FAILURE messages.gg
+1. Once the Red Hat Enterprise Linux screen with slow-spinning icon appears, hot ESC key to see the messages regarding the boor process.
+2. Here the KERNEL tries to load the DRIVERS and MODULES needed to use the HARDWARE. Look for HARDWARE FAILURE messages.
 3. The messages shown during this step are copied to the KERNEL RING BUFFER which stores the KERNEL messages (boot messages and running service’ messages once booted):
 
 ```
 dmesg > ~/kernel_msg.txt
 less /tmp/kernel_msg.txt
 ```
-1. Once KERNEL is done detecting HARDWARE, and loading DRIVERS; it passes off control to INIT PROCESS.gg
+1. Once KERNEL is done detecting HARDWARE, and loading DRIVERS; it passes off control to INIT PROCESS.
 
 ### 4. Init Process:
 
