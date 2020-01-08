@@ -21,7 +21,9 @@ https://learn.sparkfun.com/tutorials/terminal-basics/all
     ```
     screen /dev/ttySX baud_rate,cs8|cs7,ixon|-ixon,ixoff|-ixoff,istrip|-istrip
     screen /dev/ttyS0 115200,cs8
-  
+    ```
+
+    ```
     /dev/ttySX:         Linux serial port (e.g., /dev/ttyS0 [COM1] )
     baud_rate:          Usually 300, 1200, 9600 or 19200. This affects transmission as well as receive speed.
     cs8 or cs7:         Specify the transmission of eight (or seven) bits per byte.
