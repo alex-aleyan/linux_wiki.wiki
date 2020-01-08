@@ -46,7 +46,14 @@ udevadm control --log-priority=info
 1. BIOS is used to:
     1. Setup Utility.
     1. Change Boot Order (useful for Rescue Mode or Fresh Install to boot from CD).
-    1. BIOS provides info about: type of system, its BIOS version, its processors, its memory slots and types, whether it is 32-bit or 64-bit, which devices are in each slot, and many details about the types of devices attached to the system.
+    1. BIOS provides info about: 
+        * type of system.
+        * its BIOS version.
+        * its processors.
+        * its memory slots and types.
+        * whether it is 32-bit or 64-bit. 
+        * which devices are in each slot.
+        * many details about the types of devices attached to the system.
 1. BIOS allows you to enable/disable hardware.
 1. BIOS allows you to change device settings.
 1. BIOS allows you to configure NIC PXE Boot Settings to boot from server found on the network.
