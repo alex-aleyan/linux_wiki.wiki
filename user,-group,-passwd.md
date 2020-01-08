@@ -84,7 +84,7 @@ On host2:
 
     ```usermod -u <matchin UUID> myuser```
 
-On both RPIs do:
+On all hosts do:
 1. Make sure the next parameters are set as:
 
     ```
