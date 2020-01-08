@@ -43,7 +43,7 @@ udevadm control --log-priority=info
 ### 1. BIOS (Basic Input Output System):
 1. Is a small program stored on the motherboard.
 1. Initializes hardware and hands off control of the boot process to the BOOT LOADER.
-1. BIOS used to:
+1. BIOS is used to:
     1. Setup Utility.
     1. Change Boot Order (useful for Rescue Mode or Fresh Install to boot from CD).
     1. BIOS provides info about: type of system, its BIOS version, its processors, its memory slots and types, whether it is 32-bit or 64-bit, which devices are in each slot, and many details about the types of devices attached to the system.
