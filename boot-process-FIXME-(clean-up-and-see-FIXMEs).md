@@ -59,6 +59,7 @@ udevadm control --log-priority=info
     * change device settings.
     * configure NIC PXE Boot Settings to boot from server found on the network.
     * configure Virtualization Settings to run the system as a Virtual Host (CPU must include Intel Virtual Technology or AMD Secure Virtual Machine (SVM) support. It).
+    * and many other features found on a processor and the motherboard.
 
 ### 2. GRUB Boot Loader:
 1. BIOS finds the master boot record on the first hard disk and begins loading that boot loader in stages.
