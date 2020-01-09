@@ -135,9 +135,9 @@
     ```
     yum repolist all
     yum --disablerepo=”*” --enablerepo=”reponame” list available
-    yum-config-manager --add-repo repository_url
-    yum-config-manager --enable <REPO NAME>
-    yum-config-manager --disable <REPO NAME>
+    yum-config-manager --add-repo "repository_url"
+    yum-config-manager --enable "<REPO NAME>"
+    yum-config-manager --disable "<REPO NAME>"
     ```
     1. if yum-config-manager is not installed:
 
