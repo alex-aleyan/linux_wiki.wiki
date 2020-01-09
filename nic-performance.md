@@ -8,7 +8,7 @@
     chkconfig NetworkManager off
     chkconfig NetworkManager --list
     ```
-1. Restart the ''network'' service and make sure that the interface came up:
+1. Restart the ```network``` service and make sure that the interface came up:
 
     ```
     chkconfig --level 2345  on
@@ -64,31 +64,38 @@
       - **Memory Thermal -> Memory Power Savings Mode <Disable>**
       - **Memory Timing & Voltage Override/Memory Frequency <auto???>** 
 
-#### Optional: Install OFED (MLNX_OFED_LINUX-3.4-1.0.0.0 (OFED-3.4-1.0.0)) 
-  [root@hn_server ~]# yum install --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new python-devel lsof redhat-rpm-config rpm-build libxml2-python gcc kernel-devel-2.6.32-642.el6.x86_64
-  [root@hn_server ~]# yum install --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new gtk2 atk cairo gcc-gfortran numactl tcsh tk dmidecode
-  [root@hn_server ~]# cp /lib/modules/2.6.32-642.el6.x86_64 rhel-xes_hpc_new/lib/modules/
-  [root@hn_server ~]# cp /pathtoDrivers/MLNX_OFED_LINUX-3.4-1.0.0.0-rhel6.8-x86_64 opt/chroots/hpc_os_images//rhel-xes_hpc_new/root/
-  [root@hn_server ~]# chroot /opt/chroots/hpc_os_images//rhel-xes_hpc_new/
-  [root@hn_server ~]# cd /root/MLNX_OFED_LINUX-3.4-1.0.0.0-rhel6.8-x86_64
-  [root@hn_server /]# ./mlnxofedinstall --add-kernel-support --skip-repo
-  [root@blade01 ~]# mlnx_tune -p THROUGHPUT
+#### Optional: Install OFED (MLNX_OFED_LINUX-3.4-1.0.0.0 (OFED-3.4-1.0.0))
 
+```
+[root@hn_server ~]# yum install --installroot=/opt/chroots/hpc_os_images/rhel-xes_hpc_new python-devel lsof redhat-rpm-config rpm-build libxml2-python gcc kernel-devel-2.6.32-642.el6.x86_64
+[root@hn_server ~]# yum install --installroot=/opt/chroots/hpc_os_images/rhel-xes_hpc_new gtk2 atk cairo gcc-gfortran numactl tcsh tk dmidecode
+[root@hn_server ~]# cp /lib/modules/2.6.32-642.el6.x86_64 rhel-xes_hpc_new/lib/modules/
+[root@hn_server ~]# cp /pathtoDrivers/MLNX_OFED_LINUX-3.4-1.0.0.0-rhel6.8-x86_64 opt/chroots/hpc_os_images//rhel-xes_hpc_new/root/
+[root@hn_server ~]# chroot /opt/chroots/hpc_os_images//rhel-xes_hpc_new/
+[root@hn_server ~]# cd /root/MLNX_OFED_LINUX-3.4-1.0.0.0-rhel6.8-x86_64
+[root@hn_server /]# ./mlnxofedinstall --add-kernel-support --skip-repo
+[root@blade01 ~]# mlnx_tune -p THROUGHPUT
+```
 #### Install cpupower command 
-  [root@hn_server ~]# yum remove --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new/ cpufrequtils
-  [root@hn_server ~]# yum install --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new cpupowerutils
 
+```
+[root@hn_server ~]# yum remove --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new/ cpufrequtils
+[root@hn_server ~]# yum install --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new cpupowerutils
+```
 #### (USE METHOD SHOWN NEXT INSTEAD OF THIS METHOD) Configure NICs as ETH 
-  [root@hn_server ~]# ssh blade01  
-  [root@blade01 ~]# /sbin/connectx_port_config
-  [root@hn_server ~]# vi /opt/chroots/hpc_os_images//rhel-xes_hpc_new/etc/infiniband/connectx.conf
-    # ConnectX Port Configuration for 0000:03:00.0
-    /sbin/connectx_port_config -d 0000:03:00.0 -c eth
-    # ConnectX Port Configuration for 0000:85:00.0
-    /sbin/connectx_port_config -d 0000:85:00.0 -c eth
-    
+
+```
+[root@hn_server ~]# ssh blade01  
+[root@blade01 ~]# /sbin/connectx_port_config
+[root@hn_server ~]# vi /opt/chroots/hpc_os_images//rhel-xes_hpc_new/etc/infiniband/connectx.conf
+# ConnectX Port Configuration for 0000:03:00.0
+/sbin/connectx_port_config -d 0000:03:00.0 -c eth
+# ConnectX Port Configuration for 0000:85:00.0
+/sbin/connectx_port_config -d 0000:85:00.0 -c eth
+```
 **/etc/rc.d/S* Add this script:**
-<code>
+
+```
 [root@hn_server1 ~]# vi /etc/rc.d/rc5.d/S10network
 
 MLX_PORTS=($(find /sys -name "mlx4_port1"))
@@ -96,10 +103,11 @@ for PORT in ${MLX_PORTS[@]}
 do
   echo eth > $PORT
 done
-</code>
+```
 
 **/etc/rc.d/rc5.d/S99local**
-<code>
+
+```
 [root@hn_server1 ~]# vi /etc/rc.d/rc5.d/S99local
 
 #SET CPU GOV TO PERFORMANCE (PROBLEM: DOES NOT SET ALL CPUS to 1.8GHz!!!!):
@@ -139,10 +147,11 @@ sysctl -w net.core.netdev_budget=600
 modprobe coretemp
 modprobe ipmi-si
 
-</code>
+```
 
 ####  vim /etc/sysctl.conf 
-<code>
+
+```
 [root@test1 ~]# vi /etc/sysctl.conf
 net.core.rmem_max = 536870912 #536870912 Bytes is 512 * 2^20 where 1 * 2^20 is 1 MB not Mb
 net.core.wmem_max = 536870912 #512MB
@@ -165,7 +174,10 @@ net.ipv4.neigh.default.gc_thresh2 = 8192 # 8MB
 net.ipv4.neigh.default.gc_thresh3 = 8192 # 8MB
 net.ipv4.neigh.default.gc_stale_time = 3600
 
+```
 #### Force IGMP version 2
+
+```
 net.ipv4.conf.all.force_igmp_version = 2
 net.ipv4.conf.default.force_igmp_version = 2
 
@@ -173,40 +185,59 @@ net.ipv4.conf.default.force_igmp_version = 2
 net.ipv4.udp_mem = 12364032 16485376 24728064 ???
 net.ipv4.udp_rmem_min = 4096 ???
 net.ipv4.udp_wmem_min = 4096 ???
-</code>
+
+```
 ###### ALL 
 
-#### NIC 
-''watch -n 0.1 "ethtool --statistics eth3 | grep -E \ "offload|desc|jabber||tx_packets|tx_bytes|rx_packets|rx_bytes|error|drop| \
-collisions|aggregated|flushed|stop|timeout|fail|filter|clean\" ''
-''ethtool -l eth3''
-''ethtool -L eth3 tx <NUM> rx <NUM>''
-''ethtool -g eth3''
-''ethtool -L eth3 tx <NUM> rx <NUM>''
+#### NIC
 
+``` 
+watch -n 0.1 "ethtool --statistics eth3 | grep -E \ "offload|desc|jabber||tx_packets|tx_bytes|rx_packets|rx_bytes|error|drop| \
+collisions|aggregated|flushed|stop|timeout|fail|filter|clean\" 
+ethtool -l eth3
+ethtool -L eth3 tx <NUM> rx <NUM>
+ethtool -g eth3
+ethtool -L eth3 tx <NUM> rx <NUM>
+
+```
 
 #### KERNEL 
-''watch -d -n 1 'netstat -su' ''
-''watch -d -n 1 'netstat -i' ''
-''watch -d -n 1 'netstat -nau' ''
+
+```
+watch -d -n 1 'netstat -su' 
+watch -d -n 1 'netstat -i' 
+watch -d -n 1 'netstat -nau' 
+```
 
 #### NUMA CPU 
-''trubostat -interval 1 --debug''
-''watch -d numastat -cn''
+
+```
+trubostat -interval 1 --debug
+watch -d numastat -cn
+
+```
 
 #### MEMORY 
-''watch -d numactl -H''
-''watch -d numastat -mc''
-''watch -d numastat -cn''
+
+```
+watch -d numactl -H
+watch -d numastat -mc
+watch -d numastat -cn
+
+```
 
 #### IRQ 
-''watch -d cat /proc/interrupts''
 
-''cat /proc/irq/<IRQ_NUM>/smp_affinity # IRQ_NUM found from /proc/interrupts file''
-''echo ffff > /proc/irq/<IRQNUM>/smp_affinity''
+```
+watch -d cat /proc/interrupts
 
-''cat /proc/irq/<IRQ_NUM>/smp_affinity_list # IRQ_NUM found from /proc/interrupts file''
-''echo 10 > /proc/irq/<IRQNUM>/smp_affinity_list''
+cat /proc/irq/<IRQ_NUM>/smp_affinity # IRQ_NUM found from /proc/interrupts file
+echo ffff > /proc/irq/<IRQNUM>/smp_affinity
+
+cat /proc/irq/<IRQ_NUM>/smp_affinity_list # IRQ_NUM found from /proc/interrupts file
+echo 10 > /proc/irq/<IRQNUM>/smp_affinity_list
+
+```
 
 #### Sources 
 https://community.mellanox.com/docs/DOC-2490 \
@@ -216,8 +247,7 @@ https://gist.github.com/wmealing/2dd2b543c4d3cff6cab7 \
 http://www.breakage.org/2012/11/14/processor-max_cstate-intel_idle-max_cstate-and-devcpu_dma_latency \
 
 
-
-<code>
+```
 ethtool -i eth3                                     #Determine PCI bus per interface
 cat /sys/class/net/eth3/device/numa_node            #Determine NUMA node per interface
 view /sys/bus/pci/devices/0000\:83\:00/numa_node    #Determine NUMA node per PCI bus
@@ -319,28 +349,28 @@ Problem Notes:
   msg_size =  8.97 KB same as good msg_size = 8.97 KB
   recv_cost = 1.26~1.56 sec/GB = 3 * send_cost; where send_cost = 422~466 ms/GB 
   
-</code>
+```
 
 #### Current XES Settings 
-**BIOS→Setup Utilities→Advanced→Advanced→Peripheral Configuration→PCIe Max Read Request Size** **Auto???** \
+**BIOS→Setup Utilities→Advanced→Advanced→Peripheral Configuration→PCIe Max Read Request Size** **Auto???**
 
-**BIOS→Setup Utilities→Advanced→Processor Configuration->Hyper-Threading[ALL] <Enabled>** \
+**BIOS→Setup Utilities→Advanced→Processor Configuration->Hyper-Threading[ALL] <Enabled>**
 
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU P State Control->Energy Efficient P_State <Disabled> ** \
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU P State Control->Energy Efficient P_State <Disabled> **
 
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU P State Control->Advanced/Advanced Power Management Configuration/CPU P State Control/Boot Performance mode <Max Performance> ** \
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU P State Control->Advanced/Advanced Power Management Configuration/CPU P State Control/Boot Performance mode <Max Performance> **
 
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->Enhanced Halt State(C1E) <Disabled>** \
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->Package C State Limit <C0/C1 State>** \
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->CPU C State <Disabled>** \
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->Enhanced Halt State(C1E) <Disabled>**
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->Package C State Limit <C0/C1 State>**
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->CPU C State <Disabled>**
 
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->Power Performance Tuning <Disabled>** \
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->ENERGY_PERF_BIAS_CFG mode <PERF>** \
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->Power/Performance Switch <Disabled>** \
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Program powerCTL_MSR->EnergyEfficient Turbo <Disable>** \
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->Power Performance Tuning <Disabled>**
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->ENERGY_PERF_BIAS_CFG mode <PERF>**
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->Power/Performance Switch <Disabled>**
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Program powerCTL_MSR->EnergyEfficient Turbo <Disable>**
 
-**BIOS→Setup Utilities→Advanced→Memory Thermal -> Memory Power Savings Mode <Disable>** \
-**BIOS→Setup Utilities→Advanced→Memory Timing & Voltage Override/Memory Frequency <auto???>** \ 
+**BIOS→Setup Utilities→Advanced→Memory Thermal -> Memory Power Savings Mode <Disable>**
+**BIOS→Setup Utilities→Advanced→Memory Timing & Voltage Override/Memory Frequency <auto???>** 
 
 #### Configuring BIOS settings#### 
 1. In **BIOS->Setup Utilities->Advanced->Processor Configuration**:
@@ -769,40 +799,40 @@ Tx:
 |  Section 1  |  Section 2  |  Section 3  |
 
   * **Section 1: Ring Buffer (NIC HW)**
-    * ''echo ‘MTU=9000’ >> /etc/sysconfig/network-scripts/ifcfg-ethN''
-    * ''ethtool –g|G eth4 tx|rx-jumbo|rx-mini|rx N'' Show/Set Ring Buffer depth.
-    * ''ethtool –l|L eth4 tx|rx N'' Show/Set Ring Buffer Channels. Where a channel is a set of queues with a single IRQ.
-    * ''ethtool –a|A eth4 rx|tx on'' Configure Flow Control on the NIC to send PAUSE frames to the switch.
-    * ''ethtool -c|C eth4 adaptive-rx off rx-usec 0 rx_frames 0'' Configures Interrupt Coalescence: the amount of traffic that NIC must receive, or time passed after receiving traffic before issuing a Hard Interrupt.
-    * ''ethtool –k|K eth4 NIC'' Offloads should be used on high speed systems that transmit or receive large amounts of data and favor throughput over latency. 
-    * ''watch -d -n 0.5 'ethtool -S eth4 | grep "cleaned\|misses\|dropped\|error\|failed\|stopped\|\
-flushed\|aggregated\|errors\|collisions\|timeout\|offload\|desc\|filtered\|jabbers" %%'%%''.
+    * ```echo ‘MTU=9000’ >> /etc/sysconfig/network-scripts/ifcfg-ethN```
+    * ```ethtool –g|G eth4 tx|rx-jumbo|rx-mini|rx N``` Show/Set Ring Buffer depth.
+    * ```ethtool –l|L eth4 tx|rx N``` Show/Set Ring Buffer Channels. Where a channel is a set of queues with a single IRQ.
+    * ```ethtool –a|A eth4 rx|tx on``` Configure Flow Control on the NIC to send PAUSE frames to the switch.
+    * ```ethtool -c|C eth4 adaptive-rx off rx-usec 0 rx_frames 0``` Configures Interrupt Coalescence: the amount of traffic that NIC must receive, or time passed after receiving traffic before issuing a Hard Interrupt.
+    * ```ethtool –k|K eth4 NIC``` Offloads should be used on high speed systems that transmit or receive large amounts of data and favor throughput over latency. 
+    * ```watch -d -n 0.5 'ethtool -S eth4 | grep "cleaned\|misses\|dropped\|error\|failed\|stopped\|\
+flushed\|aggregated\|errors\|collisions\|timeout\|offload\|desc\|filtered\|jabbers" %%'%%```.
   * **Section 2: QDISK (KERNEL)**
-    * ''/proc/sys/net/core/default_qdisc''  Qdisc=Pfifo_fast: deep queue and not flow aware
-    * ''/proc/sys/net/core/dev_weight'' The max number of frames the NIC can receive before the SoftIRQ triggers CPU to empty the Qdisc (decrease to speedup the Qdisck emptying by CPU).
-    * ''/proc/sys/net/core/netdev_budget'' The duration of the SoftIRQ in CPU time (For high speed NICs, increase so the CPU has more time to empty the Qdisc). Increase the budget if any of the columns besides the 1st one are increasing in /proc/net/softnet_stat ''watch –d –n 0.5 ‘cat /proc/net/softnet_stat’''
-    * ''/proc/sys/net/core/netdev_max_backlog'' Sets the maximum number of packets allowed to queue when a particular interface (NIC) receives packets faster than the kernel can process them.
-    * ''/proc/sys/net/core/optmem_max'' Configures the maximum ancillary buffer size allowed per socket
+    * ```/proc/sys/net/core/default_qdisc```  Qdisc=Pfifo_fast: deep queue and not flow aware
+    * ```/proc/sys/net/core/dev_weight``` The max number of frames the NIC can receive before the SoftIRQ triggers CPU to empty the Qdisc (decrease to speedup the Qdisck emptying by CPU).
+    * ```/proc/sys/net/core/netdev_budget``` The duration of the SoftIRQ in CPU time (For high speed NICs, increase so the CPU has more time to empty the Qdisc). Increase the budget if any of the columns besides the 1st one are increasing in /proc/net/softnet_stat ```watch –d –n 0.5 ‘cat /proc/net/softnet_stat’```
+    * ```/proc/sys/net/core/netdev_max_backlog``` Sets the maximum number of packets allowed to queue when a particular interface (NIC) receives packets faster than the kernel can process them.
+    * ```/proc/sys/net/core/optmem_max``` Configures the maximum ancillary buffer size allowed per socket
     * Socket Receive Buffer Size in bytes. Crank up these values to increase the queue depth to avoid Buffer overruns:<code>
 /proc/sys/net/core/rmem_default
 /proc/sys/net/core/rmem_max
 /proc/sys/net/core/wmem_default 
 /proc/sys/net/core/wmem_max </code>
-    * ''watch –d –n 0.5  ‘cat /proc/net/snmp’ ''an increase in UDP input errors indicates that one or more socket receive queues are full when the network stack attempts to queue new frames into an application's socket.
+    * ```watch –d –n 0.5  ‘cat /proc/net/snmp’``` an increase in UDP input errors indicates that one or more socket receive queues are full when the network stack attempts to queue new frames into an application's socket.
     * Make sure interrupts are well balanced across CPU cores:<code>
 watch –d –n 0.5 ‘cat /proc/interrupts’
 watch –d –n 0.5 ‘netstat –su’ #statisticsUdp</code>
-    * ''watch -d -n 0.3 'netstat –neopau’ #numericExtendedTimersProgramAllUdp''
+    * ```watch -d -n 0.3 'netstat –neopau’ #numericExtendedTimersProgramAllUdp```
       * Recv-Q the count of bytes yet to be copied by the user’s application from the buffer.
       * Send-Q the count of bytes yet to be acknowledged by the remote host.
-    * ''dropwatch –l kas -> start'' Monitors the packets that are dropped by KERNEL
+    * ```dropwatch –l kas -> start``` Monitors the packets that are dropped by KERNEL
   * **Section 3: Application Buffer (User Space)**
     * To avoid Qdisc overruns: in your program, increase the rate at which the recv() or read() calls are performed to empty the Qdisc more rapidly.
     * CPU Performance:<code>
 x86_energy_perf_policy –r
 x86_energy_perf_policy performance</code>
-    * ''numactl --physcpubind=10,11,12,13 --membind=0 <your application>''
-    * ''turbostat -interval 1 --debug'' CPU Monitoring.
+    * ```numactl --physcpubind=10,11,12,13 --membind=0 <your application>```
+    * ```turbostat -interval 1 --debug``` CPU Monitoring.
     * NUMA node statistics:<code>
 watch -d -n 0.5 numastat -n
   numa_miss #BAD if incrementing
@@ -820,47 +850,54 @@ watch -d -n 0.5 numastat -m </code>
 Source: **"Red Hat Enterprise Linux Network Performance Tuning Guide.pdf"**
 ### ethtool (Networking Tools):
 1. Displays NIC settings:
-  #Driver Information:
-  ethtool -i ethX
-  #Number of Queues dynamically allocated:
-  ethtool -l ethX
-  #Current Ring Buffer parameters for ethN: 
-  ethtool -g ethN
-  #statistics:
-  ethtool [-S|--statistics] ethX # | tee grep err | tee grep dropped | tee grep flushed | grep aggregated | tee grep filtered
-    tx_packets: trasmitted packets
-    rx_packets: received packets
-    tx_errors: trasmission errors
-    rx_errors: received errors
-    rx_missed: recieved misses
-    align_errors: received alignment errors
-    tx_single_collisions: trasmitted singular collisions
-    tx_multi_collisions: trasmitted multiple collisions
-    unicast: received unicast
-    broadcast: received broadcast
-    multicast: recieved multicast
-    tx_aborted: aborted trasmissions
-    tx_underrun: aborted underruns
-  #make it blink for N seconds:
-  ethtool [-p|--identify] ethX [N] 
-  #test hw online (nvram, link test), or offline (register, memory loobpack, interrupt):
-  ethtool [-t|--test] ethX [offline|online|external_lb] 
-  
-2. Set NIC settings:
-  #set parameter:
-  ethtool [-s|--change] ethX param=PARAM
-  ethtool [-s] [--offload|speed|duplex|autoneg|phyad]
-  ethtool [-s] port
-  ethtool [-s] [--xcvr] [internal|external] 
-  #set Ring Buffer parameters for ethN
-  ethtool -G|--set-ring ethN [rx N] [rx-mini N] [rx-jumbo N] [tx N]
-  
+
+    ```
+    #Driver Information:
+    ethtool -i ethX
+    #Number of Queues dynamically allocated:
+    ethtool -l ethX
+    #Current Ring Buffer parameters for ethN: 
+    ethtool -g ethN
+    #statistics:
+    ethtool [-S|--statistics] ethX # | tee grep err | tee grep dropped | tee grep flushed | grep aggregated | tee grep filtered
+      tx_packets: trasmitted packets
+      rx_packets: received packets
+      tx_errors: trasmission errors
+      rx_errors: received errors
+      rx_missed: recieved misses
+      align_errors: received alignment errors
+      tx_single_collisions: trasmitted singular collisions
+      tx_multi_collisions: trasmitted multiple collisions
+      unicast: received unicast
+      broadcast: received broadcast
+      multicast: recieved multicast
+      tx_aborted: aborted trasmissions
+      tx_underrun: aborted underruns
+    #make it blink for N seconds:
+    ethtool [-p|--identify] ethX [N] 
+    #test hw online (nvram, link test), or offline (register, memory loobpack, interrupt):
+    ethtool [-t|--test] ethX [offline|online|external_lb] 
+
+    ```
+1. Set NIC settings:
+
+    ```
+    #set parameter:
+    ethtool [-s|--change] ethX param=PARAM
+    ethtool [-s] [--offload|speed|duplex|autoneg|phyad]
+    ethtool [-s] port
+    ethtool [-s] [--xcvr] [internal|external] 
+    #set Ring Buffer parameters for ethN
+    ethtool -G|--set-ring ethN [rx N] [rx-mini N] [rx-jumbo N] [tx N]
+
+    ```
 ### ip (Networking Tools):
 1. Manages and monitors Routes, Devices, Policy Routing, and Tunnels.
-2. Uses Kernel's Netlink Interface and supersede **ifconfig** which uses old-style IOCTL.
+1. Uses Kernel's Netlink Interface and supersede **ifconfig** which uses old-style IOCTL.
+
 ### netstat (Networking Tools):
 1. Provides information about Open Network Connections (like ifconfig) and Protocol Stack Statistics:
-2. Retrieves info from these files:
+1. Retrieves info from these files:
   /proc/net/dev
   /proc/net/tcp
   /proc/net/unix
