@@ -46,23 +46,23 @@
 
 #### Current BIOS Settings 
   - **BIOS→Setup Utilities→Advanced→**
-    - **Advanced→Peripheral Configuration→PCIe Max Read Request Size** **Auto???** \\
-    - **Processor Configuration->Hyper-Threading[ALL] <Enabled>** \\
+    - **Advanced→Peripheral Configuration→PCIe Max Read Request Size** **Auto???**
+    - **Processor Configuration->Hyper-Threading[ALL] <Enabled>**
     - **Advanced Power Management Configuration→CPU P State Control**
-      - **Energy Efficient P_State <Disabled> ** \\
-      - **Boot Performance mode <Max Performance> ** \\
+      - **Energy Efficient P_State <Disabled> **
+      - **Boot Performance mode <Max Performance> **
       - **Turbo Mode <Enable>**
     - **Advanced Power Management Configuration**
-      - **CPU C State Control->CPU C State <Disabled>** \\
-      - **CPU-Advanced PM Tuning→Energy Perf BIAS** \\
-        - **Power Performance Tuning <Disabled>** \\
-        - **ENERGY_PERF_BIAS_CFG mode <PERF>** \\
-        - **Power/Performance Switch <Disabled>** \\
-        - **Wokrload Configuration <NUMA>**??? \\
-      - **Program powerCTL_MSR->EnergyEfficient Turbo <Disable>** \\
+      - **CPU C State Control->CPU C State <Disabled>**
+      - **CPU-Advanced PM Tuning→Energy Perf BIAS**
+        - **Power Performance Tuning <Disabled>**
+        - **ENERGY_PERF_BIAS_CFG mode <PERF>**
+        - **Power/Performance Switch <Disabled>**
+        - **Wokrload Configuration <NUMA>**???
+      - **Program powerCTL_MSR->EnergyEfficient Turbo <Disable>**
     - **Memory Configuration** -> 
-      - **Memory Thermal -> Memory Power Savings Mode <Disable>** \\
-      - **Memory Timing & Voltage Override/Memory Frequency <auto???>** \\ 
+      - **Memory Thermal -> Memory Power Savings Mode <Disable>**
+      - **Memory Timing & Voltage Override/Memory Frequency <auto???>** 
 
 #### Optional: Install OFED (MLNX_OFED_LINUX-3.4-1.0.0.0 (OFED-3.4-1.0.0)) 
   [root@hn_server ~]# yum install --installroot=/opt/chroots/hpc_os_images//rhel-xes_hpc_new python-devel lsof redhat-rpm-config rpm-build libxml2-python gcc kernel-devel-2.6.32-642.el6.x86_64
@@ -89,7 +89,7 @@
     
 **/etc/rc.d/S* Add this script:**
 <code>
-[root@hn_server1 ~]# vi /etc/rc.d/rc5.d/S10network \\
+[root@hn_server1 ~]# vi /etc/rc.d/rc5.d/S10network
 
 MLX_PORTS=($(find /sys -name "mlx4_port1"))
 for PORT in ${MLX_PORTS[@]}
@@ -100,7 +100,7 @@ done
 
 **/etc/rc.d/rc5.d/S99local**
 <code>
-[root@hn_server1 ~]# vi /etc/rc.d/rc5.d/S99local \\
+[root@hn_server1 ~]# vi /etc/rc.d/rc5.d/S99local
 
 #SET CPU GOV TO PERFORMANCE (PROBLEM: DOES NOT SET ALL CPUS to 1.8GHz!!!!):
 cpupower --perf-bias 0
@@ -178,42 +178,42 @@ net.ipv4.udp_wmem_min = 4096 ???
 
 #### NIC 
 ''watch -n 0.1 "ethtool --statistics eth3 | grep -E \ "offload|desc|jabber||tx_packets|tx_bytes|rx_packets|rx_bytes|error|drop| \
-collisions|aggregated|flushed|stop|timeout|fail|filter|clean\" '' \\
-''ethtool -l eth3'' \\
-''ethtool -L eth3 tx <NUM> rx <NUM>'' \\
-''ethtool -g eth3'' \\
-''ethtool -L eth3 tx <NUM> rx <NUM>'' \\
+collisions|aggregated|flushed|stop|timeout|fail|filter|clean\" ''
+''ethtool -l eth3''
+''ethtool -L eth3 tx <NUM> rx <NUM>''
+''ethtool -g eth3''
+''ethtool -L eth3 tx <NUM> rx <NUM>''
 
 
 #### KERNEL 
-''watch -d -n 1 'netstat -su' '' \\
-''watch -d -n 1 'netstat -i' '' \\
-''watch -d -n 1 'netstat -nau' '' \\
+''watch -d -n 1 'netstat -su' ''
+''watch -d -n 1 'netstat -i' ''
+''watch -d -n 1 'netstat -nau' ''
 
 #### NUMA CPU 
-''trubostat -interval 1 --debug'' \\
-''watch -d numastat -cn'' \\
+''trubostat -interval 1 --debug''
+''watch -d numastat -cn''
 
 #### MEMORY 
-''watch -d numactl -H'' \\
-''watch -d numastat -mc'' \\
+''watch -d numactl -H''
+''watch -d numastat -mc''
 ''watch -d numastat -cn''
 
 #### IRQ 
 ''watch -d cat /proc/interrupts''
 
-''cat /proc/irq/<IRQ_NUM>/smp_affinity # IRQ_NUM found from /proc/interrupts file'' \\
+''cat /proc/irq/<IRQ_NUM>/smp_affinity # IRQ_NUM found from /proc/interrupts file''
 ''echo ffff > /proc/irq/<IRQNUM>/smp_affinity''
 
-''cat /proc/irq/<IRQ_NUM>/smp_affinity_list # IRQ_NUM found from /proc/interrupts file'' \\
+''cat /proc/irq/<IRQ_NUM>/smp_affinity_list # IRQ_NUM found from /proc/interrupts file''
 ''echo 10 > /proc/irq/<IRQNUM>/smp_affinity_list''
 
 #### Sources 
-https://community.mellanox.com/docs/DOC-2490 \\
-https://www.coverfire.com/articles/queueing-in-the-linux-network-stack/ \\
-https://access.redhat.com/sites/default/.../20150325_network_performance_tuning.pdf \\
-https://gist.github.com/wmealing/2dd2b543c4d3cff6cab7 \\
-http://www.breakage.org/2012/11/14/processor-max_cstate-intel_idle-max_cstate-and-devcpu_dma_latency \\
+https://community.mellanox.com/docs/DOC-2490 \
+https://www.coverfire.com/articles/queueing-in-the-linux-network-stack/ \
+https://access.redhat.com/sites/default/.../20150325_network_performance_tuning.pdf \
+https://gist.github.com/wmealing/2dd2b543c4d3cff6cab7 \
+http://www.breakage.org/2012/11/14/processor-max_cstate-intel_idle-max_cstate-and-devcpu_dma_latency \
 
 
 
@@ -322,37 +322,37 @@ Problem Notes:
 </code>
 
 #### Current XES Settings 
-**BIOS→Setup Utilities→Advanced→Advanced→Peripheral Configuration→PCIe Max Read Request Size** **Auto???** \\
+**BIOS→Setup Utilities→Advanced→Advanced→Peripheral Configuration→PCIe Max Read Request Size** **Auto???** \
 
-**BIOS→Setup Utilities→Advanced→Processor Configuration->Hyper-Threading[ALL] <Enabled>** \\
+**BIOS→Setup Utilities→Advanced→Processor Configuration->Hyper-Threading[ALL] <Enabled>** \
 
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU P State Control->Energy Efficient P_State <Disabled> ** \\
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU P State Control->Energy Efficient P_State <Disabled> ** \
 
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU P State Control->Advanced/Advanced Power Management Configuration/CPU P State Control/Boot Performance mode <Max Performance> ** \\
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU P State Control->Advanced/Advanced Power Management Configuration/CPU P State Control/Boot Performance mode <Max Performance> ** \
 
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->Enhanced Halt State(C1E) <Disabled>** \\
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->Package C State Limit <C0/C1 State>** \\
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->CPU C State <Disabled>** \\
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->Enhanced Halt State(C1E) <Disabled>** \
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->Package C State Limit <C0/C1 State>** \
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU C State Control->CPU C State <Disabled>** \
 
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->Power Performance Tuning <Disabled>** \\
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->ENERGY_PERF_BIAS_CFG mode <PERF>** \\
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->Power/Performance Switch <Disabled>** \\
-**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Program powerCTL_MSR->EnergyEfficient Turbo <Disable>** \\
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->Power Performance Tuning <Disabled>** \
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->ENERGY_PERF_BIAS_CFG mode <PERF>** \
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Energy Perf BIAS->Power/Performance Switch <Disabled>** \
+**BIOS→Setup Utilities→Advanced→Advanced Power Management Configuration→CPU-Advanced PM Tuning→Program powerCTL_MSR->EnergyEfficient Turbo <Disable>** \
 
-**BIOS→Setup Utilities→Advanced→Memory Thermal -> Memory Power Savings Mode <Disable>** \\
-**BIOS→Setup Utilities→Advanced→Memory Timing & Voltage Override/Memory Frequency <auto???>** \\ 
+**BIOS→Setup Utilities→Advanced→Memory Thermal -> Memory Power Savings Mode <Disable>** \
+**BIOS→Setup Utilities→Advanced→Memory Timing & Voltage Override/Memory Frequency <auto???>** \ 
 
 #### Configuring BIOS settings#### 
-1. In **BIOS->Setup Utilities->Advanced->Processor Configuration**: \\
+1. In **BIOS->Setup Utilities->Advanced->Processor Configuration**:
   Hyper-Threading[ALL] <Disable>
-2. In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU P State Control**: \\
+2. In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU P State Control**:
   Energy efficient P-State <Disabled>
   Boot performance mode <Max Performance>
   Turbo Mode <Enabled>  
-Advanced/Advanced Power Management Configuration/CPU P State Control/Turbo Mode <enabled> \\
-3. In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU C State Control**: \\
+Advanced/Advanced Power Management Configuration/CPU P State Control/Turbo Mode <enabled>
+3. In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU C State Control**:
   CPU C State <Disabled>
-4. In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Energy Perf BIAS**: \\
+4. In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Energy Perf BIAS**:
   Power Performance Tuning <Disabled>
   ENERGY_PERF_BIAS_CFG mode <PERF>
   Power/Performance Switch <Disabled>
@@ -363,27 +363,27 @@ Advanced/Advanced Power Management Configuration/CPU P State Control/Turbo Mode 
   P0 TotalTimeThreshold Low [35] ???
   P0 TotalTimeThreshold High [58] ???
   
-4.1 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program powerCTL_MSR**: \\
+4.1 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program powerCTL_MSR**:
   EnergyEfficient Turbo     <Disable>
-5. **BIOS→Setup Utilities→Advanced→Memory Thermal**: \\
+5. **BIOS→Setup Utilities→Advanced→Memory Thermal**:
   Memory Power Savings Mode <Disable> 
 
-4.2 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program PP0_CURT_CFG_CTRL_MSR**: \\
+4.2 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program PP0_CURT_CFG_CTRL_MSR**:
   PP0 Current_Cfg_Ctl Ovrd <Manual> ????
   Current Config           <Disabled> ????
   
-4.2.1 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program PP0_CURT_CFG_CTRL_MSR->PSI CONFIG**: \\
+4.2.1 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program PP0_CURT_CFG_CTRL_MSR->PSI CONFIG**:
    PSI3 Threshold  [1] ??????
    PSI2 Threshold  [5] ??????
    PSI1 Threshold  [20] ??????
    Lock Indication <Disabled> ??????
 
-4.3 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program CSR_ENTRY_CRITERIA**: \\
+4.3 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program CSR_ENTRY_CRITERIA**:
   PKGC_ENTRY_CRITERIA OVRD <Auto> ???SET TO MANUAL???
   >CPU0Advanced PM Turning
   >CPU0Advanced PM Turning
   
-4.3.1 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program CSR_ENTRY_CRITERIA->CPU0Advanced PM Turning**: \\
+4.3.1 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program CSR_ENTRY_CRITERIA->CPU0Advanced PM Turning**:
   QPI_0_IN <Disabled>
   CPU0 QPI_1_IN <Disabled> ??????
   CPU0 QPI_2_IN <Disabled> ??????
@@ -399,7 +399,7 @@ Advanced/Advanced Power Management Configuration/CPU P State Control/Turbo Mode 
   PCIE Port9 PCIE_IN <Disabled> ??????
   PCIE Port10 PCIE_IN <Disabled> ??????
 
-4.4 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program CSR_SWLTROVRD**: \\
+4.4 In **BIOS->Setup Utilities->Advanced->Advanced Power Management Configuration->CPU-Advanced PM Tuning->Program CSR_SWLTROVRD**:
   Snoop Latency Valid         <Disabled> ??????
   Snoop Latency Override      <Disabled> ??????
   Snoop Latency Multiplier    <Disabled> ??????
@@ -427,18 +427,18 @@ If not disabled (greater than 0), use:
   Hyper Threading <Enabled> if CPU operates with multi-threaded tasks.
 9. **IO Non Posted Prefetching**: relevant to haswell/broadwell. Not alwaus exposed on all BIOS versions.
   IO Non Posted Prefetching <Disabled>
-10. **CPU Frequency**: should be maxed. \\
-11. **Memory Speed**: should be maxed. \\
-12. **Memory Channel Mode**: specifies if the memory channel has its own memory controller that operates the memory at full speed. \\
+10. **CPU Frequency**: should be maxed.
+11. **Memory Speed**: should be maxed.
+12. **Memory Channel Mode**: specifies if the memory channel has its own memory controller that operates the memory at full speed.
   Memory Channel Mode <independent>
 13. **Node Interleaving**: enabling Node Interleaving means that memory is interleaved between memory nodes, and there is no NUMA presentation to the operating system. When disabled, NUMA mode is enabled. We want NUMA mode to be enabled.
   Node Interleaving <disabled>
-14. **Channel Interleaving**: Channel interleaving splits the RAM into sections to enable multiple r/w at the same time. \\
-15. Thermal Mode: high power higher fan speeds \\
+14. **Channel Interleaving**: Channel interleaving splits the RAM into sections to enable multiple r/w at the same time.
+15. Thermal Mode: high power higher fan speeds
   Thermal Mode <Enabled>
-16. **HPC Optimizations**: similar to C-state mode as they are supported in AMD processors only. \\
+16. **HPC Optimizations**: similar to C-state mode as they are supported in AMD processors only.
   HPC Optimizations <Disabled>
-17. BIOS Settings Example: \\
+17. BIOS Settings Example:
 Main window: 
   Quite Boot disabled
   POST Error Pause disabled
@@ -651,8 +651,8 @@ Options:
   [root@hn_server ~]# vi /opt/chroots/hpc_os_images//rhel-hpc/etc/ifiniband/connectx.conf
   /sbin/connectx_port_config -d 0000:83:00.0 -c eth
 #### Setup QPERF 
-Resources: \\
-https://fasterdata.es.net/network-tuning/udp-tuning \\
+Resources:
+https://fasterdata.es.net/network-tuning/udp-tuning \
 
 Consider: 
   * Using **jumbo frames**: performance will be 4-5 times better using **9K MTUs**.
@@ -747,7 +747,7 @@ OR
   [root@hpc_node02 users]# watch -n 0.1 "netstat --interfaces=eth3; netstat --statistics"
   [root@hpc_node02 users]# watch -n 0.1 "netstat --interfaces=eth3; netstat --statistics""
   [root@hpc_node02 users]# netstat --route
-14. Bind the CPUs to and run the qperf: \\
+14. Bind the CPUs to and run the qperf:
 Rx:
   numactl --physcpubind=10 --membind=0 qperf
   numactl --physcpubind=24 --membind=1 qperf
@@ -818,7 +818,7 @@ watch -d -n 0.5 numastat -m </code>
 
 ###### Red Hat Enterprise Linux Network Performance Tuning Guide 
 Source: **"Red Hat Enterprise Linux Network Performance Tuning Guide.pdf"**
-===ethtool (Networking Tools):===
+### ethtool (Networking Tools):
 1. Displays NIC settings:
   #Driver Information:
   ethtool -i ethX
@@ -855,10 +855,10 @@ Source: **"Red Hat Enterprise Linux Network Performance Tuning Guide.pdf"**
   #set Ring Buffer parameters for ethN
   ethtool -G|--set-ring ethN [rx N] [rx-mini N] [rx-jumbo N] [tx N]
   
-===ip (Networking Tools):===
-1. Manages and monitors Routes, Devices, Policy Routing, and Tunnels. \\
+### ip (Networking Tools):
+1. Manages and monitors Routes, Devices, Policy Routing, and Tunnels.
 2. Uses Kernel's Netlink Interface and supersede **ifconfig** which uses old-style IOCTL.
-===netstat (Networking Tools):===
+### netstat (Networking Tools):
 1. Provides information about Open Network Connections (like ifconfig) and Protocol Stack Statistics:
 2. Retrieves info from these files:
   /proc/net/dev
@@ -872,12 +872,12 @@ Source: **"Red Hat Enterprise Linux Network Performance Tuning Guide.pdf"**
   netstat [-M | --masquerage]
 
   
-===dropwatch (Networking Tools):===
+### dropwatch (Networking Tools):
 1. Monitors packets freed from memory by kernel
-===/proc/net/snmp (Networking Tools):===
-1. ASCII file containing data for IP, ICMP, TCP and UDP management information  for **snmp** agent. \\
-2. Displays real-time UDP-lie statistics. \\
-===sysctl (Networking Tools):===
+### /proc/net/snmp (Networking Tools):
+1. ASCII file containing data for IP, ICMP, TCP and UDP management information  for **snmp** agent.
+2. Displays real-time UDP-lie statistics.
+### sysctl (Networking Tools):
 1. Used to read/write run-time configuration parameters from **/proc/sys/* ** using next syntax:
   sysctl net.ipv4.tcp_sack #reading from /proc/sys/net/ipv4/tcp_sack
   sysctl -w net.ipv4.tcp_sack=0 #writing to /proc/sys/net/ipv4/tcp_sack
@@ -886,12 +886,11 @@ Alteratively, you can use:
 2. Place you sysctl scripts into the **/etc/sysctl.conf** file to make the setting persistent.
   echo "sysctl -w net.ipv4.tcp_sack=0" >> /etc/sysctl.conf
 #### Identifying the Bottleneck (aka Overflow; Gathering Statistics Information) 
-1. Packet drops and overruns typically occur when the RX buffer on the NIC card cannot be drained
-fast enough by the kernel. \\
-2. If Kernel drains the packets at slower rate than the network provides them, the NIC discards incoming packets and increment a Discard Counter. \\
-3. The Hardware Interrupts and SoftIRQs respond to Hardware Interrupt and to Receive Traffic, and poll the NIC for traffic. \\
-4. The **net.core.netdev_budget** value determines the IRQ poll duration. \\
-5. Using **ethtool** look for counter names like **fail, miss, error,discard, buf, fifo, full, or drop.** (consult Hardware Documentation) \\
+1. Packet drops and overruns typically occur when the RX buffer on the NIC card cannot be drained fast enough by the kernel.
+2. If Kernel drains the packets at slower rate than the network provides them, the NIC discards incoming packets and increment a Discard Counter.
+3. The Hardware Interrupts and SoftIRQs respond to Hardware Interrupt and to Receive Traffic, and poll the NIC for traffic.
+4. The **net.core.netdev_budget** value determines the IRQ poll duration.
+5. Using **ethtool** look for counter names like **fail, miss, error,discard, buf, fifo, full, or drop.** (consult Hardware Documentation)
   ethtool -S eth4 #Check Counter statistics at adapter firmware level
     rx_errors: 0
     tx_errors: 0
@@ -921,20 +920,20 @@ fast enough by the kernel. \\
              mem:(r0,w0,f4096,t0)
     ESTAB       0      0               192.168.40.81:845            192.168.40.14:2049
 #### Brainstorming Possible Issues#### 
-1. SoftIRQs may not be getting enough CPU time, use **sar, mpstat**, or **top** to determine what consumes CPU runtime. \\
+1. SoftIRQs may not be getting enough CPU time, use **sar, mpstat**, or **top** to determine what consumes CPU runtime.
 2. The Data may not be drained fast enough from the Rx socket buffer, use:
   ss -nmp #to look for full Rx Queues
   netstat -s #to look for **Buffer Pruning Errors** and **UDP Errors** (-su option).
   ethtool -G eth4 rx 8192 tx 4096 #to increase the size of the Rx and Tx Buffers
-3. The **Speed (lspci | grep Speed)** and the **Width (lspci | grep Width)** of the **PCI Bus** may not be large enough for the data to be transmitted from **NIC** to **CPU**; use Mellanox Procedure above to see determine if that's the case. \\
-4. If the number of Data Sources is low, increasing the packet size will reduce header/trailer overhead; thus improving the network performance. \\
-===Interrupt Coalescence (IC):===
+3. The **Speed (lspci | grep Speed)** and the **Width (lspci | grep Width)** of the **PCI Bus** may not be large enough for the data to be transmitted from **NIC** to **CPU**; use Mellanox Procedure above to see determine if that's the case.
+4. If the number of Data Sources is low, increasing the packet size will reduce header/trailer overhead; thus improving the network performance.
+### Interrupt Coalescence (IC):
 Interrupt coalescence refers to the amount of traffic that a network interface will receive, or time
-that passes after receiving traffic, before issuing a hard interrupt: \\
+that passes after receiving traffic, before issuing a hard interrupt:
   ethtool -c eth4 #to check NIC's interrupt coalescence 
   ethtool -C eth4  adaptive-rx off rx-usecs 0 rx-frames 0 #to tune NIC's interrupt coalescence
 5. Increase the number of TCP Streams. Using more streams is more efficient at transferring data:
-  netstat -neopa #shows the number of connections an application is using. \\
+  netstat -neopa #shows the number of connections an application is using.
 
 #### Adapter Queue 
 1. Check the statistics on each CPU core's SoftIRQ:
@@ -1008,28 +1007,28 @@ Often increasing the Receive Buffer size helps to prevent packet drops
   ethtool -C eth4 rx-usecs 1000 #already discussed above
   
 #### Adapter Offloading 
-1.  To reduce CPU load from the system, modern network adapters have offloading features which move some network processing load onto the network interface card. \\
-2. The kernel can submit large (up to 64k) TCP segments to the NIC, which the NIC will then break down into MTU-sized segments. \\
+1.  To reduce CPU load from the system, modern network adapters have offloading features which move some network processing load onto the network interface card.
+2. The kernel can submit large (up to 64k) TCP segments to the NIC, which the NIC will then break down into MTU-sized segments.
 3. Offloading features are often enabled by default.
 4. The offloading parameter tuning is performed by turning these features off and observing 
-The offloading parameter tuning is performed by turning a feature off and observing a network performance improvement. If the network performance improved after switching a feature off, report the find to Red Hat support. \\
-5. Common Offloading Features: \\
-**GRO:** Generic Receive Offload \\
-**LRO:** Large Receive Offload \\
-**TSO:** TCP Segmentation Offload \\
-**RX check-summing:** Processing of receive data integrity \\
-**TX check-summing:**Processing of transmit data integrity (required for TSO) \\
+The offloading parameter tuning is performed by turning a feature off and observing a network performance improvement. If the network performance improved after switching a feature off, report the find to Red Hat support.
+5. Common Offloading Features:
+**GRO:** Generic Receive Offload \
+**LRO:** Large Receive Offload \
+**TSO:** TCP Segmentation Offload \
+**RX check-summing:** Processing of receive data integrity \
+**TX check-summing:**Processing of transmit data integrity (required for TSO) \
 
 #### UDP Buffer Tuning 
-1. Less complex protocol than TCP. \\
-2. contains no session reliability. \\
-3. Application is responsible to identify and re-transmi dropped packets. \\
-4. Does not use window size concept. \\
-5. Lost data is not recovered by the UDP protocol. \\
-6. Increasing the **Receiver Buffer** size is the only available tuning comprises. \\
-7. Use **netstat -us** to list the errors. \\
-8. If netstat -us indicates **packet receive errors**, increase the **Receiver Buffer** size: \\
-8.1 The increase in **packet receive errors** statistic also may be due to: \\
+1. Less complex protocol than TCP.
+2. contains no session reliability.
+3. Application is responsible to identify and re-transmi dropped packets.
+4. Does not use window size concept.
+5. Lost data is not recovered by the UDP protocol.
+6. Increasing the **Receiver Buffer** size is the only available tuning comprises.
+7. Use **netstat -us** to list the errors.
+8. If netstat -us indicates **packet receive errors**, increase the **Receiver Buffer** size:
+8.1 The increase in **packet receive errors** statistic also may be due to:
   * short packet size (the data payload is less that the UDP header advises.
   * corrupted packets that fail their checksum calculation
 8.2. Next command is used to check the buffer size:
@@ -1040,10 +1039,10 @@ The offloading parameter tuning is performed by turning a feature off and observ
 8.4 Restart the application for the new settings to take effect:
 
 #### NUMA Architecture 
-1. Splits a subset of CPU, memory and devices into different **nodes**. \\
-2. Each **node** is similar to a small computer with a fast interconnect, but all nodes share a common **operating system**. \\
-3. Tuning a **NUMA** system differs from tuning a **non-NUMA** system. \\
-4. On a NUMA system, for all devices belonging to a single NUMA node, the devices' interrupts must be grouped to belong to the CPU cores of that NUMA node (In other words, you don't want the hardware on node1 to set interrupts to CPUs on node0, or node2; the must be set the the CPUs that belong to the same node as the hardware that's setting the interrupts!). \\
+1. Splits a subset of CPU, memory and devices into different **nodes**.
+2. Each **node** is similar to a small computer with a fast interconnect, but all nodes share a common **operating system**.
+3. Tuning a **NUMA** system differs from tuning a **non-NUMA** system.
+4. On a NUMA system, for all devices belonging to a single NUMA node, the devices' interrupts must be grouped to belong to the CPU cores of that NUMA node (In other words, you don't want the hardware on node1 to set interrupts to CPUs on node0, or node2; the must be set the the CPUs that belong to the same node as the hardware that's setting the interrupts!).
 5. **irqbalance** is NUMA-aware allowing interrupts to balance only the CPUs within a given NUMA node.
 
 #### Determine NUMA nodes 
@@ -1065,7 +1064,7 @@ The offloading parameter tuning is performed by turning a feature off and observ
 4.1 The number of queues can sometimes be dynamically allocated using **ethtool -L** command (normally queues are allocated when NIC driver module is loaded).
 4.2 The network card statistics can be listed using:
   ethtool -S eth0
-3. To manually balance CPU affinity: \\
+3. To manually balance CPU affinity:
 3.1. Stop the irgbalance service from automatically balancing the CPU affinity:
   service stop irqbalance stop 
 3.2 Disable the irqbalance service:
@@ -1110,127 +1109,131 @@ The offloading parameter tuning is performed by turning a feature off and observ
 ###### Queueing in the Linux Network Stack 
 Source: https://www.coverfire.com/articles/queueing-in-the-linux-network-stack/
 
-**Packet Queues**: \\
-1. allow for asynchronous modules to communicate. \\
-2. increase performance. \\
-3. have the side affect of impacting latency. \\
+**Packet Queues**: \
+1. allow for asynchronous modules to communicate.
+2. increase performance.
+3. have the side affect of impacting latency.
 
-**Driver Queue** (aka **Ring Buffer**): \\
-1. **Driver Queue** is a FIFO ring-buffer (think of it as a fixed size buffer) which treats all packets equally and has no capabilities for distinguishing between packets of different flows. \\
-2. Does not contain packet data. Instead, consists of descriptors which point to other data structures called Socket Kernel Buffers (SKB; SKBs hold the packet data and are used throughout the Kernel). \\
-4. The Input Source to the Driver Queue is the IP Stack. \\
-5. Ensure that whenever the system has data to transmit, the data is available to the NIC for immediate transmission. \\
-6. Gives the IP stack a location to queue data asynchronously from the operation of the hardware. \\
-7. Note: One alternative design would be for the NIC to ask the IP stack for data whenever the physical medium is ready to transmit. \\
-Since responding to this request cannot be instantaneous, this design wastes valuable transmission opportunities resulting in lower throughput. \\
-The opposite approach would be for the IP stack to wait after a packet is created until the hardware is ready to transmit. \\
-This is also not ideal because the IP stack cannot move on to other work. \\
+**Driver Queue** (aka **Ring Buffer**): \
+1. **Driver Queue** is a FIFO ring-buffer (think of it as a fixed size buffer) which treats all packets equally and has no capabilities for distinguishing between packets of different flows.
+2. Does not contain packet data. Instead, consists of descriptors which point to other data structures called Socket Kernel Buffers (SKB; SKBs hold the packet data and are used throughout the Kernel).
+4. The Input Source to the Driver Queue is the IP Stack.
+5. Ensure that whenever the system has data to transmit, the data is available to the NIC for immediate transmission.
+6. Gives the IP stack a location to queue data asynchronously from the operation of the hardware.
+7. Note: One alternative design would be for the NIC to ask the IP stack for data whenever the physical medium is ready to transmit.
+Since responding to this request cannot be instantaneous, this design wastes valuable transmission opportunities resulting in lower throughput.
+The opposite approach would be for the IP stack to wait after a packet is created until the hardware is ready to transmit.
+This is also not ideal because the IP stack cannot move on to other work.
 
-**IP Stack**: \\
-1. Queues complete IP packets. \\
-2. The packets may be generated locally. \\
-3. The packets may be received on one NIC when the device is functioning as an IP router. \\
+**IP Stack**: \
+1. Queues complete IP packets.
+2. The packets may be generated locally.
+3. The packets may be received on one NIC when the device is functioning as an IP router.
 
 
-**Hardware Driver**: \\
-1. Dequeues the packets from Driver Queue and sends them across the data bus to the NIC Hardware for the transmission. \\
+**Hardware Driver**: \
+1. Dequeues the packets from Driver Queue and sends them across the data bus to the NIC Hardware for the transmission.
 
-**MTU (Maximum Transmission Unit)**: \\
-1. Indicate the biggest frame which can be transmitted by the physical media. \\
-2. Supports **JUMBO frames** up to **9,000 bytes**. \\
-3. Determines a number of packets created by **IP Stack**. If a 2,000 byte packet has to be transmitted while MTU is set to 1,500. A total number of 2 packets will be created and sent (As a result, Latency is introduced due to packet header and footer). \\
-4. When **MTU** is too small, each packet inherits an **overhead** since each packet has to have a packet header and a packet footer, in addition to packet data. \\
+**MTU (Maximum Transmission Unit)**: \
+1. Indicate the biggest frame which can be transmitted by the physical media.
+2. Supports **JUMBO frames** up to **9,000 bytes**.
+3. Determines a number of packets created by **IP Stack**. If a 2,000 byte packet has to be transmitted while MTU is set to 1,500. A total number of 2 packets will be created and sent (As a result, Latency is introduced due to packet header and footer).
+4. When **MTU** is too small, each packet inherits an **overhead** since each packet has to have a packet header and a packet footer, in addition to packet data.
 
 Linux Kernel **MTU** Optimization: \\
-1. Linux has transmit side optimizations which reduce per-packet overhead. \\
-2. **TSO**: TCP Segment Offload. \\
-3. **UFO**: UDP Fragmentation Offload. \\
-4. **GSO**: Generic Segmentation Offload. \\
-5. All of the optimizations above allow the IP Stack to create packets that are larger than the **MTU** of the outgoing NIC. \\
-6. For IPV4, a packet of maximum size of **65,536 bytes** can be created and queued to the Driver Queue. \\
-7. For **TSO** and **UFO**, the NIC hardware breaks the single large packet into packets small enough to be transmitted on the physical hardware. \\
-8. For the **NIC**s without hardware support , **GSO** breaks the single large packet into smaller packets in software immediately before queueing the **Driver Queue**. \\
-9. Since **TSO, UFO** and **GSO** allow for much larger packets, these optimizations have the side effect of greatly increasing the number of bytes that can be queued in the driver queue (introducing **Bufferbloat**). \\
+1. Linux has transmit side optimizations which reduce per-packet overhead.
+2. **TSO**: TCP Segment Offload.
+3. **UFO**: UDP Fragmentation Offload.
+4. **GSO**: Generic Segmentation Offload.
+5. All of the optimizations above allow the IP Stack to create packets that are larger than the **MTU** of the outgoing NIC.
+6. For IPV4, a packet of maximum size of **65,536 bytes** can be created and queued to the Driver Queue.
+7. For **TSO** and **UFO**, the NIC hardware breaks the single large packet into packets small enough to be transmitted on the physical hardware.
+8. For the **NIC**s without hardware support , **GSO** breaks the single large packet into smaller packets in software immediately before queueing the **Driver Queue**.
+9. Since **TSO, UFO** and **GSO** allow for much larger packets, these optimizations have the side effect of greatly increasing the number of bytes that can be queued in the driver queue (introducing **Bufferbloat**).
 
 **Receive Path**: \\
-1. Linux also has receive side optimizations which reduce per-packet overhead. \\
-2. **GRO**: Generic Receive Offload; allows the NIC driver to combine received packets into a single large packet which is then passed to the **IP Stack**. \\
-3. When forwarding packets, **GRO** allows for the original packets to be reconstructed which is necessary to maintain the end-to-end nature of **IP packets**. \\
-4. When the large packet is broken up on the transmit side of the forwarding operation, it results in several packets for the flow being queued at once. This **micro-burst** of packets can negatively impact **inter-flow latency**. \\
+1. Linux also has receive side optimizations which reduce per-packet overhead.
+2. **GRO**: Generic Receive Offload; allows the NIC driver to combine received packets into a single large packet which is then passed to the **IP Stack**.
+3. When forwarding packets, **GRO** allows for the original packets to be reconstructed which is necessary to maintain the end-to-end nature of **IP packets**.
+4. When the large packet is broken up on the transmit side of the forwarding operation, it results in several packets for the flow being queued at once. This **micro-burst** of packets can negatively impact **inter-flow latency**.
 
 **Starvation** (too small buffer) and **Latancy** (too large buffer): \\
 The queue between the IP Stack and the Hardware introduce two problems: \\
 
 1. **Starvation**: \\
-When the NIC driver wakes to pull packets off of the queue for transmission and the queue looks empty due to asynchronicity between the **IP Stack** and the NIC's **Hardware Driver**, the hardware will miss a transmission opportunity thereby reducing the throughput of the system. \\
-Note that an empty queue when the SYSTEM does not have anything to transmit is not starvation – this is normal. \\
-On a busy system the **IP stack** will get fewer opportunities to add packets to the buffer which increases the chances that the hardware will drain the buffer before more packets are queued (resulting in Starvation). \\
-It is advantageous to have a very large buffer to reduce the probability of starvation and ensures high throughput (but may introduce **Latency**). \\
+When the NIC driver wakes to pull packets off of the queue for transmission and the queue looks empty due to asynchronicity between the **IP Stack** and the NIC's **Hardware Driver**, the hardware will miss a transmission opportunity thereby reducing the throughput of the system.
+Note that an empty queue when the SYSTEM does not have anything to transmit is not starvation – this is normal.
+On a busy system the **IP stack** will get fewer opportunities to add packets to the buffer which increases the chances that the hardware will drain the buffer before more packets are queued (resulting in Starvation).
+It is advantageous to have a very large buffer to reduce the probability of starvation and ensures high throughput (but may introduce **Latency**).
 
 2. **Latency**: \\
-Latency often occurs when the driver queue is filled with data of different size corresponding to 2 different sources. \\
-If the head of the queue is filled with Large Segments from a first source and at the tail of the queue we have a Small Segment corresponding to the seconds source. \\
-The queue has to be emptied from the Larger segments of the first source first; thus introducing a large delay to the transmission of the Small Segment of the seconds source. \\
-The smaller the amount of queued data, the lower the maximum latency experienced by queued packets. \\
-  Ex:  A 5 Mbit/sec NIC transmits a bulk pakcet with each packet of 1,500 bytes and an interactive packet of 500 bytes. \\
-The queue depth is 128 descriptors where 127 descriptors are the bulk ones and 1 is interactive one. \\
-Time required to drain 127 bulk packets and to create an opportunity for the interactive packet to be transmitted: 127*12,000/5,000,000 = 304 ms (which is our resultant latency). \\
-Thus a **Bufferbloat** of 304 ms is introduced into system by the oversized, unmanaged buffer. \\
+Latency often occurs when the driver queue is filled with data of different size corresponding to 2 different sources.
+If the head of the queue is filled with Large Segments from a first source and at the tail of the queue we have a Small Segment corresponding to the seconds source.
+The queue has to be emptied from the Larger segments of the first source first; thus introducing a large delay to the transmission of the Small Segment of the seconds source.
+The smaller the amount of queued data, the lower the maximum latency experienced by queued packets.
+  Ex:  A 5 Mbit/sec NIC transmits a bulk pakcet with each packet of 1,500 bytes and an interactive packet of 500 bytes.
+The queue depth is 128 descriptors where 127 descriptors are the bulk ones and 1 is interactive one.
+Time required to drain 127 bulk packets and to create an opportunity for the interactive packet to be transmitted: 127*12,000/5,000,000 = 304 ms (which is our resultant latency).
+Thus a **Bufferbloat** of 304 ms is introduced into system by the oversized, unmanaged buffer.
         
 **BQL: Byte Queue Limits** reduces network Latency by limiting the amount of queued data to the minimum required to avoid starvation: \\
-1.  attempts to solve the problem of Driver Queue sizing automatically. \\
-2.  Adds a layer which enables and disables queuing to the Driver Queue by calculating the minimum buffer size required to avoid starvation under the current system conditions. \\
-3.  The actual size of the driver queue is not changed by BQL. \\
-Instead, BQL calculates a limit of how much data (in bytes) can be queued at the current time. \\
-Any bytes over this limit must be held or dropped by the layers above the driver queue. \\
-4.  BQL mechanism calculates the LIMIT value under next 2 conditions: \\
-1) the packets are queued to the **Driver Queue**. \\
-2) a transmission to the wire has completed. \\
-5. **LIMIT** is the calculated value the **BQL** used as a **Threshold Value** of the **Driver Queue**. \\
-6. **BQL* mechanism 1st stage**: \\
-After adding packets to the queue, if the number of queued bytes is over the current **LIMIT** value then, disable the queuing of more data to the driver queue. \\
-7. The amount of queued data can exceed **LIMIT** because data is queued before the LIMIT check occurs. \\
-8. Enabling the **TSO, UFO** or **GSO** can cause a too large number of bytes being queued in a single operation allowing a higher than desirable amount of data to be queued (exceeding the LIMIT value). \\
-9. The **TSO, UFO** and **GSO** can be disabled to improve Latency Issue. \\
-10. **BQL** operates on bytes basis (not packet or descriptors). \\
-10. **BQL mechanism 2nd stage** (When the hardware has completed sending a batch of packets (Referred to as the end of an interval): \\
-If the hardware was starved in the interval: increase the **LIMIT value**. \\
-Else if the hardware was busy during the entire interval (not starved) and there are bytes to transmit: decrease **LIMIT** by the number of bytes not transmitted in the interval. \\
-If the number of queued bytes is less than the **LIMIT**: enable the queuing of more data to the buffer. \\
-Ex: driver queue size = 256 descriptors, MTU = 1500 bytes meaning 256*1500=384000 bytes; however the BQL has calculated a limit of 3012 bytes (thus reducing 384000 bytes down to 3012 bytes). \\
-bytes, packets, descriptors. \\
+1.  attempts to solve the problem of Driver Queue sizing automatically.
+2.  Adds a layer which enables and disables queuing to the Driver Queue by calculating the minimum buffer size required to avoid starvation under the current system conditions.
+3.  The actual size of the driver queue is not changed by BQL.
+Instead, BQL calculates a limit of how much data (in bytes) can be queued at the current time.
+Any bytes over this limit must be held or dropped by the layers above the driver queue.
+4.  BQL mechanism calculates the LIMIT value under next 2 conditions:
+1) the packets are queued to the **Driver Queue**.
+2) a transmission to the wire has completed.
+5. **LIMIT** is the calculated value the **BQL** used as a **Threshold Value** of the **Driver Queue**.
+6. **BQL* mechanism 1st stage**: After adding packets to the queue, if the number of queued bytes is over the current **LIMIT** value then, disable the queuing of more data to the driver queue.
+7. The amount of queued data can exceed **LIMIT** because data is queued before the LIMIT check occurs.
+8. Enabling the **TSO, UFO** or **GSO** can cause a too large number of bytes being queued in a single operation allowing a higher than desirable amount of data to be queued (exceeding the LIMIT value).
+9. The **TSO, UFO** and **GSO** can be disabled to improve Latency Issue.
+10. **BQL** operates on bytes basis (not packet or descriptors).
+10. **BQL mechanism 2nd stage** (When the hardware has completed sending a batch of packets (Referred to as the end of an interval):
+If the hardware was starved in the interval: increase the **LIMIT value**.
+Else if the hardware was busy during the entire interval (not starved) and there are bytes to transmit: decrease **LIMIT** by the number of bytes not transmitted in the interval.
+If the number of queued bytes is less than the **LIMIT**: enable the queuing of more data to the buffer.
+Ex: driver queue size = 256 descriptors, MTU = 1500 bytes meaning 256*1500=384000 bytes; however the BQL has calculated a limit of 3012 bytes (thus reducing 384000 bytes down to 3012 bytes).
+bytes, packets, descriptors.
       
 **QDisc: Queueing Discimplines**: \\
-1. Sandwiched between the **IP Stack** and the **Driver Queue** is the **Queuing Discipline (QDisc) layer**. \\
-2. Implements the traffic management capabilities of the Linux **kernel** which include: **Traffic Classification, Prioritization, and Rate Shaping**. \\
-3. There are 3 key concepts to understand in the **QDisc layer**: **QDiscs, Classes, and Filters**. \\
-1) QDisc: the Linux abstraction for traffic queues which are more complex than the standard FIFO queue. \\
-Allows the **QDisc** to carry out complex queue management behaviors without requiring the **IP Stack** or the **NIC Driver** to be modified. \\
-By default every network interface is assigned a **pfifo_fast QDisc** which implements a simple three band prioritization scheme based on the **TOS** bits (see **IP Stack fields**). \\
-The **pfifo_fast QDisc** is far from the best choice because it defaults to having **very deep queues** (see **txqueuelen** below) and is not flow aware. \\
-2) **Class**: \\
-Only classful **QDiscs** have support for **multiple classes**. \\
-Closely related to the **QDisc**. \\
-**QDiscs** may implement classes in order to handle **subsets** of the traffic differently. Ex: **Hierarchical Token Bucket (HTB) QDisc** allows the user to configure 500Kbps and 300Kbps classes and direct traffic to each as desired. \\
-3) **Filters**: the mechanism used to classify traffic to a particular **QDisc** or **class**. \\
-**u32** is the most general flow filter and is the easiest to use. \\
+1. Sandwiched between the **IP Stack** and the **Driver Queue** is the **Queuing Discipline (QDisc) layer**.
+2. Implements the traffic management capabilities of the Linux **kernel** which include: **Traffic Classification, Prioritization, and Rate Shaping**.
+3. There are 3 key concepts to understand in the **QDisc layer**: **QDiscs, Classes, and Filters**.
+1) QDisc: the Linux abstraction for traffic queues which are more complex than the standard FIFO queue.
+Allows the **QDisc** to carry out complex queue management behaviors without requiring the **IP Stack** or the **NIC Driver** to be modified.
+By default every network interface is assigned a **pfifo_fast QDisc** which implements a simple three band prioritization scheme based on the **TOS** bits (see **IP Stack fields**).
+The **pfifo_fast QDisc** is far from the best choice because it defaults to having **very deep queues** (see **txqueuelen** below) and is not flow aware.
+2) **Class**:
+Only classful **QDiscs** have support for **multiple classes**.
+Closely related to the **QDisc**.
+**QDiscs** may implement classes in order to handle **subsets** of the traffic differently. Ex: **Hierarchical Token Bucket (HTB) QDisc** allows the user to configure 500Kbps and 300Kbps classes and direct traffic to each as desired.
+3) **Filters**: the mechanism used to classify traffic to a particular **QDisc** or **class**.
+**u32** is the most general flow filter and is the easiest to use.
        
 **TCP Small Queue**: \\
-1. The **Latency** problem due to the two sources transmitting a high packet rate flow and a small packet as previously described can occur in **Queuing Discipline**, and a **standing queue** can form (Increased Latency, problems in **TCP's RTT**, and **congestion window size calculations**). \\
-2. The **TCP Small Queues** address the problem above! \\
-3. Another way to solve the problem described is to use **QDisc** with many queues (ideally 1 per network flow). \\
-The **Stochastic Fairness Queueing (SFQ) QDisc**, and **Fair Queueing with Controlled Delay (fq_codel) QDisc** have a queue per network flow! \\
+1. The **Latency** problem due to the two sources transmitting a high packet rate flow and a small packet as previously described can occur in **Queuing Discipline**, and a **standing queue** can form (Increased Latency, problems in **TCP's RTT**, and **congestion window size calculations**).
+2. The **TCP Small Queues** address the problem above!
+3. Another way to solve the problem described is to use **QDisc** with many queues (ideally 1 per network flow).
+The **Stochastic Fairness Queueing (SFQ) QDisc**, and **Fair Queueing with Controlled Delay (fq_codel) QDisc** have a queue per network flow!
    
 #### MANIPULATING QUEUE SIZES IN LINUX 
 
 **Driver Queue**: \\
-1. **ethtool** command: \\
-controls the driver queue size for eth devicesprovides. \\
-provides low level interface statistics. \\
-provides ability to enable/disable **Ip Stack**. \\
-provides ability to enable/disable **Driver** features. \\
+1. **ethtool** command:
+
+    ```
+    controls the driver queue size for eth devicesprovides.
+    provides low level interface statistics.
+    provides ability to enable/disable **Ip Stack**.
+    provides ability to enable/disable **Driver** features.
+    ```
    
 2. Use **ethtool -g eth0** to display the driver queue (ring) parameters: \\
+
+    ```
     [root@host net-next]# ethtool -g eth0
     Ring parameters for eth0:
     Pre-set maximums:
@@ -1243,12 +1246,15 @@ provides ability to enable/disable **Driver** features. \\
     RX Mini:    0
     RX Jumbo:    0
     TX:        256
-    
-where **TX: 256** corresponds to **256 descriptors** in the **transmission queue** and **TX: 256** corresponds to the **512 descriptors** in the **receive queue**. \\
-Note: it's often recommended to reduce the size of the **Driver Queue** in order to reduce latency. \\
-With the introduction of **BQL** (assuming your NIC driver supports it) there is no longer any reason to modify the driver queue size (see the below for how to configure BQL). \\
+    ```
+
+where **TX: 256** corresponds to **256 descriptors** in the **transmission queue** and **TX: 256** corresponds to the **512 descriptors** in the **receive queue**.
+Note: it's often recommended to reduce the size of the **Driver Queue** in order to reduce latency.
+With the introduction of **BQL** (assuming your NIC driver supports it) there is no longer any reason to modify the driver queue size (see the below for how to configure BQL).
           
-3. Use **ethtool -k eth0** to display the current offload settings (**TSO, UFO, GSO**), and "ethtool -K eth0" to modify them: \\
+3. Use **ethtool -k eth0** to display the current offload settings (**TSO, UFO, GSO**), and "ethtool -K eth0" to modify them:
+
+    ```
     [user@host ~]$ ethtool -k eth0
     Offload parameters for eth0:
     rx-checksumming: off
@@ -1263,119 +1269,131 @@ With the introduction of **BQL** (assuming your NIC driver supports it) there is
     tx-vlan-offload: off
     ntuple-filters: off
     receive-hashing: off
+    ```
 
-Note: To optimize for Latency or throughput decrease, disable the **TSO, GSO, UFO** and **GRO** optimization. \\
+Note: To optimize for Latency or throughput decrease, disable the **TSO, GSO, UFO** and **GRO** optimization.
 
 **BQL Byte Queue Limits:** self tuning and does not require modifications: \\
-1. If concerned about optimal **Latencies** at **low bit-rate**, you can override the upper limit on the calculate **LIMIT** value using files found in /sys/devices/pci0000:00/0000:00:14.0/net/eth0/queues/tx-0/byte_queue_limits \\
-   hold_time: Time between modifying LIMIT in milliseconds. \\
-   inflight: The number of queued but not yet transmitted bytes. \\
-   limit: The LIMIT value calculated by BQL. 0 if BQL is not supported in the NIC driver. \\
-   limit_max: A configurable maximum value for LIMIT. Set this value lower to optimize for latency. \\
-   limit_min: A configurable minimum value for LIMIT. Set this value higher to optimize for throughput. \\
+1. If concerned about optimal **Latencies** at **low bit-rate**, you can override the upper limit on the calculate **LIMIT** value using files found in /sys/devices/pci0000:00/0000:00:14.0/net/eth0/queues/tx-0/byte_queue_limits
+   hold_time: Time between modifying LIMIT in milliseconds.
+   inflight: The number of queued but not yet transmitted bytes.
+   limit: The LIMIT value calculated by BQL. 0 if BQL is not supported in the NIC driver.
+   limit_max: A configurable maximum value for LIMIT. Set this value lower to optimize for latency.
+   limit_min: A configurable minimum value for LIMIT. Set this value higher to optimize for throughput.
 
-   Note: set the value by doing: \\
+   Note: set the value by doing:
    echo "VALUE" > file_name
 
 **Adjusting the Transmission Queue Length**: the **txqueuelen** parameter refers to the higher level **QDisc layer**. \\
-1. To address the problem of **bufferbloat** (large and small data sources), you can reduce the NIC **Transmission Queue Legnth** statically using: \\
-   [user@host ~]$ ifconfig eth0
-   [user@host ~]$ ifconfig eth0 tfquelen VALUE
-2. The **txqueuelen** is only used as a default queue length for some of the **queuing disciplines**. Specifically: \\
-    pfifo_fast (Linux default queueing discipline) \\
-    sch_fifo \\
-    sch_gred \\
-    sch_htb (only for the default queue) \\
-    sch_plug \\
-    sch_sfb \\
-    sch_teql \\
-    Note: if you do not use one of the above **queuing disciplines**, or if you override the **queue length** then the **txqueuelen** value is meaningless. \\
+1. To address the problem of **bufferbloat** (large and small data sources), you can reduce the NIC **Transmission Queue Legnth** statically using:
 
+    ```
+    [user@host ~]$ ifconfig eth0
+    [user@host ~]$ ifconfig eth0 tfquelen VALUE
+    ```
+2. The **txqueuelen** is only used as a default queue length for some of the **queuing disciplines**. Specifically:
+
+    ```
+    pfifo_fast (Linux default queueing discipline)
+    sch_fifo
+    sch_gred
+    sch_htb (only for the default queue)
+    sch_plug
+    sch_sfb
+    sch_teql
+    Note: if you do not use one of the above **queuing disciplines**, or if you override the **queue length** then the **txqueuelen** value is meaningless.
+    ```
 **Queueing Disciplines**: \\
-1. See **man tc** for full details on configuring **QDiscs**. \\
-2. To find details for each **QDisc**, use **man tc Qdisc-name** (ex: **mat tc htb** or **man tc fq_codel**) \\
-3. tc command tricks and tips: \\
-1) **HTB QDisc** implements a default queue which receives all packets if they are not classified with **filter rules**. \\
-Use **direct_packets_stat** in **tc qdisc show** \\
-The **HTB class** hierarchy is only useful for classification not bandwidth allocation. \\
-All bandwidth allocation occurs by looking at the leaves and their associated priorities \\
-2) **DRR** simply **black hole traffic** that is not classified. \\
-3) The **QDisc** infrastructure identifies **QDiscs** and classes with **major** and **minor** numbers which are separated by a colon. \\
-The **major number** is the **QDisc identifier**. \\
-The **minor number** identifies the **class** within that **QDisc**. \\
-4) If you are using ADSL which is ATM (most DSL services are ATM based but newer variants such as VDSL2 are not always) based you probably want to add the “linklayer adsl” option. \\
-This accounts for the overhead which comes from breaking IP packets into a bunch of 53-byte ATM cells. \\
-5) If you are using **PPPoE**  then you probably want to account for the **PPPoE** overhead with the **overhead** parameter. \\
+1. See **man tc** for full details on configuring **QDiscs**. 
+2. To find details for each **QDisc**, use **man tc Qdisc-name** (ex: **mat tc htb** or **man tc fq_codel**) 
+3. tc command tricks and tips: 
+1) **HTB QDisc** implements a default queue which receives all packets if they are not classified with **filter rules**. 
+Use **direct_packets_stat** in **tc qdisc show** 
+The **HTB class** hierarchy is only useful for classification not bandwidth allocation. 
+All bandwidth allocation occurs by looking at the leaves and their associated priorities 
+2) **DRR** simply **black hole traffic** that is not classified. 
+3) The **QDisc** infrastructure identifies **QDiscs** and classes with **major** and **minor** numbers which are separated by a colon. 
+The **major number** is the **QDisc identifier**. 
+The **minor number** identifies the **class** within that **QDisc**. 
+4) If you are using ADSL which is ATM (most DSL services are ATM based but newer variants such as VDSL2 are not always) based you probably want to add the “linklayer adsl” option. 
+This accounts for the overhead which comes from breaking IP packets into a bunch of 53-byte ATM cells. 
+5) If you are using **PPPoE**  then you probably want to account for the **PPPoE** overhead with the **overhead** parameter. 
    
 #### TCP SMALL QUEUES 
 1. The per-socket TCP queue limit can be viewed and controlled with the following /proc file: \\
-   [user@host ~]$ cat /proc/sys/net/ipv4/tcp_limit_output_bytes
-you should not need to modify this value in any normal situation. \\
 
+    ```
+    [user@host ~]$ cat /proc/sys/net/ipv4/tcp_limit_output_bytes
+    you should not need to modify this value in any normal situation. 
+    ```
 ###### Useful Commands and Files 
 Some useful commands:
-<code>
-netstat --route #same as route -en
-ip maddr
-   maddr add
-   maddr del
-ip route
-   route add
-   route delete
-   route replace
-   route get
-ip neigh
-   neigh add
-   neigh del
-   neigh replace
-arping -I <your eth dev> <neighbor's ip_addr>
-       -D -I <your eth dev> <neighbor's ip_addr>
-ss -a
-   -e
-   -o
-   -n
-   -p
-route -en
-      -eF
-      -eC
-      -nNveeF
-      -nNveeC
-      -del -net default
-      -add -net 192.168.40.0/24 gw 192.168.40.14
-</code>
-  ifconfig
-  ifup
-  ifdown
-  ethtool
-  ip
-  netstat -n, netstat -t, netstat -u, netstat -l, netstat -a
-  route -n
-  iptables
-  rpcinfo -p locahost
-  tc
-  arp -n, arp -d,host, arp -i eth0
-  traceroute
-  dhclient eth0
-  sysctl
-  telnet www.address.com 80
-  lsof -i
-  tcpdump, tcpdump tcp, tcpdump udp, tcpdump port 80, tcpdump host hostname, tcpdump net eth0
-  netcat
-  nmap ip_address
-  host www.host_domain_name.com
-  
-  ethtool -G eth0 rx 4096 tx 2048
-  lspci -s 83:00.0 -vvv | grep Width # determine pci lanes (Mellanox supports x8 and x16)
-  lspci -s 83:00.0 -vvv | grep Speed # determine Speed in GT/s (Gen1=2.5GT/s, Gen2=5GT/s, and Gen3=8GT/s 
-                                     # where GT/s stands for Billion Transaction per Second)
-  lspci -s 83:00.0 -vvv | grep "PCIe Gen" # determine Generations
-  lspci -s 83:00.0 -vvv | grep DevCtl: -C 2 # used to view PCIe Max Payload Size which determines the maximal size of a PCIe packet
-  
+
+    ```
+    netstat --route #same as route -en
+    ip maddr
+      maddr add
+      maddr del
+    ip route
+      route add
+      route delete
+      route replace
+      route get
+    ip neigh
+      neigh add
+      neigh del
+      neigh replace
+    arping -I <your eth dev> <neighbor's ip_addr>
+          -D -I <your eth dev> <neighbor's ip_addr>
+    ss -a
+      -e
+      -o
+      -n
+      -p
+    route -en
+          -eF
+          -eC
+          -nNveeF
+          -nNveeC
+          -del -net default
+          -add -net 192.168.40.0/24 gw 192.168.40.14
+
+    ifconfig
+    ifup
+    ifdown
+    ethtool
+    ip
+    netstat -n, netstat -t, netstat -u, netstat -l, netstat -a
+    route -n
+    iptables
+    rpcinfo -p locahost
+    tc
+    arp -n, arp -d,host, arp -i eth0
+    traceroute
+    dhclient eth0
+    sysctl
+    telnet www.address.com 80
+    lsof -i
+    tcpdump, tcpdump tcp, tcpdump udp, tcpdump port 80, tcpdump host hostname, tcpdump net eth0
+    netcat
+    nmap ip_address
+    host www.host_domain_name.com
+    
+    ethtool -G eth0 rx 4096 tx 2048
+    lspci -s 83:00.0 -vvv | grep Width # determine pci lanes (Mellanox supports x8 and x16)
+    lspci -s 83:00.0 -vvv | grep Speed # determine Speed in GT/s (Gen1=2.5GT/s, Gen2=5GT/s, and Gen3=8GT/s 
+                                      # where GT/s stands for Billion Transaction per Second)
+    lspci -s 83:00.0 -vvv | grep "PCIe Gen" # determine Generations
+    lspci -s 83:00.0 -vvv | grep DevCtl: -C 2 # used to view PCIe Max Payload Size which determines the maximal size of a PCIe packet
+    ```
 Some useful files:
-  /etc/hosts
-  /etc/resolv.conf
-  /etc/nsswitch.conf
-  /etc/services
+
+    ```
+    /etc/hosts
+    /etc/resolv.conf
+    /etc/nsswitch.conf
+    /etc/services
+    ```
 
 ###### TCP vs UDP Internetl Protocol (IP) traffic###### 
  (Source: http://www.diffen.com/difference/TCP_vs_UDP)
@@ -1664,7 +1682,7 @@ Name	        Address range	              Number of addresses	Classful descriptio
 VPN Virtual Private Networks, and IP Tunnel used when private networks need to communicate with each other: \\
 
 #### Process C-States 
-Source http://www.hardwaresecrets.com/everything-you-need-to-know-about-the-cpu-c-states-power-saving-modes \\
+Source http://www.hardwaresecrets.com/everything-you-need-to-know-about-the-cpu-c-states-power-saving-modes
 **C1**-State: 
   * a.k.a. **Halt State** or **Auto Halt State**. 
   * Enters this **Halt State** when **HLT** instruction is received.
