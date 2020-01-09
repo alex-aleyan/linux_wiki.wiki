@@ -1,4 +1,6 @@
-### HPC
+### HPC on CENTOS 7
+
+* Disable SELINUX at ```/etc/selinux/config```
 
 ```yum-config-manager --add-repo  http://mirror.centos.org/altarch/7.7.1908/os/aarch64```
 
