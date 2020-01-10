@@ -50,10 +50,7 @@ Optional:
     proxy=http://<YOUR PROXY HERE>:8080
     ```
 * ~~disable ```chkconfig firewalld off``` and selinux (```/etc/selinux/conf```)~~
-* add these mirrors (remove the local repo once done with this step):
-    * [```yum-config-manager --add-repo http://mirror.centos.org/centos-7/7.7.1908/os/x86_64/```](http://mirror.centos.org/centos-7/7.7.1908/os/x86_64/)
-    * [```yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm```](https://fedoraproject.org/wiki/EPEL)
-    * [```yum install http://build.openhpc.community/OpenHPC:/1.3/CentOS_7/x86_64/ohpc-release-1.3-1.el7.x86_64.rpm```](http://build.openhpc.community/OpenHPC:/1.3/CentOS_7/x86_64/)
+* add these mirrors (remove the local repo once done with this step): [install_centos7_repos.sh](https://github.com/alex-aleyan/linux_wiki/blob/master/install_centos7_repos.sh)
 * (Optional) to install minimal Desktop:
     * ```yum install git redhat-lsb-core```
     * Download the **linux_wiki** repo and run ```install_minimal_desktop.sh```. See [This link](https://github.com/alex-aleyan/linux_wiki/wiki/RHEL:-minimal-Desktop-w-Altera-Tools) for more help.             
