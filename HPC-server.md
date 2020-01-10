@@ -28,3 +28,8 @@
     proxy=http://<YOUR PROXY HERE>:8080
     ```
 * ~~disable ```chkconfig firewalld off``` and selinux (```/etc/selinux/conf```)~~
+* add these mirrors:
+OHPC rpms: http://build.openhpc.community/OpenHPC:/1.3/
+OHPC tars: http://build.openhpc.community/dist/
+CentOS7 repo: ```yum-config-manager --add-repo http://mirror.centos.org/centos-7/7.7.1908/os/x86_64/```
+CentOS7 epel repo: ```yum-config-manager --add-repo  http://mirror.team-cymru.com/epel/7/x86_64/```
