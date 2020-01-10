@@ -11,3 +11,12 @@
 
 ### Installation
 * Start with minimal installation of CentOS7 (7.7 1908 is good).
+* add **CentOS-7-x86_64-Everything-1908.iso** image as a local repo.
+    * Remove all repose from ```/etc/yum.repos.d``` except **CentOS-Media.repo**
+    * Mount the **CentOS-7-x86_64-Everything-1908.iso** at the location specified in **CentOS-Media.repo**:
+
+        ```
+        mount /dev/sr1 /etc/yum.repos.d/<location specified in CentOS-Media.repo>
+        ```
+    * Run ```yum repolist all``` to confirm successful installation of the repo.
+* install: ```yum-utits vim```
