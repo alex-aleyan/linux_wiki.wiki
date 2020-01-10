@@ -2,10 +2,10 @@
 
 * Disable SELINUX and firewalld \
 
-* OHPC:
-    * RPMS: http://build.openhpc.community/OpenHPC:/1.3/
-    * TARS: http://build.openhpc.community/dist/
-    * EPEL REPO: http://mirror.team-cymru.com/epel/7/x86_64/
+* Links:
+    * OHPC rpms: http://build.openhpc.community/OpenHPC:/1.3/
+    * OHPC tars: http://build.openhpc.community/dist/
+    * EPEL repo: http://mirror.team-cymru.com/epel/7/x86_64/
 
 
 ```yum-config-manager --add-repo http://mirror.centos.org/centos-7/7.7.1908/os/x86_64/``` \
