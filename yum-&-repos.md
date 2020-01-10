@@ -72,6 +72,12 @@
     yum history
 
 ### Add Repo:
+1. Configure proxy:
+
+    ```
+    vim /etc/yum.conf
+    proxy=http://<YOUR PROXY HERE>:8080
+    ```
 1. Copy the repos from DVD1 and DVD2 to a local diretory:
 
     ```
