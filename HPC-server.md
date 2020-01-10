@@ -20,3 +20,4 @@
         ```
     * Run ```yum repolist all``` to confirm successful installation of the repo.
 * install: ```yum-utits vim```
+* activate ethernet port via ```nmtui```
