@@ -31,4 +31,4 @@
     * [```yum install http://http://build.openhpc.community/OpenHPC:/1.3/CentOS_7/x86_64/ohpc-release-1.3-1.el7.x86_64.rpm```](http://build.openhpc.community/OpenHPC:/1.3/CentOS_7/x86_64/)
 * (Optional) to install minimal Desktop:
     * ```yum install git redhat-lsb-core```
-    * See [This link](https://github.com/alex-aleyan/linux_wiki/wiki/RHEL:-minimal-Desktop-w-Altera-Tools} for more help.             
+    * Download the **linux_wiki** repo and run ```install_minimal_desktop.sh```. See [This link](https://github.com/alex-aleyan/linux_wiki/wiki/RHEL:-minimal-Desktop-w-Altera-Tools) for more help.             
