@@ -19,7 +19,7 @@
         mount /dev/sr1 /etc/yum.repos.d/<location specified in CentOS-Media.repo>
         ```
     * Run ```yum repolist all``` to confirm successful installation of the repo.
-* install: ```yum-utits vim```
+* install: ```yum-utils vim```
 * activate ethernet port via ```nmtui```
 * configure proxy for yum:
 
@@ -28,7 +28,7 @@
     proxy=http://<YOUR PROXY HERE>:8080
     ```
 * ~~disable ```chkconfig firewalld off``` and selinux (```/etc/selinux/conf```)~~
-* add these mirrors:
+* add these mirrors (remove the local repo once done with this step):
     * [```yum-config-manager --add-repo http://mirror.centos.org/centos-7/7.7.1908/os/x86_64/```](http://mirror.centos.org/centos-7/7.7.1908/os/x86_64/)
     * [```yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm```](https://fedoraproject.org/wiki/EPEL)
     * [```yum install http://http://build.openhpc.community/OpenHPC:/1.3/CentOS_7/x86_64/ohpc-release-1.3-1.el7.x86_64.rpm```](http://build.openhpc.community/OpenHPC:/1.3/CentOS_7/x86_64/)                          
