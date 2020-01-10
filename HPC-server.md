@@ -31,5 +31,5 @@
 * add these mirrors:
     * OHPC rpms: http://build.openhpc.community/OpenHPC:/1.3/
     * OHPC tars: http://build.openhpc.community/dist/
-    * ```yum-config-manager --add-repo http://mirror.centos.org/centos-7/7.7.1908/os/x86_64/```
+    * [```yum-config-manager --add-repo http://mirror.centos.org/centos-7/7.7.1908/os/x86_64/```](http://mirror.centos.org/centos-7/7.7.1908/os/x86_64/)
     * [```yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm```](https://fedoraproject.org/wiki/EPEL)
