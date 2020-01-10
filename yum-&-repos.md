@@ -72,12 +72,18 @@
     yum history
 
 ### Add Repo:
-1. Configure proxy:
+1. To add a remote mirror:
+    1. Configure proxy:
 
-    ```
-    vim /etc/yum.conf
-    proxy=http://<YOUR PROXY HERE>:8080
-    ```
+        ```
+        vim /etc/yum.conf
+        proxy=http://<YOUR PROXY HERE>:8080
+        ```
+    1. Add the mirror:
+
+        ```
+        yum-config --add-repo <HTTP LINK HERE>
+        ```
 1. Copy the repos from DVD1 and DVD2 to a local diretory:
 
     ```
