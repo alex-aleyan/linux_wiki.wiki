@@ -30,5 +30,5 @@
     * [```yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm```](https://fedoraproject.org/wiki/EPEL)
     * [```yum install http://http://build.openhpc.community/OpenHPC:/1.3/CentOS_7/x86_64/ohpc-release-1.3-1.el7.x86_64.rpm```](http://build.openhpc.community/OpenHPC:/1.3/CentOS_7/x86_64/)
 * (Optional) to install minimal Desktop:
-    * ```yum install git```
+    * ```yum install git redhat-lsb-core```
     *                        
