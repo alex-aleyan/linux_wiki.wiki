@@ -79,10 +79,10 @@
         vim /etc/yum.conf
         proxy=http://<YOUR PROXY HERE>:8080
         ```
-    1. Add the mirror:
+    1. Add the mirror (you might need to install ```ca-certificates```):
 
         ```
-        yum-config --add-repo <HTTP LINK HERE>
+        yum-config-manager --add-repo=<HTTP LINK HERE>
         ```
 1. Copy the repos from DVD1 and DVD2 to a local diretory:
 
