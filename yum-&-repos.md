@@ -84,6 +84,7 @@
         ```
         yum-config-manager --add-repo=<HTTP LINK HERE>
         ```
+    1. You might have to disable ```firewalld``` and ```selinux```.
 1. Copy the repos from DVD1 and DVD2 to a local diretory:
 
     ```
