@@ -22,7 +22,7 @@ export ntp_server=$hostname)
 
 #### Configure ntpd utility:
 * ```systemctl enable ntpd.service```
-* ```echo "server ${ntp_server}" >> /etc/ntp.conf```
+* ```echo "server 192.168.1.10" >> /etc/ntp.conf```
 * ```systemctl restart ntpd```
 
 #### Configure nics, database, http and dhcp services:
@@ -36,7 +36,7 @@ export ntp_server=$hostname)
         PROXY_METHOD=none
         BOOTPROTO=static
         NAME=enp0s8
-        IPADDR=192.168.10.10
+        IPADDR=192.168.1.10
         NETMASK=255.255.255.0
         NM_CONTROLLED=no
         DEVICE=enp0s8
