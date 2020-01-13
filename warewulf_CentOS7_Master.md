@@ -5,6 +5,7 @@ export ntp_server=$hostname)
 * ```chkconfig firewalld off```
 * ```chkconfig firewalld status```
 * ```chkconfig firewalld --list```
+* ```perl -pi -e "s/SELINUX=enforced/SELINUX=disabled/" /etc/selinux/config111```
 
 #### install warewulf:
 * ```yum -y install ohpc-base```
