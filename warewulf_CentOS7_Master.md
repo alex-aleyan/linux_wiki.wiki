@@ -7,7 +7,7 @@ export ntp_server=$hostname)
 * ```chkconfig firewalld --list```
 
 #### install warewulf:
-* ~~```yum -y install ohpc-base```~~
+* ```yum -y install ohpc-base```
 * ```yum -y install ohpc-warewulf```
 
 #### Configure ntpd utility:
@@ -18,7 +18,8 @@ export ntp_server=$hostname)
 #### Configure nics, database, http and dhcp services:
 * ```perl -pi -e "s/device = eth1/device = enp0s8/" /etc/warewulf/provision.conf111```
 * ```perl -pi -e "s/^\s+disable\s+= yes/ disable = no/" /etc/xinetd.d/tftp```
-* ```ifconfig ${sms_eth_internal} ${sms_ip} netmask ${internal_netmask} up```
+* ```ifconfig enp0s8 192.168/1.10 netmask 255.255.255.0 up```
+* ```echo "DHCPDARGS="enp0s8";" >> /etc/dhcp/dhcpd.conf```
 * ```systemctl restart xinetd```
 * ```systemctl enable mariadb.service```
 * ```systemctl restart mariadb```
