@@ -57,7 +57,7 @@ export ntp_server=$hostname)
 #### Adding a node
 * ```echo "GATEWAYDEV=enp0s8" > /etc/sysconfig/network```
 * ```wwsh -y file import /etc/sysconfig/network```
-* ```wwsh node new node01 --ipaddr=192.168.10.11 --hwaddr=<YOU_MAC_HERE> -D eth0```
+* ```wwsh node new node01 --ipaddr=192.168.1.11 --hwaddr=<YOU_MAC_HERE> -D eth0```
 * 
     ```
     wwsh -y provision set node01" --vnfs=centos7 --bootstrap=$(uname -r) \
