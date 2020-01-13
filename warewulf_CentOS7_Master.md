@@ -29,6 +29,19 @@ export ntp_server=$hostname)
 * ```perl -pi -e "s/device = eth1/device = enp0s8/" /etc/warewulf/provision.conf111```
 * ```perl -pi -e "s/^\s+disable\s+= yes/ disable = no/" /etc/xinetd.d/tftp```
 * ```ifconfig enp0s8 192.168/1.10 netmask 255.255.255.0 up```
+    * vim /etc/sysconfig/network-scripts/ifcfg-enp0s8
+        ```
+        TYPE=Ethernet
+        BROWSER_ONLY=no
+        PROXY_METHOD=none
+        BOOTPROTO=static
+        NAME=enp0s8
+        IPADDR=192.168.10.10
+        NETMASK=255.255.255.0
+        NM_CONTROLLED=no
+        DEVICE=enp0s8
+        ONBOOT=yes
+        ```
 * ```echo "DHCPDARGS="enp0s8";" >> /etc/dhcp/dhcpd.conf```
 * ```systemctl restart xinetd```
 * ```systemctl enable mariadb.service```
