@@ -71,6 +71,19 @@ export ntp_server=$hostname)
 * ```echo "GATEWAYDEV=enp0s8" > /etc/sysconfig/network```
 * ```wwsh -y file import /etc/sysconfig/network```
 * ```wwsh node new node01 --ipaddr=192.168.1.11 --hwaddr=<YOU_MAC_HERE> -D eth0```
+* add this file to provision
+    * Create this file
+        ```
+        DEVICE=eth0
+        BOOTPROTO=static
+        IPADDR=%{NETDEVS::ETH0::IPADDR}
+        NETMASK=%{NETDEVS::ETH0::NETMASK}
+        GATEWAY=%{NETDEVS::ETH0::GATEWAY}
+        MTU=%{NETDEVS::ETH0::MTU}
+        ONBOOT=yes
+        ```
+    * wwsh file import /path/to/that/file/ifcfg-eth0 --path=/etc/sysconfig/network-scripts/ifcfg-eth0
+    * wwsh provision set --fileadd=ifcfg-eth0 node01
 * 
     ```
     wwsh -y provision set node01" --vnfs=centos7 --bootstrap=$(uname -r) \
