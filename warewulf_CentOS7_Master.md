@@ -28,7 +28,7 @@ export ntp_server=$hostname)
 * ```systemctl enable dhcpd.service```
 
 #### Build BOS (Base OS) image ([other OS'](http://warewulf.lbl.gov/subprojects_components_plugins/vnfs.html))
-* ```echo 'export CHROOT=/opt/ohpc/admin/images/centos7' >> /etc/bashrc
+* ```echo 'export CHROOT=/opt/ohpc/admin/images/centos7' >> /etc/bashrc```
 * ```mkdir -p $CHROOT```
 * ```wwmkchroot centos-7 $CHROOT```
 
