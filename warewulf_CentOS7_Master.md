@@ -43,13 +43,15 @@ export ntp_server=$hostname)
 * ```echo "drivers += overlay" >> $WW_CONF```
 * ```wwbootstrap $(uname -r)```
 * ```wwvnfs --chroot $CHROOT```
-* ```
-* ```
-* ```
-* ```
-* ```
 
-#### 
-* ```
-* ```
-* ```
+#### Adding a node
+* ```echo "GATEWAYDEV=enp0s8" > /etc/sysconfig/networkscripts```
+* ```wwsh -y file import /etc/sysconfig/networkscripts```
+* ```wwsh node new node01 --ipaddr=192.168.10.11 --hwaddr=<YOU_MAC_HERE> -D eth0```
+* 
+    ```
+    wwsh -y provision set node01" --vnfs=centos7 --bootstrap=$(uname -r) \
+    --files=dynamic_hosts,passwd,group,shadow,network
+    ```
+* ```systemctl restart dhcpd```
+* ```wwsh pxe update```
