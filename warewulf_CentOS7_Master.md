@@ -45,8 +45,8 @@ export ntp_server=$hostname)
 * ```wwvnfs --chroot $CHROOT```
 
 #### Adding a node
-* ```echo "GATEWAYDEV=enp0s8" > /etc/sysconfig/networkscripts```
-* ```wwsh -y file import /etc/sysconfig/networkscripts```
+* ```echo "GATEWAYDEV=enp0s8" > /etc/sysconfig/network```
+* ```wwsh -y file import /etc/sysconfig/network```
 * ```wwsh node new node01 --ipaddr=192.168.10.11 --hwaddr=<YOU_MAC_HERE> -D eth0```
 * 
     ```
