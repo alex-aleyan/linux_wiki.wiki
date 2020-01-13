@@ -1,11 +1,20 @@
 export ntp_server=$hostname)
 
 #### Disable firewall (interferes with warewulf)
-* ```chkconfig firewalld disable```
-* ```chkconfig firewalld off```
-* ```chkconfig firewalld status```
-* ```chkconfig firewalld --list```
-* ```perl -pi -e "s/SELINUX=enforced/SELINUX=disabled/" /etc/selinux/config111```
+* 
+    ```
+    chkconfig firewalld disable
+    chkconfig firewalld off
+    chkconfig firewalld status
+    chkconfig firewalld --list
+    ```
+* 
+    ```
+    systemctl disable firewalld
+    systemctl stop firewalld
+    systemctl status firewalld
+    ```
+* ```perl -pi -e "s/SELINUX=enforced/SELINUX=disabled/" /etc/selinux/config```
 
 #### install warewulf:
 * ```yum -y install ohpc-base```
