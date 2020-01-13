@@ -82,8 +82,8 @@ export ntp_server=$hostname)
         MTU=%{NETDEVS::ETH0::MTU}
         ONBOOT=yes
         ```
-    * wwsh file import /path/to/that/file/ifcfg-eth0 --path=/etc/sysconfig/network-scripts/ifcfg-eth0
-    * wwsh provision set --fileadd=ifcfg-eth0 node01
+    * ```wwsh file import /path/to/that/file/ifcfg-eth0 --path=/etc/sysconfig/network-scripts/ifcfg-eth0```
+    * ```wwsh provision set --fileadd=ifcfg-eth0 node01```
 * 
     ```
     wwsh -y provision set node01" --vnfs=centos7 --bootstrap=$(uname -r) \
