@@ -10,8 +10,8 @@ export ntp_server=$hostname)
     ```
 * 
     ```
-    systemctl disable firewalld
     systemctl stop firewalld
+    systemctl disable firewalld
     systemctl status firewalld
     ```
 * ```perl -pi -e "s/SELINUX=enforced/SELINUX=disabled/" /etc/selinux/config```
