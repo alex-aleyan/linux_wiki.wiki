@@ -31,11 +31,18 @@ export ntp_server=$hostname)
 * ```echo 'export CHROOT=/opt/ohpc/admin/images/centos7' >> /etc/bashrc
 * ```mkdir -p $CHROOT```
 * ```wwmkchroot centos-7 $CHROOT```
-* ```
-* ```
-* ```
-* ```
-* ```
+
+#### Import Files:
+* ```wwsh file import /etc/passwd```
+* ```wwsh file import /etc/group```
+* ```wwsh file import /etc/shadow```
+
+#### Assemble bootstrap image:
+* ```export WW_CONF=/etc/warewulf/bootstrap.conf```
+* ```echo "drivers += updates/kernel/" >> $WW_CONF```
+* ```echo "drivers += overlay" >> $WW_CONF```
+* ```wwbootstrap $(uname -r)```
+* ```wwvnfs --chroot $CHROOT```
 * ```
 * ```
 * ```
