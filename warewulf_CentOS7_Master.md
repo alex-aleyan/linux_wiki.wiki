@@ -6,6 +6,9 @@ export server_ww_nic="enp0s8"
 export ${server_ww_nic_ip}="192.168.1.10"
 export ${server_ww_nic_mask}="255.255.255.0"
 ```
+#### Setup the repos:
+[install_centos7_repos.sh](https://github.com/alex-aleyan/linux_wiki/blob/master/install_centos7_repos.sh)
+
 #### Disable firewall (interferes with warewulf)
 * 
     ```
