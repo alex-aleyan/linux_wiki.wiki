@@ -43,7 +43,7 @@ Format: **Directory Host(access options) Host(access options)**
 ## Hostnames: can be:
   * **(*)**: any client
   * **(192.168.100.100)**: a specific client by ip address.
-  * **(host2):** a specific client by clientname (see /etc/hosts); (Ex: 192.168.40.0/255.255.255.0): a domain/mask combination.
+  * **(host2):** a specific client by clientname (see /etc/hosts); (Ex: 192.168.10.0/255.255.255.0): a domain/mask combination.
   * ***.mylinux.net**: any client on a domain name
   * **????.mylinux.net**: any clientname starting with 4-letter clientname in the .mylinux.net domain.
   * **@nisgroup**: client contained in NIS group

@@ -951,11 +951,11 @@ Alteratively, you can use:
 6. If the data is not drained fast enough from the socket buffer queue, RX Queue will get full. Use **ss -nmp** command to see if the RX Queues are overflown (mem:(r0,w0,f4096,t0))
   ss -nmp
     State       Recv-Q Send-Q          Local Address:Port            Peer Address:Port
-    ESTAB       0      0               192.168.40.81:22             192.168.40.14:50483
+    ESTAB       0      0               192.168.10.81:22             192.168.10.14:50483
              mem:(r0,w0,f0,t0)
-    ESTAB       0      0               192.168.40.81:22             192.168.40.14:50489
+    ESTAB       0      0               192.168.10.81:22             192.168.10.14:50489
              mem:(r0,w0,f4096,t0)
-    ESTAB       0      0               192.168.40.81:845            192.168.40.14:2049
+    ESTAB       0      0               192.168.10.81:845            192.168.10.14:2049
 #### Brainstorming Possible Issues#### 
 1. SoftIRQs may not be getting enough CPU time, use **sar, mpstat**, or **top** to determine what consumes CPU runtime.
 2. The Data may not be drained fast enough from the Rx socket buffer, use:
@@ -1393,7 +1393,7 @@ Some useful commands:
           -nNveeF
           -nNveeC
           -del -net default
-          -add -net 192.168.40.0/24 gw 192.168.40.14
+          -add -net 192.168.10.0/24 gw 192.168.10.14
 
     ifconfig
     ifup
