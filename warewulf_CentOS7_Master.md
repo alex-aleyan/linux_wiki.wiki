@@ -26,7 +26,7 @@ export ntp_server=$hostname)
 * ```systemctl restart ntpd```
 
 #### Configure nics, database, http and dhcp services:
-* ```perl -pi -e "s/device = eth1/device = enp0s8/" /etc/warewulf/provision.conf```
+* ```sed -i "/network\ device\ =/c\network\ device\ =\ enp0s8"```
 * ```perl -pi -e "s/^\s+disable\s+= yes/ disable = no/" /etc/xinetd.d/tftp```
 * ```ifconfig enp0s8 192.168/1.10 netmask 255.255.255.0 up```
     * vim /etc/sysconfig/network-scripts/ifcfg-enp0s8
