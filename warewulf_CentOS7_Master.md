@@ -1,5 +1,5 @@
 ```
-export ntp_server=$hostname)
+export ntp_server=$(hostname)
 export server_ww_nic="enp0s8"
 export ${server_ww_nic_ip}="192.168.1.10"
 export ${server_ww_nic_mask}="255.255.255.0"
