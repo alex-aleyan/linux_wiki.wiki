@@ -1,5 +1,7 @@
 export ntp_server=$hostname)
-
+export server_ww_nic="enp0s8"
+export ${server_ww_nic_ip}="192.168.1.10"
+export ${server_ww_nic_mask}="255.255.255.0"
 #### Disable firewall (interferes with warewulf)
 * 
     ```
@@ -22,27 +24,27 @@ export ntp_server=$hostname)
 
 #### Configure ntpd utility:
 * ```systemctl enable ntpd.service```
-* ```echo "server 192.168.1.10" >> /etc/ntp.conf```
+* ```echo "server ${${server_ww_nic_ip}}" >> /etc/ntp.conf```
 * ```systemctl restart ntpd```
 
 #### Configure nics, database, http and dhcp services:
-* ```perl -pi -e "s/device = eth1/device = enp0s8/" /etc/warewulf/provision.conf```
+* ```perl -pi -e "s/device = eth1/device = ${server_ww_nic}/" /etc/warewulf/provision.conf```
 * ```perl -pi -e "s/^\s+disable\s+= yes/ disable = no/" /etc/xinetd.d/tftp```
-* ```ifconfig enp0s8 192.168/1.10 netmask 255.255.255.0 up```
-    * vim /etc/sysconfig/network-scripts/ifcfg-enp0s8
+* ```ifconfig ${server_ww_nic} ${${server_ww_nic_ip}} netmask ${server_ww_nic_mask} up```
+    * vim /etc/sysconfig/network-scripts/ifcfg-${server_ww_nic}
         ```
         TYPE=Ethernet
         BROWSER_ONLY=no
         PROXY_METHOD=none
         BOOTPROTO=static
-        NAME=enp0s8
-        IPADDR=192.168.1.10
-        NETMASK=255.255.255.0
+        NAME=${server_ww_nic}
+        IPADDR=${${server_ww_nic_ip}}
+        NETMASK=${server_ww_nic_mask}
         NM_CONTROLLED=no
-        DEVICE=enp0s8
+        DEVICE=${server_ww_nic}
         ONBOOT=yes
         ```
-* ```echo "DHCPDARGS="enp0s8";" >> /etc/dhcp/dhcpd.conf```
+* ```echo "DHCPDARGS="${server_ww_nic}";" >> /etc/dhcp/dhcpd.conf```
 * ```systemctl restart xinetd```
 * ```systemctl enable mariadb.service```
 * ```systemctl restart mariadb```
@@ -68,7 +70,7 @@ export ntp_server=$hostname)
 * ```wwvnfs --chroot $CHROOT```
 
 #### Adding a node
-* ```echo "GATEWAYDEV=enp0s8" > /etc/sysconfig/network```
+* ```echo "GATEWAYDEV=${server_ww_nic}" > /etc/sysconfig/network```
 * ```wwsh -y file import /etc/sysconfig/network```
 * ```wwsh node new node01 --ipaddr=192.168.1.11 --hwaddr=<YOU_MAC_HERE> -D eth0```
 * add this file to provision
