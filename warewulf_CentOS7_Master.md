@@ -12,7 +12,6 @@ export ${server_ww_nic_mask}="255.255.255.0"
 #### Disable firewall (interferes with warewulf)
 * 
     ```
-    chkconfig firewalld disable
     chkconfig firewalld off
     chkconfig firewalld status
     chkconfig firewalld --list
