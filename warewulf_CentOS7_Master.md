@@ -40,11 +40,9 @@ export ${server_ww_nic_mask}="255.255.255.0"
     * vim /etc/sysconfig/network-scripts/ifcfg-${server_ww_nic}
         ```
         TYPE=Ethernet
-        BROWSER_ONLY=no
-        PROXY_METHOD=none
         BOOTPROTO=static
         NAME=${server_ww_nic}
-        IPADDR=${${server_ww_nic_ip}}
+        IPADDR=${server_ww_nic_ip}
         NETMASK=${server_ww_nic_mask}
         NM_CONTROLLED=no
         DEVICE=${server_ww_nic}
