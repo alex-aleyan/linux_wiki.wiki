@@ -3,6 +3,8 @@
 
     ```/etc/yum.repos.d```
 
+  - /etc/fstab:```/dev/sr0 /media/centos7 iso9660 default 0 0```
+
 ### Install/Delete package:
 
     # Install a Package with YUM
