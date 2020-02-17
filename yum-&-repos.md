@@ -81,7 +81,7 @@
         vim /etc/yum.conf
         proxy=http://<YOUR PROXY HERE>:8080
         ```
-    1. Add the mirror (you might need to install ```ca-certificates```):
+    1. Add the mirror (you might need to install ```ca-certificates``` and ```yum-utils```):
 
         ```
         yum-config-manager --add-repo=<HTTP LINK HERE>
