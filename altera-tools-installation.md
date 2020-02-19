@@ -80,12 +80,12 @@ https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/
         export DS5="$ALTERA_DIR/embedded/ds-5/bin"
         
         export PATH="$PATH:\
-                    $QUARTUS_ROOT_DIR_OVERRIDE/bin:\
-                    $ALTERA_DIR/modelsim_ase/bin:\
-                    $SOPC_KIT_NIOS2/bin:\
-                    $QSYS_ROOTDIR:\
-                    $MONITOR_PROGRAM:\
-                    $EMBEDDED_SHELL"
+        $QUARTUS_ROOT_DIR_OVERRIDE/bin:\
+        $ALTERA_DIR/modelsim_ase/bin:\
+        $SOPC_KIT_NIOS2/bin:\
+        $QSYS_ROOTDIR:\
+        $MONITOR_PROGRAM:\
+        $EMBEDDED_SHELL"
         ```
     1. Run the installer
 
