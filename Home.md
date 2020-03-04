@@ -6,7 +6,8 @@ Order:
   - Regular User
     - /etc/bashrc
     - ~/.bashrc
-    - ~/.bash_profile
+    - ~/.bash_profile (this script may run ~/.bashrc again)
+      - ~/.bashrc
     - /etc/profile
   - Root User
     - /etc/bashrc
