@@ -102,6 +102,20 @@ https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/
     1. Download ```SoCEDSSetup-16.1.0.196-linux.run```
     1. Run ```SoCEDSSetup-16.1.0.196-linux.run```
 
+1. To link multiple versions of the tool and to allow the user to choose the version:
+    1. Download the **common** repo into ```/opt/gitrepos/common```
+    1. Set a symbolic link as follows: 
+        ```
+        cd /usr/local/bin
+        ln -s ../../../opt/gitrepos/common/scripts/setQuartusEnv.sh alteraSetEnv.ln
+        ```
+    1. Add this line to your /etc/bashrc 
+        ```
+        export PATH="$PATH:/usr/local/bin"
+        export PATH_ORIG="$PATH"
+        source /opt/gitrepos/common/scripts/alterarc
+        ```
+
 ### Old Notes on Nios Terminal:
 
 ```
