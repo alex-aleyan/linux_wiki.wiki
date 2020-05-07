@@ -58,6 +58,7 @@
     - (Optional) Add the Logic Volume to fstab: 
         ```
         /dev/mapper/vg_1-my_lv /opt/my_lv ext4 defaults 1 2
+        /dev/mapper/vg_1-my_lv /opt/my_lv xfs defaults 0 0
         ```
 1. Growing LVM Logical Volumes:
     - Short and Fast: 
