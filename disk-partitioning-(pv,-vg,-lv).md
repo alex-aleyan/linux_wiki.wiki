@@ -10,6 +10,7 @@
     sfdisk -d /dev/sda
     sfdisk -d /dev/sda | sfdisk --force /dev/sdb
     mkfs.ext4 /dev/sdb1
+    mkfs.xfs /dev/mapper/vg_opt-lv_opt 
     ```
 
 1. Locate the drive using ```ls -la /dev | grep sd.``` (look for devices named as **sda** or **sdb** or **sdc** which are partitioned as sda1, sda2...)
