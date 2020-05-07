@@ -52,7 +52,7 @@
       - ```lvcreate -n my_lv -L 100m vg_1```
       - ```lvcreate -n my_lv -l 100%FREE vg_1```
     - Check that the device for the just created Logic Volume: ```ls /dev/mapper/vg_1```
-    - Make a filesystem on the just created Logic Volume: ```mkfs -t ext4 /dev/mapper/vg_1-my_lv```
+    - Make a filesystem on the just created Logic Volume: ```mkfs -t ext4 /dev/mapper/vg_1-my_lv``` ```mkfs.xfs /dev/mapper/vg_1-my_lv```
     - Mount the Logic Volume: ```mkdir -m 775 /mnt/my_lv; mount /dev/mapper/vg_1-my_lv /opt/my_lv```
     - See the space occupied by the Mounted Logic Volume: ```df -TH /opt/my_lv```
     - (Optional) Add the Logic Volume to fstab: 
