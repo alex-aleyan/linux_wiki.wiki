@@ -9,5 +9,5 @@
     export DVTLMD_LICENSE_FILE="<port>@<server_hostname>"
     export LM_LICENSE_FILE="<port>@<server_hostname>"
     ```
-1. Optional: install plugins $DVT_HOME/bin/dvt_kit_installer.sh
+1. Optional: install plugins ```$DVT_HOME/bin/dvt_kit_installer.sh```
 1. Launch the eclispe: ```$DVT_HOME/bin/dvt.sh```
