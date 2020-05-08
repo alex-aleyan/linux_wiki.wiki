@@ -1,4 +1,4 @@
-### Useful VIM Commands (^ means while holding CTRL key):
+### Installation:
 
 1. Download the distro (also see additional installation tips): [dvt-eclipse](https://www.dvteclipse.com/download)
 1. Setup you enviroment variables in /etc/bashrc:
