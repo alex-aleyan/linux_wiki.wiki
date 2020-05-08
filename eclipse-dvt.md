@@ -1,7 +1,6 @@
 ### Useful VIM Commands (^ means while holding CTRL key):
 
-1. Download the distro: [dvt-eclipse](https://www.dvteclipse.com/download)
-
+1. Download the distro (also see additional installation tips): [dvt-eclipse](https://www.dvteclipse.com/download)
 1. Setup you enviroment variables in /etc/bashrc:
 
     ```
@@ -10,14 +9,5 @@
     export DVTLMD_LICENSE_FILE="<port>@<server_hostname>"
     export LM_LICENSE_FILE="<port>@<server_hostname>"
     ```
-
-1. Screen Manipulations:
-
-    ```
-    ^f	move forward one screen
-    ^b	move backward one screen
-    ^d	move down (forward) one half screen
-    ^u	move up (back) one half screen
-    ^l	redraws the screen
-    ^r	redraws the screen, removing deleted lines
-    ```
+1. Optional: install plugins $DVT_HOME/bin/dvt_kit_installer.sh
+1. Launch the eclispe: ```$DVT_HOME/bin/dvt.sh```
