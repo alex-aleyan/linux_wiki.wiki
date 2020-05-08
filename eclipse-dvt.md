@@ -2,21 +2,13 @@
 
 1. Download the distro: [dvt-eclipse](https://www.dvteclipse.com/download)
 
-1. Move the cursor:
+1. Setup you enviroment variables in /etc/bashrc:
 
     ```
-    vi file.txt +/foo  to move the cursor to the first instance of the foo string in file
-    h, j, k, l         left, down, up, right 
-    w, e, b            forward 1 word, forward to the next end of word, back 1 word
-    H, M, L            Move to Highest, Middle, Lowest line on the screen
-    ), }               Move forward one sentence, move forward one paragraph
-    u, ^R              undo, redo
-    G                  Go to the last line
-    o, O               Start new line below, start new line above
-    ~                  Toggle the case of the character under the cursor
-    5G 3G $G           Go to line 5, 3, last line
-    2| 11|             Go to column 2, 11 in the current line
-    0, $               moves the cursor to the beginning/end of the line
+    export DVT_HOME="/opt/eclipse/dvt_kit-19.1.50-e47-linux_64/dvt_eclipse"
+    export DVT_LICENSE_FILE="FLEXLM"
+    export DVTLMD_LICENSE_FILE="<port>@<server_hostname>"
+    export LM_LICENSE_FILE="<port>@<server_hostname>"
     ```
 
 1. Screen Manipulations:
