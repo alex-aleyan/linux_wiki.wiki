@@ -1,2 +1,2 @@
 ### Installing Graphical Desktop
-```yum install ```
+```yum groupinstall "Graphical Administration Tools" "GNOME Desktop" ```
