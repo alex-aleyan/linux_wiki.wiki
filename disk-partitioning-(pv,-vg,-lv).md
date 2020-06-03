@@ -66,11 +66,15 @@
           - ```vgdisplay vg_1```
           - ```lvdisplay```
           - ```df -TH /mnt/my_lv/```
-        - Expand the Volume Group size: ```vgextend vg_1 /dev/sda3```
+        - Turn the added partition into a phys vol: ```pvcreate /dev/sdb```
+        - Expand the Volume Group size: ```vgextend vg_1 /dev/sdb```
         - Expand the logical volume: 
           - ```lvextend -L +100<b|B|s|S|k|K|m|M|g|G|t|T|p|P|e|E> /dev/mapper/vg_1-my_lv```
           - ```lvextend -l +100%<FREE|ORIGIN|VG> /dev/mapper/vg_1-my_lv```
-        - Resize the filesystem on the Logic Volume to fit the new logical volume size: ```resize2fs -p /dev/mapper/vg_1-my_lv``` (or ```xfs_growfs /dev/mapper/vg_1-my_lv``` on Centos7)
+          - ```lvextend 0l +100%FREE /dev/mapper/vg1-my_lv```
+        - Resize the filesystem on the Logic Volume to fit the new logical volume size: 
+          - CenOS6: ```resize2fs -p /dev/mapper/vg_1-my_lv```
+          - CentOS7: ```xfs_growfs /dev/mapper/vg_1-my_lv```
     
     - Long and Detailed:
     
