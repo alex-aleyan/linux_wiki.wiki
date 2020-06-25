@@ -11,3 +11,7 @@ Order:
     - ```/etc/profile```
   - Root User
     - ```/etc/bashrc```
+
+grep sources: \
+https://www.cyberciti.biz/faq/grep-regular-expressions/ \
+add more
