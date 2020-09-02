@@ -1,5 +1,5 @@
 [source1](https://www.tecmint.com/install-apache-subversion-svn-tortoisesvn-centos-debian-ubuntu/) \
-[source2](https://www.garethjmsaunders.co.uk/2015/03/22/managing-overlay-icons-for-dropbox-and-tortoisesvn-and-tortoisegit/)
+[source2 fixing Tortoise SVN on Windows to show the dir status icons](https://www.garethjmsaunders.co.uk/2015/03/22/managing-overlay-icons-for-dropbox-and-tortoisesvn-and-tortoisegit/)
 
 ### Install:
 ```yum update && yum install mod_dav_svn subversion httpd -y```
