@@ -53,5 +53,5 @@ systemctl enable httpd
 systemctl restart httpd
 ```
 
-### Launch your web browser and verify that the dir exists:
+### Launch your web browser and verify that the dir exists (see [link](https://github.com/alex-aleyan/linux_wiki/wiki/HTTPS---Enabling-httpd-https-on-Centos-Server) to enable http**s**):
 ```http://<YOU IP ADDRESS HERE>/svn/tecmint```
