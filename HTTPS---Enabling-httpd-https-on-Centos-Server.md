@@ -9,8 +9,10 @@
 ### Generate CSR:
 ```sudo openssl req -new -key ca.key -out ca.csr```
 
-​### Generate Self Signed Key:
-```sudo openssl x509 -req -days 365 -in ca.csr -signkey ca.key -out ca.crt```
+### Generate Self-Signed Key:
+```
+sudo openssl x509 -req -days 365 -in ca.csr -signkey ca.key -out ca.crt
+```
 
 ### Copy the newly generated files to the correct locations:
 ```
