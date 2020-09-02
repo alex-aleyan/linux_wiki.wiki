@@ -1,2 +1,2 @@
-[source1-Linux](https://www.tecmint.com/install-apache-subversion-svn-tortoisesvn-centos-debian-ubuntu/)
-https://www.garethjmsaunders.co.uk/2015/03/22/managing-overlay-icons-for-dropbox-and-tortoisesvn-and-tortoisegit/
+[source1](https://www.tecmint.com/install-apache-subversion-svn-tortoisesvn-centos-debian-ubuntu/)
+[source2](https://www.garethjmsaunders.co.uk/2015/03/22/managing-overlay-icons-for-dropbox-and-tortoisesvn-and-tortoisegit/)
