@@ -1,3 +1,4 @@
+# SVN Server
 [source1](https://www.tecmint.com/install-apache-subversion-svn-tortoisesvn-centos-debian-ubuntu/) \
 [source2 fixing Tortoise SVN on Windows to show the dir status icons](https://www.garethjmsaunders.co.uk/2015/03/22/managing-overlay-icons-for-dropbox-and-tortoisesvn-and-tortoisegit/)
 
@@ -55,3 +56,6 @@ systemctl restart httpd
 
 ### Launch your web browser and verify that the dir exists (see [link](https://github.com/alex-aleyan/linux_wiki/wiki/HTTPS---Enabling-httpd-https-on-Centos-Server) to enable http**s**):
 ```http://<YOU IP ADDRESS HERE>/svn/tecmint```
+
+# SVN Subversion Clinet
+[source](https://linuxtechlab.com/simple-guide-to-install-svn-on-linux-apache-subversion/)
