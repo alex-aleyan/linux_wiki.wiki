@@ -4,7 +4,7 @@
 [source3 fixing Tortoise SVN on Windows to show the dir status icons](https://www.garethjmsaunders.co.uk/2015/03/22/managing-overlay-icons-for-dropbox-and-tortoisesvn-and-tortoisegit/)
 
 
-### Install:
+## SVN Install & Configuration:
 ```yum update && yum install mod_dav_svn subversion httpd -y```
 
 ### Modify: **/etc/httpd/conf.modules.d/10-subversion.conf**
@@ -37,6 +37,13 @@ firewall-cmd --add-service=http --permanent
 firewall-cmd --add-service=https --permanent
 firewall-cmd --reload 
 ```
+### Restart Apache:
+```
+systemctl enable httpd
+systemctl restart httpd
+```
+
+## Creating SVN Repo:
 
 ### Create an initial SVN repository called tecmint:
 ```svnadmin create /websrv/svn/tecmint```
@@ -48,12 +55,6 @@ firewall-cmd --reload
 ```
 chcon -R -t httpd_sys_content_t /websrv/svn/tecmint/
 chcon -R -t httpd_sys_rw_content_t /websrv/svn/tecmint/
-```
-
-Restart Apache and verify the repository is available:
-```
-systemctl enable httpd
-systemctl restart httpd
 ```
 
 ### Launch your web browser and verify that the dir exists (see [link](https://github.com/alex-aleyan/linux_wiki/wiki/HTTPS---Enabling-httpd-https-on-Centos-Server) to enable http**s**):
