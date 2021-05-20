@@ -1,3 +1,4 @@
+```
 Docker Image - just as the name states it's the an image of docker configurations, services. Each developer will clone the image from the remote repo onto their server.
 Docker Container - a running instance of the Docker Image; Once the developer has cloned the Docker Image, he/she launches it which creates a running instance of the Docker Image known as Docker Container.
 	Container provides a file system, environment configs/vars and application images all in one package.
@@ -33,7 +34,7 @@ Installation on Linux:
 
 <command examples begin>
 
-# Installation
+## Installation:
 docker install docker-ce=<VERSION>
 # Create a container out of a specified image
 docker run <IMAGE>
@@ -66,8 +67,96 @@ docker ps
 docker logs <CONTAINER ID>
 docker logs <CONTAINER NAME>
 
-# launch the docker container (kind of like chroot into 
+# launch the docker container (kind of like chroot into a jail; ) 
 docker exec -it <CONTAINER ID> /bin/bash
-exit
+Exit
+
+## Docker network:
+# We gonna create two container "mongodb" and "mongo-express" and have them talk to each other via docker network:
+docker network ls
+docker network create mongo-network
+docker run -p <HOST SIDE PORT>:<CONTAINER PORT> -d mongo --name <CONTAINER NAME> --net <NETWORK NAME>
+
+docker run -d -p 27017:27017 -d -e MONGO_INITDB_ROOT_USERNAME=admin \
+                                -e MONGO_INITDB_ROOT_PASSWORD=password \
+                                --net mongo-network \
+                                --name mongodb\
+                                mongo
+
+docker run -d -p 8081:8081 -e ME_CONFIG_MONGODB_ADMINUSERNAME=admin \
+                           -e ME_CONFIG_MONGODB_ADMINPASSWORD=password \
+                           --net mongo-network \
+                           --name mongo-express \
+                           -e ME_CONFIG_MONGODB_SERVER=mongodb \
+                           mongo-express
+docker logs <CONTAINER ID>
+
+## Docker Compose (example for the #docker network above):
+# notice the --net mongo-network part is missing below since Docker Compose takes care of creating a common Network.
+# save the file as *.yaml file (ex: mongo.yaml):
+version:'3'
+services:
+    mongodb:
+         image:
+             mongo
+         poarts:
+             - 27017:27017
+         environment:
+             - MONGO_INITDB_ROOT_USERNAME=admin
+             - MONGO_INITDB_ROOT_PASSWORD=password
+    mongo-express::
+         image:
+             mongo-express
+         poarts:
+             - 8080:8080
+         environment:
+             - ME_CONFIG_MONGODB_ADMINUSERNAME=admin
+             - ME_CONFIG_MONGODB_ADMINPASSWORD=password
+             - ME_CONFIG_MONGODB_SERVER=mongodb
+# from command line:
+# to start the containers use "docker-compose" command with "up" option:
+docker-compose -f mongo.yaml up
+docker ps
+# to stop the containers and the created network:
+docker-compose -f mongo.yaml down
+
+## DOCKERFILE - blue print for creating docker images:
+# new images are always based off of another image
+FROM node # same as install node
+# the envs better be stored in docker composed file so the image does not have to be rebuild everytime you need to modify the envs
+ENV MONGO_DB_USERNAME=admin
+    MONGO_DB_PWD=password
+RUN mkdir -p /home/app # notice this will create a directory inside the container and not on the host OS
+COPY . /home/app # since the copy command is not driven by RUN comman, copies file from host OS into the docker container's home/app.
+CMD ["node","server.js"] # executes an entry point linux command (node is preinstalled since we are starting off of another image)
+
+# creating an actual docker file
+# create a file and name it Dockerfile
+# add below code:
+FROM node:13-alpine
+ENV MONGO_DB_USERNAME=admin \
+    MONGO_DB_PWD=password
+RUN mkdir -p /home/app
+COPY . /home/app # COPY <PATH WITHIN THE HOST OS> <PATH WITHIN THE CONTAINER>
+CMD ["node","/home/app/server.js"]
+
+# building the docker image:
+# docker image has to be rebuild everytime we modify the Dockerfile which seems obvious.
+docker build -t my-app:1.0 <PATH TO DOCKER FILE>
+# list available images:
+docker images
+# launch the container by running the image
+docker run my-app:1.0 -d
+docker logs <container ID>
+docker exec -it <CONTAINER ID> /bin/bash # use /bin/sh if bash d.n. work
+
+
+# removing docker image:
+# must first remove the container
+docker rm <container id>
+# the docker image can now be removed
+docker rmi <image id> 
+
 
 <command examples end>
+```
