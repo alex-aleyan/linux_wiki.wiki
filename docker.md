@@ -121,6 +121,7 @@ docker ps
 docker-compose -f mongo.yaml down
 
 ## DOCKERFILE - blue print for creating docker images:
+
 # new images are always based off of another image
 FROM node # same as install node
 # the envs better be stored in docker composed file so the image does not have to be rebuild everytime you need to modify the envs
@@ -141,7 +142,7 @@ COPY . /home/app # COPY <PATH WITHIN THE HOST OS> <PATH WITHIN THE CONTAINER>
 CMD ["node","/home/app/server.js"]
 
 # building the docker image:
-# docker image has to be rebuild everytime we modify the Dockerfile which seems obvious.
+# docker image has to be rebuild every time we modify the Dockerfile which seems obvious.
 docker build -t my-app:1.0 <PATH TO DOCKER FILE>
 # list available images:
 docker images
@@ -150,13 +151,105 @@ docker run my-app:1.0 -d
 docker logs <container ID>
 docker exec -it <CONTAINER ID> /bin/bash # use /bin/sh if bash d.n. work
 
-
 # removing docker image:
 # must first remove the container
 docker rm <container id>
 # the docker image can now be removed
 docker rmi <image id> 
 
+
+## Private Docker Repository:
+
+docker pull <REPO DOMAIN>.<IMAGE>
+docker images
+# tag the image with the repo link so the docker knows the repo to push it onto
+# docker tag <LOCAL NAME /TAG/ALIAS> <REPO ADDRESS.IMAGE NAME>
+docker tag my-app:1.0 amazonaws.com/my-app:1.0
+#docker push <REPO ADDRESS>.<TAG>
+docker push amazonaws.com/my-app:1.0
+# modification took place, lets push new image:
+# build a new image my-app:1.1:
+docker build -t my-app:1.1 ./Dockerfile
+docker images
+# docker tag <LOCAL NAME /TAG/ALIAS> <REPO ADDRESS.IMAGE NAME>
+docker tag my-app:1.1 amazonaws.com/my-app:1.1
+#docker push <REPO ADDRESS>.<TAG>; but why not just use the tag since tag it attached to the <repo>.<tag>?
+docker push amazonaws.com/my-app:1.1
+
+## Deploying containerized app:
+
+# open previously created, docker compose file named mongo.yaml : 
+version:'3'
+services:
+    my-app:
+         image: amazonaws.com/my-app:1.0
+         ports:
+             - 3000:3000
+    mongodb:
+         image:
+             mongo
+         poarts:
+             - 27017:27017
+         environment:
+             - MONGO_INITDB_ROOT_USERNAME=admin
+             - MONGO_INITDB_ROOT_PASSWORD=password
+    mongo-express:
+         image:
+             mongo-express
+         poarts:
+             - 8080:8080
+         environment:
+             - ME_CONFIG_MONGODB_ADMINUSERNAME=admin
+             - ME_CONFIG_MONGODB_ADMINPASSWORD=password
+             - ME_CONFIG_MONGODB_SERVER=mongodb
+# launch container using the just created compose file:
+docker-compose -f .yaml up
+
+## Docker Volumes:
+
+
+
+
+# 3 types of docker volumes:
+# host volume:
+docker run -v <HOST DIRECTORY/VOLUME> <CONTAINER DIRECTORY>
+# anonymous volumes
+# for each container, a directory is generated that gets mounted at /var/lib/docker/volumes/
+docker run -v <HOST VOLUME/DIRECTORY>
+docker run -v /var/lib/mysql/data # will actually reside in /var/lib/docker/volumes/random-hash/_data
+# named volumes (the best): 
+# an improvement of anonymous volumes
+# once created, you can reference the volume by name and not the directory path:
+docker run -v name:<CONTAINER DIRECTORY>
+
+# In docker compose: 
+version:'3'
+volumes: # this allows the volumes to be shared between the containers
+    db-data
+services:
+    mongodb:
+         image:
+             mongo
+         poarts:
+             - 27017:27017
+         volumes:
+             - db-data:/var/lib/mysql/data # notice it's a named volume
+         environment:
+             - MONGO_INITDB_ROOT_USERNAME=admin
+             - MONGO_INITDB_ROOT_PASSWORD=password
+    mongo-express::
+         image:
+             mongo-express
+         poarts:
+             - 8080:8080
+         volumes:
+             - db-data:/var/lib/mysql/data # notice it's a named volume
+         environment:
+             - ME_CONFIG_MONGODB_ADMINUSERNAME=admin
+             - ME_CONFIG_MONGODB_ADMINPASSWORD=password
+             - ME_CONFIG_MONGODB_SERVER=mongodb
+
+# docker volumes demo:
 
 <command examples end>
 ```
