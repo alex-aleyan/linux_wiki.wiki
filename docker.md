@@ -188,7 +188,7 @@ services:
     mongodb:
          image:
              mongo
-         poarts:
+         ports:
              - 27017:27017
          environment:
              - MONGO_INITDB_ROOT_USERNAME=admin
@@ -196,7 +196,7 @@ services:
     mongo-express:
          image:
              mongo-express
-         poarts:
+         ports:
              - 8080:8080
          environment:
              - ME_CONFIG_MONGODB_ADMINUSERNAME=admin
@@ -216,7 +216,7 @@ docker run -v <HOST DIRECTORY/VOLUME> <CONTAINER DIRECTORY>
 # anonymous volumes
 # for each container, a directory is generated that gets mounted at /var/lib/docker/volumes/
 docker run -v <HOST VOLUME/DIRECTORY>
-docker run -v /var/lib/mysql/data # will actually reside in /var/lib/docker/volumes/random-hash/_data
+docker run -v /var/lib/mysql/data # will actually reside in /var/lib/docker/volumes/<random-hash>/_data
 # named volumes (the best): 
 # an improvement of anonymous volumes
 # once created, you can reference the volume by name and not the directory path:
@@ -249,7 +249,65 @@ services:
              - ME_CONFIG_MONGODB_ADMINPASSWORD=password
              - ME_CONFIG_MONGODB_SERVER=mongodb
 
-# docker volumes demo:
+## docker volumes demo:
+# docker-compose.yaml:
+version:'3'
+services:
+    mongodb:
+         image:
+             mongo
+         ports:
+             - 27017:27017
+         environment:
+             - MONGO_INITDB_ROOT_USERNAME=admin
+             - MONGO_INITDB_ROOT_PASSWORD=password
+    mongo-express:
+         image:
+             mongo-express
+         ports:
+             - 8080:8080
+         environment:
+             - ME_CONFIG_MONGODB_ADMINUSERNAME=admin
+             - ME_CONFIG_MONGODB_ADMINPASSWORD=password
+             - ME_CONFIG_MONGODB_SERVER=mongodb
+
+# launch the mongodb and mongo-express containers by executing the docker compose:
+docker-compose -f docker-compose.yaml
+
+# add volumes to your docker compose file:
+version:'3'
+services:
+    mongodb:
+         image:
+             mongo
+         ports:
+             - 27017:27017
+         environment:
+             - MONGO_INITDB_ROOT_USERNAME=admin
+             - MONGO_INITDB_ROOT_PASSWORD=password
+         volumes:
+             - mongo-data:/data/db #<volume>:<container dir>
+    mongo-express:
+         image:
+             mongo-express
+         ports:
+             - 8080:8080
+         environment:
+             - ME_CONFIG_MONGODB_ADMINUSERNAME=admin
+             - ME_CONFIG_MONGODB_ADMINPASSWORD=password
+             - ME_CONFIG_MONGODB_SERVER=mongodb
+volumes:
+    mongo-data:
+        driver:
+            local
+
+# restart the containers:
+docker-compose -f docker-compose.yaml
+
+# docker volume locations:
+Windwos: c:\PrograData\docker\volumes
+Linux/IOS: /var/lib/docker/volumes
+
 
 <command examples end>
 ```
