@@ -1,5 +1,10 @@
 Welcome to the linux_wiki wiki!
 
+References:
+  - https://tldp.org/LDP/Bash-Beginners-Guide/html/
+
+
+
 Greate resource on evn vars:
 https://www.tecmint.com/set-unset-environment-variables-in-linux/
 Order:
