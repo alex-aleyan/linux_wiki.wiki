@@ -5,6 +5,7 @@
 ###
 - Port Scanning:
     - scan for open ports in the range 20-80
+       - ```netstat -netupa```
         - ```nc -z -v 10.10.8.8 20-80```
              - ```-z```: only scan for open ports
              - ```-v```: verbose.
