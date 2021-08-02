@@ -24,6 +24,8 @@
         - ```nmcli```
         - ```nmtui```
         - ```nm-connection-editor```
+    - Monitoring:
+        - ''' '''
 - Processes:
     - View Usage:
         - ```top```
