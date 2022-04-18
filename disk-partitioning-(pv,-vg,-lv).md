@@ -31,7 +31,7 @@
     * ```mkfs.ext4 /dev/sdc1```
     * ```mkfs -t ext4 /dev/sdc1```
 1. Mount it by first creating a desired mount directory and then by typing ```mount /dev/sdc1 /media/stick_1```
-1. Add a label to block id:
+1. Add a label to file system:
     ```
     e2label /dev/sda1 "my_lable"
     blkid /dev/sda1
