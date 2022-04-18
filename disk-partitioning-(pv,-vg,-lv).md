@@ -34,7 +34,7 @@
 1. Add a label to block id:
     ```
     e2label /dev/sda1 "my_lable"
-    blkid
+    blkid /dev/sda1
         LABEL="my_label"
     ```
 ### LVMs:
