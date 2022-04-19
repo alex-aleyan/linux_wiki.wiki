@@ -1,3 +1,7 @@
+### Sources:
+- https://youtu.be/3c-iBn73dDE
+- [QuestaSim in docker](https://blog.reds.ch/?p=551)
+
 ```
 Docker Image - just as the name states it's the an image of docker configurations, services. Each developer will clone the image from the remote repo onto their server.
 Docker Container - a running instance of the Docker Image; Once the developer has cloned the Docker Image, he/she launches it which creates a running instance of the Docker Image known as Docker Container.
