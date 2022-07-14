@@ -33,12 +33,22 @@ udevadm control --log-priority=info
 /etc/udev/udev.conf # do "cat udev.conf" to see what it can be set to
 ```
 
-### Boot process:
+## Boot process ()
+- References:
+    - How linux Works: page 81, ch5 and ch6; 
+    - Linux Bible Ch 21: Boot-Up troubleshooting
 1. Starting HARDWARE from BIOS.
-1. Finding the location of the BOOT LOADER (GRUB) in the BOOT RECORD and starting the BOOT LOADER.
+1. The machine’s BIOS or boot firmware loads and runs a boot loader.
+    1. Finding the location of the BOOT LOADER (GRUB) in the BOOT RECORD and starting the BOOT LOADER.
+    1. The boot loader finds the kernel image on disk, loads it into memory, and starts it.
 1. Starting KERNEL and INITIAL RAM DISK for the selected OS.
-1. Starting the INIT Process (upstart init daemon).
+    1. The kernel initializes the devices and its drivers.
+    1. The kernel mounts the root filesystem.
+1. Starting the INIT Process with a process ID of 1 (upstart init daemon - this is the start of user space).
+1. The INIT sets the rest of the system processes in motion.
 1. Starting INITIALIZATION SCRIPTS and SERVICES for the current runlevel.
+1. At some point, INIT starts a process allowing you to log in (usually at the end or near the end of the boot).
+
 
 ### 1. BIOS (Basic Input Output System):
 1. Is a small program stored on the motherboard.
