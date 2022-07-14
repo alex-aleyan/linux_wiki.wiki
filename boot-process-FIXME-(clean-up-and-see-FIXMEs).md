@@ -45,9 +45,9 @@ udevadm control --log-priority=info
     1. The kernel initializes the devices and its drivers.
     1. The kernel mounts the root filesystem.
 1. Starting the INIT Process with a process ID of 1 (upstart init daemon - this is the start of user space).
-1. The INIT sets the rest of the system processes in motion.
-1. Starting INITIALIZATION SCRIPTS and SERVICES for the current runlevel.
-1. At some point, INIT starts a process allowing you to log in (usually at the end or near the end of the boot).
+    1. The INIT sets the rest of the system processes in motion.
+    1. Starting INITIALIZATION SCRIPTS and SERVICES for the current runlevel.
+    1. At some point, INIT starts a process allowing you to log in (usually at the end or near the end of the boot).
 
 
 ### 1. BIOS (Basic Input Output System):
