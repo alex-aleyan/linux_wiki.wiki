@@ -32,11 +32,11 @@ dmesg # Kernel Ring Buffer
 udevadm control --log-priority=info
 /etc/udev/udev.conf # do "cat udev.conf" to see what it can be set to
 ```
+### References:
+- How linux Works: page 81, ch5 and ch6.
+- Linux Bible Ch 21: Boot-Up troubleshooting.
 
-## Boot process ()
-- References:
-    - How linux Works: page 81, ch5 and ch6; 
-    - Linux Bible Ch 21: Boot-Up troubleshooting
+### Boot process ()
 1. Starting HARDWARE from BIOS.
 1. The machine’s BIOS or boot firmware loads and runs a boot loader.
     1. Finding the location of the BOOT LOADER (GRUB) in the BOOT RECORD and starting the BOOT LOADER.
