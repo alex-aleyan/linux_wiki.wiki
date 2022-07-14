@@ -33,8 +33,8 @@ udevadm control --log-priority=info
 /etc/udev/udev.conf # do "cat udev.conf" to see what it can be set to
 ```
 ### References:
-- How linux Works: page 81, ch5 and ch6.
-- Linux Bible Ch 21: Boot-Up troubleshooting.
+- **How linux Works**: Ch4 page 81, ch5 and ch6.
+- **Linux Bible**: Ch21 - Boot-Up troubleshooting.
 
 ### Boot process ()
 1. Starting HARDWARE from BIOS.
