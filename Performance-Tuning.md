@@ -1,5 +1,27 @@
 ### Tools:
-
+- Collectd (Monitor CPU, memory, and network utilization)
+- Oprofile (allows the user to monitor the sw threads, excessive processing/loops, etc).
+- ntrace (NightTrace)
+- ntune (NightTune)
+- top
+- cpuid
+- /PROC:
+    - /proc/<process pid>
+    - /proc/stat
+    - /proc/cmdline
+    - /proc/cpuinfo
+    - /proc/interrupts
+    - /proc/diskstats and /sys/block/<evice</stat
+- Memory Tools:
+    - vmstat
+    - valgrind
+    - pmap
+    - slabtop
+    - free
+- Network
+    - netstat
+    - ethtool
+    - traceroute & tracepath
 
 ### Configuring static networking (for intra-networks only):
 1. Configure web access:
