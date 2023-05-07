@@ -1,3 +1,6 @@
+### Add EPEL (it's that easy):
+  ```yum install epel-release```
+
 ### Useful Directories:
   - In this directory, MIRRORS are listed within each file:
 
