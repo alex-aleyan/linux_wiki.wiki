@@ -1,10 +1,9 @@
 ### Add EPEL (it's that easy):
 - Installed Meld
+    ```
     yum install epel-release
-- Updated git from https://repo.ius.io :
-    yum remove git
-    sudo rpm -U  https://repo.ius.io/ius-release-el7.rpm 
-    sudo yum --disablerepo="base,updates"  install git
+    yum install meld
+    ```
 
 ### Useful Directories:
   - In this directory, MIRRORS are listed within each file:
