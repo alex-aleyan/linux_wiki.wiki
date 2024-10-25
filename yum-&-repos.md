@@ -1,3 +1,6 @@
+### Mirrors:
+- https://vault.centos.org/8.5.2111/
+
 ### Add EPEL (it's that easy):
 - Installed Meld
     ```
