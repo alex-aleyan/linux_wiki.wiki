@@ -1,3 +1,11 @@
+## Installing Sublime
+### References:
+- https://www.sublimetext.com/3
+- https://www.sublimetext.com/docs/linux_repositories.html#yum
+### Installation: 
+- ```sudo rpm -v --import https://download.sublimetext.com/sublimehq-rpm-pub.gpg```
+- ```sudo yum-config-manager --add-repo https://download.sublimetext.com/rpm/stable/x86_64/sublime-text.repo```
+- ``` sudo yum install sublime-text```
 
 ## SystemVerilog Package
 ### References:
