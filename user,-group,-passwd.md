@@ -1,3 +1,29 @@
+### Brief: 
+1. Useful Administrative Files:
+
+    ```
+    /etc/group            - Group account information.
+    /etc/passwd           - user account information
+    /etc/shadow           - secure user account information
+    /etc/gshadow          - shadow secure user account information
+
+    /etc/login.defs       - Shadow password suite configuration.
+    /etc/default/useradd  - Default values for account creation.
+    /etc/skel/            - Directory containing default files.
+    /etc/pam.d/passwd     - PAM configuration for passwd.
+    ```
+
+1. Useful Administrative Commands:
+
+    ```
+    useradd, adduser      - create a user
+    groupadd              - create a user
+    chsh                  - Allows the user to change the user's login shell.
+    usermod,passwd        - used to change user's account settings (authentication expiration, lock/unlock account).
+    chfn                  - used to change a user's finger information (full name, office, office-phone, home-phone)
+    ```
+
+
 ### Remove user:
 
     userdel -r username 
@@ -148,27 +174,3 @@ On all hosts do:
 
       ```#pam_tally --reset```
 
-### Useful background info: 
-1. Useful Administrative Files:
-
-    ```
-    /etc/group            - Group account information.
-    /etc/passwd           - user account information
-    /etc/shadow           - secure user account information
-    /etc/gshadow          - shadow secure user account information
-
-    /etc/login.defs       - Shadow password suite configuration.
-    /etc/default/useradd  - Default values for account creation.
-    /etc/skel/            - Directory containing default files.
-    /etc/pam.d/passwd     - PAM configuration for passwd.
-    ```
-
-1. Useful Administrative Commands:
-
-    ```
-    useradd, adduser      - create a user
-    groupadd              - create a user
-    chsh                  - Allows the user to change the user's login shell.
-    usermod,passwd        - used to change user's account settings (authentication expiration, lock/unlock account).
-    chfn                  - used to change a user's finger information (full name, office, office-phone, home-phone)
-    ```
