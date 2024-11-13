@@ -18,6 +18,7 @@
     ```
     useradd, adduser      - create a user
     groupadd              - create a user
+    lslogins              - Lists user's info including the DEFAULT SHELL.
     chsh                  - Allows the user to change the user's login shell.
     usermod,passwd        - used to change user's account settings (authentication expiration, lock/unlock account).
     chfn                  - used to change a user's finger information (full name, office, office-phone, home-phone)
