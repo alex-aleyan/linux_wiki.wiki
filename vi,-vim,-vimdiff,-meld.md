@@ -1,28 +1,3 @@
-### .vimrc
-
-    set background=dark
-    highlight normal ctermfg=grey ctermbg=black cterm=none
-    set tabstop=4
-    set syntax=bash
-    set nu
-    set autoindent
-    set guifont=14
-    syntax on
-    set softtabstop=2
-    set tabstop=2 shiftwidth=2 expandtab
-    set showcmd
-    set cursorline
-    set wildmenu
-    set showmatch
-    set hlsearch                                                                                                                                                                                                    
-    set incsearch
-
-### Meld Install:
-- https://gnome.pages.gitlab.gnome.org/meld/
-- CentOS7: comes from **EPEL** repo.
-- CentOS8:
-    ```yum install https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/28/Everything/x86_64/os/Packages/m/meld-3.18.0-2.fc28.noarch.rpm```
-
 ### Useful VIM Commands (^ means while holding CTRL key):
 
 1. Move the cursor:
@@ -153,3 +128,27 @@
     :only | wq - quit other windows, write and quit
     :qa quit all
 
+### .vimrc
+
+    set background=dark
+    highlight normal ctermfg=grey ctermbg=black cterm=none
+    set tabstop=4
+    set syntax=bash
+    set nu
+    set autoindent
+    set guifont=14
+    syntax on
+    set softtabstop=2
+    set tabstop=2 shiftwidth=2 expandtab
+    set showcmd
+    set cursorline
+    set wildmenu
+    set showmatch
+    set hlsearch                                                                                                                                                                                                    
+    set incsearch
+
+### Meld Install:
+- https://gnome.pages.gitlab.gnome.org/meld/
+- CentOS7: comes from **EPEL** repo.
+- CentOS8:
+    ```yum install https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/28/Everything/x86_64/os/Packages/m/meld-3.18.0-2.fc28.noarch.rpm```
