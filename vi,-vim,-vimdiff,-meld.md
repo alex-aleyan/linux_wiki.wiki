@@ -1,3 +1,9 @@
+### Meld Install:
+- https://gnome.pages.gitlab.gnome.org/meld/
+- CentOS7: comes from **EPEL** repo.
+- CentOS8:
+```yum install https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/28/Everything/x86_64/os/Packages/m/meld-3.18.0-2.fc28.noarch.rpm```
+
 ### Useful VIM Commands (^ means while holding CTRL key):
 
 1. Move the cursor:
@@ -147,8 +153,3 @@
     set hlsearch                                                                                                                                                                                                    
     set incsearch
 
-### Meld Install:
-- https://gnome.pages.gitlab.gnome.org/meld/
-- CentOS7: comes from **EPEL** repo.
-- CentOS8:
-    ```yum install https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/28/Everything/x86_64/os/Packages/m/meld-3.18.0-2.fc28.noarch.rpm```
