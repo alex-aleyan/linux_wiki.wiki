@@ -12,6 +12,8 @@
 - https://sv-doc.readthedocs.io/en/latest/
 - https://packagecontrol.io/installation
 - https://singularitykchen.github.io/blog/2020/12/20/Tutorial-Configure_Sublime_Text_for_Verilog/
+- https://packagecontrol.io/packages/VHDL
+- https://packagecontrol.io/packages/SystemVerilog
 
 ### Installation
 - Press CTRL+SHIFT+P and type "Install Package Control"
