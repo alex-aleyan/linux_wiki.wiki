@@ -15,7 +15,7 @@
 
 ### Installation
 - Press CTRL+SHIFT+P and type "Install Package Control"
-- Press CTRL+SHIFT+P and type "Package COntrol: Install Package"
+- Press CTRL+SHIFT+P and type "Package Control: Install Package"
   - Type "SystemVerilog
 - Go to Preferences -> Package Settings -> SystemVerilog -> Settings
   - Copy from left (\~/.config/sublime-text/Packages/**SystemVerilog**/SystemVerilog) to right (\~/.config/sublime-text/Packages/**User**/SystemVerilog)
