@@ -1,11 +1,20 @@
 ## Installing Sublime
+
 ### References:
 - https://www.sublimetext.com/3
 - https://www.sublimetext.com/docs/linux_repositories.html#yum
-### Installation: 
+
+### Install SUBLIME from mirror: 
 - ```sudo rpm -v --import https://download.sublimetext.com/sublimehq-rpm-pub.gpg```
 - ```sudo yum-config-manager --add-repo https://download.sublimetext.com/rpm/stable/x86_64/sublime-text.repo```
 - ``` sudo yum install sublime-text```
+
+### Install SUBLIME from local RPM:
+- Download the repo: ```sublime-text-4180-1.x86_64.rpm```
+    - Go to https://www.sublimetext.com/download
+	- Click on [Linux repos - direct downloads](https://www.sublimetext.com/download#direct-downloads)
+- copy to wherever and run this command on the rpm: ```rpm -ivh sublime-text-4180-1.x86_64.rpm```
+- Congrats, the sublime is installed. Type ```subl``` to run
 
 ## SystemVerilog Package
 ### References:
