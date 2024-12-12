@@ -13,7 +13,10 @@
 - Download the repo: ```sublime-text-4180-1.x86_64.rpm```
     - Go to https://www.sublimetext.com/download
 	- Click on [Linux repos - direct downloads](https://www.sublimetext.com/download#direct-downloads)
-- Copy ```sublime-text-4180-1.x86_64.rpm``` somewhere locally and run this command on the copied rpm: ```rpm -ivh sublime-text-4180-1.x86_64.rpm```
+- Copy ```sublime-text-4180-1.x86_64.rpm``` somewhere locally and run this command on the copied rpm:
+    ```
+    rpm -ivh sublime-text-4180-1.x86_64.rpm
+    ```
 - Congrats, the sublime is installed. Type ```subl``` to run
 
 ## SystemVerilog Package
