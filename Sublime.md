@@ -23,15 +23,19 @@
 - https://singularitykchen.github.io/blog/2020/12/20/Tutorial-Configure_Sublime_Text_for_Verilog/
 - https://packagecontrol.io/packages/VHDL
 - https://packagecontrol.io/packages/SystemVerilog
+- Installing Packages Manually:
+    - https://forum.sublimetext.com/t/install-package-manually/6737/5
+    - https://github.com/yangsu/sublime-vhdl
+    - https://github.com/TheClams/SystemVerilog
 
-### Manually Installing Packages:
+### Installing Packages Manually :
 - Go to ```~/.config/sublime-text/Packages```
 - Git-clone your packages:
     - ```git clone https://github.com/yangsu/sublime-vhdl.git```
     - ```git clone https://github.com/TheClams/SystemVerilog.git```
 - Congrats, the sublime packages are installed.
 
-### Installation
+### Installing Packages via Package Control
 - Press CTRL+SHIFT+P and type "Install Package Control"
 - Press CTRL+SHIFT+P and type "Package Control: Install Package"
   - Type "SystemVerilog
