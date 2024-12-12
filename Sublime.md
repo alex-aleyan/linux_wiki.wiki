@@ -13,7 +13,7 @@
 - Download the repo: ```sublime-text-4180-1.x86_64.rpm```
     - Go to https://www.sublimetext.com/download
 	- Click on [Linux repos - direct downloads](https://www.sublimetext.com/download#direct-downloads)
-- copy to wherever and run this command on the rpm: ```rpm -ivh sublime-text-4180-1.x86_64.rpm```
+- Copy ```sublime-text-4180-1.x86_64.rpm``` somewhere locally and run this command on the copied rpm: ```rpm -ivh sublime-text-4180-1.x86_64.rpm```
 - Congrats, the sublime is installed. Type ```subl``` to run
 
 ## SystemVerilog Package
@@ -30,10 +30,10 @@
 
 ### Installing Packages Manually :
 - Go to ```~/.config/sublime-text/Packages```
-- Git-clone your packages:
+- Clone your packages from git:
     - ```git clone https://github.com/yangsu/sublime-vhdl.git```
     - ```git clone https://github.com/TheClams/SystemVerilog.git```
-- Congrats, the sublime packages are installed.
+- Congrats, the sublime VHDL and SV packages are installed.
 
 ### Installing Packages via Package Control
 - Press CTRL+SHIFT+P and type "Install Package Control"
