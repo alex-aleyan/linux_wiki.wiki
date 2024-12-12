@@ -19,7 +19,7 @@
     ```
 - Congrats, the sublime is installed. Type ```subl``` to run
 
-## SystemVerilog Package
+## Sublime Packages
 ### References:
 - https://sv-doc.readthedocs.io/en/latest/
 - https://packagecontrol.io/installation
@@ -31,14 +31,14 @@
     - https://github.com/yangsu/sublime-vhdl
     - https://github.com/TheClams/SystemVerilog
 
-### Installing Packages Manually :
+### Installing Manually :
 - Go to ```~/.config/sublime-text/Packages```
 - Clone your packages from git:
     - ```git clone https://github.com/yangsu/sublime-vhdl.git```
     - ```git clone https://github.com/TheClams/SystemVerilog.git```
 - Congrats, the sublime VHDL and SV packages are installed.
 
-### Installing Packages via Package Control
+### Installing via Package Control
 - Press CTRL+SHIFT+P and type "Install Package Control"
 - Press CTRL+SHIFT+P and type "Package Control: Install Package"
   - Type "SystemVerilog
