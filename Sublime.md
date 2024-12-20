@@ -4,7 +4,7 @@
 - https://www.sublimetext.com/3
 - https://www.sublimetext.com/docs/linux_repositories.html#yum
 
-### Install SUBLIME from mirror: 
+### Install SUBLIME manually from mirror: 
 - ```sudo rpm -v --import https://download.sublimetext.com/sublimehq-rpm-pub.gpg```
 - ```sudo yum-config-manager --add-repo https://download.sublimetext.com/rpm/stable/x86_64/sublime-text.repo```
 - ``` sudo yum install sublime-text```
@@ -31,7 +31,7 @@
     - https://github.com/yangsu/sublime-vhdl
     - https://github.com/TheClams/SystemVerilog
 
-### Installing Manually :
+### Installing Packages manually from source:
 - Go to ```~/.config/sublime-text/Packages```
 - Clone your packages from git:
     - ```git clone https://github.com/yangsu/sublime-vhdl.git```
