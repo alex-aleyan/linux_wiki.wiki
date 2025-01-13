@@ -33,7 +33,7 @@
 
 ### Installing Packages manually from source:
 - Go to ```~/.config/sublime-text/Packages```
-- Clone your packages from git:
+- Clone your packages from git into the directory above:
     - ```git clone https://github.com/yangsu/sublime-vhdl.git```
     - ```git clone https://github.com/TheClams/SystemVerilog.git```
 - Congrats, the sublime VHDL and SV packages are installed.
