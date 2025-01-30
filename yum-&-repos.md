@@ -63,6 +63,8 @@
     yum clean all
     # List all available Group Packages:
     yum grouplist
+    # See who provides a given 'Group_name'
+    yum groupinfo "Development Tools"
     # Install a Group Packages
     yum groupinstall 'Group_Name'
     # Update a Group Packages
