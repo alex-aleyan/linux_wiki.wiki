@@ -66,11 +66,11 @@
     # See who provides a given 'Group_name'
     yum groupinfo "Development Tools"
     # Install a Group Packages
-    yum groupinstall 'Group_Name'
+    yum groupinstall "Development Tools"
     # Update a Group Packages
-    yum groupupdate 'Group_Name'
+    yum groupupdate "Development Tools"
     # Remove a Group Packages
-    yum groupremove 'Group_Name'
+    yum groupremove "Development Tools"
 
 ### Yum Configuration:
 
