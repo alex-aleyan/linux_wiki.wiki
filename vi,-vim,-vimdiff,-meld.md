@@ -126,6 +126,7 @@
     dp - Put the changes from current window into the other window.
     ]c - Jump to the next change.
     [c - Jump to the previous change.
+    zr - open ALL folded lines.
     zo - open folded lines.
     zc - close folded lines.
     Ctrl+w,w - change window.
