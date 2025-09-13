@@ -11,6 +11,8 @@
   enabled=1
   gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
   
+  
+  
   [epel]
   name=Extra Packages for Enterprise Linux $releasever - $basearch
   # It is much more secure to use the metalink, but if you wish to use a local mirror
@@ -73,7 +75,27 @@
   gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-8
   gpgcheck=1
   
-  ``` 
+  
+  
+  [powertools]
+  name=CentOS Linux $releasever - PowerTools
+  #mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=PowerTools&infra=$infra
+  #baseurl=http://mirror.centos.org/$contentdir/$releasever/PowerTools/$basearch/os/
+  baseurl=https://vault.centos.org/8.5.2111/PowerTools/$basearch/os/
+  gpgcheck=1
+  enabled=1
+  gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
+  
+  
+  
+  [sublime-text]
+  name=Sublime Text - x86_64 - Stable
+  baseurl=https://download.sublimetext.com/rpm/stable/x86_64
+  enabled=1
+  gpgcheck=1
+  gpgkey=https://download.sublimetext.com/sublimehq-rpm-pub.gpg[/etc/yum.repos.d]
+  
+  ```
 
 ### Add EPEL (it's that easy):
 - Installed Meld
