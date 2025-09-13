@@ -1,5 +1,17 @@
 ### Mirrors:
 - https://vault.centos.org/8.5.2111/
+- Typical /etc/yum.repos/<FILE> content:
+  ```
+  [appstream]
+  name=CentOS Linux $releasever - AppStream
+  #mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=AppStream&infra=$infra
+  #  baseurl=http://mirror.centos.org/$contentdir/$releasever/AppStream/$basearch/os/
+  baseurl=https://vault.centos.org/8.5.2111/AppStream/$basearch/os/
+  gpgcheck=1
+  enabled=1
+  gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
+
+  ```
 
 ### Add EPEL (it's that easy):
 - Installed Meld
